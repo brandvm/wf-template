@@ -43,7 +43,10 @@ up skill changes with `pnpm update-skills`.
 - **Scripts** keep working from `webflow-build.config.json` alone (no
   hard-coded sites) and run on Node 22 without new runtime dependencies
   where possible.
-- **Checklist items** keep their [Claude] / [Claude checks] / [Person] tag.
+- **Checklist items** keep their [Claude] / [Claude checks] / [Person] /
+  [Ask client] tag. An item's id is its plain text: rewording it loses its
+  ticks in every client repo, while changing its tag or its `{if …}`
+  conditions doesn't (`docs/progress.md`).
 - **CSS** follows the Designer-first policy in `AGENTS.md`: every repo CSS
   rule carries a `repo-css:` tag.
 - **Licence.** Contributions are released under MIT No Attribution, the

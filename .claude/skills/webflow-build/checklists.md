@@ -8,7 +8,11 @@ approved), then run from the design handoff to the build handoff. The
 gates for each prototype page.
 
 Tags: **[Claude]** Claude does it · **[Claude checks]** Claude verifies and
-reports · **[Person]** a person does it; Claude may track it, never claim it.
+reports · **[Person]** a person does it; Claude may track it, never claim it ·
+**[Ask client]** a question the person asks the client (`pnpm progress ask`,
+then `answer … yes|no`); the kind after `→` is what a yes turns it into.
+`{if cms}`, `{if package: pro}` and the like after an item or a heading keep
+it to the projects whose profile matches (`pnpm progress profile`).
 Commands are the check scripts (`pnpm wf:*`, see SKILL.md › Checks).
 
 How to record progress: when an item is done, tick it in
@@ -61,6 +65,9 @@ ask.
   anything that isn't designed.
 - [Claude] Staging password-protected and set to noindex (Page/Site
   settings, or the `noindex` meta in head code if the plan can't).
+- [Ask client] A blog or news section, and who writes the posts? → [Claude]
+- [Ask client] A newsletter sign-up, and which list it adds people to?
+  → [Claude]
 
 ## Foundation done (once, before the style guide page)
 
@@ -77,6 +84,8 @@ ask.
   (calc, gradient and shadow values, reserved names, tag styles), each
   visible one marked on the page with `data-manual-todo` (SKILL.md ›
   Standing rules), and [Person] has done them.
+- [Claude] Locales added in Webflow Localization, with each language's
+  slugs and the language switcher. {if multilingual}
 
 Then the style guide page: the `webflow-style-guide` skill's **Style
 guide base done** gate.
@@ -128,13 +137,15 @@ Procedure: [media.md](media.md).
 - [Claude] SEO fields set: title, meta description, slug, Open Graph
   image; alt text on content images, `alt=""` on decorative ones.
 - [Claude] CMS: fields bound, empty-list and missing-image states handled,
-  conditional visibility for optional fields.
+  conditional visibility for optional fields. {if cms}
 - [Claude] No placeholder text, `#` links or stand-in images left, or each
   one listed in the known issues with an owner.
 - [Claude checks] Design QA against the approved design, including states
   and animations, then [Person] the designer signs off.
 - [Claude] Changes made during the build noted in the changes log
   (`BUILD-NOTES.md`).
+- [Claude] Every language's copy, SEO fields and alt text are its own,
+  not the primary language's. {if multilingual}
 
 ## Build handoff (to launch / QA, signed off against the design)
 

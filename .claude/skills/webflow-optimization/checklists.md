@@ -1,7 +1,11 @@
 # Optimization checklists
 
 Tags: **[Claude]** Claude does it · **[Claude checks]** Claude verifies and
-reports · **[Person]** a person does it; Claude may track it, never claim it.
+reports · **[Person]** a person does it; Claude may track it, never claim it ·
+**[Ask client]** a question the person asks the client (`pnpm progress ask`,
+then `answer … yes|no`); the kind after `→` is what a yes turns it into.
+`{if cms}`, `{if package: pro}` and the like after an item or a heading keep
+it to the projects whose profile matches (`pnpm progress profile`).
 Record progress with `pnpm progress tick "<checklist>" "<item>" --plan optimization`.
 
 ## Baseline

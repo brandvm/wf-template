@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "plans": [
+    {"id": "build", "kind": "new-build", "status": "active", "started": "2026-10-01"},
+    {"id": "seo", "kind": "seo", "status": "active", "started": "2026-10-02", "cycle": {"day": 2}}
+  ],
+  "ticks": {
+    "seo/seo/Every cycle": {
+      "75d8267d5cb5": {"text": "No broken links on the live site (`links`).", "by": "check", "at": "2026-10-20T08:00:00.000Z"},
+      "5d846dcc0077": {"text": "Every page has a title and a description.", "by": "claude", "at": "2026-11-05T08:00:00.000Z"}
+    },
+    "build/build/Before building": {
+      "47f841f9d5e2": {"text": "Final designs approved in writing, every page at every breakpoint.", "by": "you", "at": "2026-10-03T09:00:00.000Z"}
+    },
+    "seo/seo/Baseline": {
+      "38da0ff44589": {"text": "Search Console and analytics shared with the agency.", "by": "you", "at": "2026-10-02T10:00:00.000Z"}
+    }
+  },
+  "todos": [{"id": "t-1a2b3c4d", "text": "Swap the hero photo", "done": false, "from": "the client"}],
+  "components": ["Nav"],
+  "history": [{"at": "2026-10-02T10:00:00.000Z", "text": "Started seo"}]
+}

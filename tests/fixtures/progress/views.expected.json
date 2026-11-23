@@ -1,0 +1,255 @@
+[
+  {
+    "id": "build",
+    "stage": "Before building",
+    "groups": [
+      {
+        "id": "build/Before building",
+        "key": "build/build/Before building",
+        "counts": {
+          "total": 4,
+          "done": 1,
+          "skipped": 1,
+          "open": 2,
+          "ask": 0,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "47f841f9d5e2",
+            "owner": "person",
+            "text": "Final designs approved by the client in writing.",
+            "state": "done"
+          },
+          {
+            "id": "54e381bf2d22",
+            "owner": "ask-client",
+            "text": "A cookie consent banner?",
+            "then": "claude",
+            "state": "skipped"
+          },
+          {
+            "id": "03fafebebb19",
+            "owner": "ask-client",
+            "text": "A newsletter sign-up, and which list it adds people to?",
+            "then": "person",
+            "state": "todo"
+          },
+          {
+            "id": "0c988b02263b",
+            "owner": "claude",
+            "text": "Fresh site, no old URLs.",
+            "state": "todo"
+          }
+        ]
+      },
+      {
+        "id": "build/page//",
+        "key": "build/build/page//",
+        "counts": {
+          "total": 2,
+          "done": 1,
+          "skipped": 0,
+          "open": 1,
+          "ask": 0,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "7a8a2127ccb3",
+            "owner": "claude-checks",
+            "text": "No broken links (`links`).",
+            "state": "done"
+          },
+          {
+            "id": "c3d459ec1af6",
+            "owner": "claude",
+            "text": "CMS fields bound.",
+            "state": "todo"
+          }
+        ]
+      },
+      {
+        "id": "build/page//about",
+        "key": "build/build/page//about",
+        "counts": {
+          "total": 2,
+          "done": 0,
+          "skipped": 1,
+          "open": 1,
+          "ask": 0,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "6d3664038e6d",
+            "owner": "claude-checks",
+            "text": "No broken links (`links`).",
+            "state": "skipped"
+          },
+          {
+            "id": "f43771b9f567",
+            "owner": "claude",
+            "text": "CMS fields bound.",
+            "state": "todo"
+          }
+        ]
+      },
+      {
+        "id": "build/Pre-launch QA · Content",
+        "key": "build/build/Pre-launch QA · Content",
+        "counts": {
+          "total": 2,
+          "done": 0,
+          "skipped": 0,
+          "open": 2,
+          "ask": 1,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "1eb0d58a683c",
+            "owner": "person",
+            "text": "Proofread every page.",
+            "state": "todo"
+          },
+          {
+            "id": "abde1102d02b",
+            "owner": "ask-client",
+            "text": "An accessibility statement page?",
+            "then": "claude",
+            "state": "ask"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seo",
+    "month": "2026-11",
+    "groups": [
+      {
+        "id": "seo/Every cycle",
+        "key": "seo/2026-11/seo/Every cycle",
+        "counts": {
+          "total": 7,
+          "done": 3,
+          "skipped": 0,
+          "open": 4,
+          "ask": 0,
+          "waiting": 1,
+          "failing": 1,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "75d8267d5cb5",
+            "owner": "claude-checks",
+            "text": "No broken links on the live site (`links`).",
+            "state": "failing"
+          },
+          {
+            "id": "5d846dcc0077",
+            "owner": "claude-checks",
+            "text": "Every page has a title and a description.",
+            "state": "done"
+          },
+          {
+            "id": "c58158add6c5",
+            "owner": "person",
+            "text": "Search Console shows no new errors.",
+            "state": "done"
+          },
+          {
+            "id": "da3c9a96c026",
+            "owner": "claude",
+            "text": "CMS items' SEO fields filled for new items.",
+            "state": "todo"
+          },
+          {
+            "id": "428cf4ebd363",
+            "owner": "ask-client",
+            "text": "Blog posts this cycle: the topics, and who writes them?",
+            "then": "claude",
+            "state": "waiting"
+          },
+          {
+            "id": "80d94e2a5501",
+            "owner": "claude",
+            "text": "A brief for each new page or post.",
+            "state": "todo"
+          },
+          {
+            "id": "b9ed48ccc2df",
+            "owner": "person",
+            "text": "Check the booking widget",
+            "state": "done"
+          }
+        ]
+      },
+      {
+        "id": "seo/Monthly report",
+        "key": "seo/2026-11/seo/Monthly report",
+        "counts": {
+          "total": 1,
+          "done": 0,
+          "skipped": 0,
+          "open": 1,
+          "ask": 0,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "98a36cff8c06",
+            "owner": "person",
+            "text": "Report reviewed and sent to the client.",
+            "state": "todo"
+          }
+        ]
+      },
+      {
+        "id": "seo/Baseline",
+        "key": "seo/seo/Baseline",
+        "counts": {
+          "total": 2,
+          "done": 1,
+          "skipped": 0,
+          "open": 1,
+          "ask": 0,
+          "waiting": 0,
+          "failing": 0,
+          "review": 0
+        },
+        "items": [
+          {
+            "id": "38da0ff44589",
+            "owner": "person",
+            "text": "Search Console and analytics shared with the agency.",
+            "state": "done"
+          },
+          {
+            "id": "93fee96f8d94",
+            "owner": "claude",
+            "text": "Baseline recorded: clicks, impressions, top queries.",
+            "state": "todo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maintenance",
+    "month": "2026-11",
+    "groups": []
+  }
+]

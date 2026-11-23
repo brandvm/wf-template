@@ -1,7 +1,11 @@
 # SEO plan checklists
 
 Tags: **[Claude]** Claude does it · **[Claude checks]** Claude verifies and
-reports · **[Person]** a person does it; Claude may track it, never claim it.
+reports · **[Person]** a person does it; Claude may track it, never claim it ·
+**[Ask client]** a question the person asks the client (`pnpm progress ask`,
+then `answer … yes|no`); the kind after `→` is what a yes turns it into.
+`{if cms}`, `{if package: pro}` and the like after an item or a heading keep
+it to the projects whose profile matches (`pnpm progress profile`).
 Record progress with `pnpm progress tick "<checklist>" "<item>" --plan seo`.
 
 ## Baseline (once, at the start)
@@ -26,7 +30,9 @@ Record progress with `pnpm progress tick "<checklist>" "<item>" --plan seo`.
 
 - [Person] New or updated content for the cycle's target pages approved.
 - [Claude] Internal links from related pages to each target page.
-- [Claude] CMS items' SEO fields (title, description, slug) filled for new items.
+- [Claude] CMS items' SEO fields (title, description, slug) filled for new items. {if cms}
+- [Ask client] Blog posts this cycle: the topics, and who writes them? → [Claude] {if cms}
+- [Claude] A brief for each new page or post planned this cycle: the query, the outline, the internal links. {if package: growth}
 
 ## Monthly report
 

@@ -11,7 +11,11 @@ of `webflow-build` still apply (no commit, push, publish to a custom domain,
 release or DNS change without an explicit OK; no credentials in chat).
 
 Tags: **[Claude]** Claude does it · **[Claude checks]** Claude verifies and
-reports · **[Person]** a person does it; Claude may track it, never claim it.
+reports · **[Person]** a person does it; Claude may track it, never claim it ·
+**[Ask client]** a question the person asks the client (`pnpm progress ask`,
+then `answer … yes|no`); the kind after `→` is what a yes turns it into.
+`{if cms}`, `{if package: pro}` and the like after an item or a heading keep
+it to the projects whose profile matches (`pnpm progress profile`).
 Commands are the `webflow-build` check scripts (`pnpm wf:*`, from the repo;
 add `--live` to check what visitors get). Where a list names another skill
 (`webflow-performance-optimizer`, `asset-audit`, `safe-publish`), use it if
@@ -88,6 +92,7 @@ Content
 - [Claude checks] Legal pages present and linked in the footer
   (`pnpm wf:links` fails when no page links a privacy policy); copyright
   year and social links.
+- [Ask client] An accessibility statement page? → [Claude]
 
 Function
 - [Person] Submit every form once: it arrives in the right inbox or CRM,
@@ -97,7 +102,9 @@ Function
   confirm external failures by hand, some sites block bots).
 - [Claude checks] 404 page, loading, empty, success and error states.
 - [Claude checks] Search, filters, sorting and pagination, if any.
-- [Person] Payments: a test purchase and a refund, if any.
+- [Person] Payments: a test purchase and a refund, if any. {if ecommerce}
+- [Person] A test booking: it reaches the booking system and the
+  confirmation arrives. {if booking}
 
 Devices, accessibility, speed
 - [Person] Real devices: iPhone Safari, Android Chrome; desktop Chrome,
@@ -132,6 +139,11 @@ SEO and tracking
   client's reports. It can't tell whether an account received anything.
 - [Person] GA4 and conversions arrive (Realtime report), after accepting
   cookies on the live site.
+- [Ask client] A cookie consent banner? → [Claude]
+- [Ask client] Analytics events beyond page views (forms sent, calls,
+  bookings, sign-ups)? → [Claude]
+- [Claude checks] Every language has its own title and description, and
+  hreflang links between the versions. {if multilingual}
 
 ## Launch day
 

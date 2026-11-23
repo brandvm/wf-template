@@ -13,6 +13,18 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 0.25.0 — unreleased
+
+Task progress goes to format 3: a project profile decides which checklist items are part of it, items can be not needed or asked of the client, recurring plans start a fresh list each month, and the skills get their first conditional and ask-the-client items.
+
+**For client repos:** `pnpm update-skills`, then on every Mac before ticking: a `pnpm progress` older than this can't read the format 3 file it now writes. No item is reworded, so every tick keeps its id. Optionally set the profile once: `pnpm progress profile --platform webflow --type new-build --features cms,forms --package seo=growth`.
+
+- **`progress.json` format 3** (`scripts/progress.mjs`, `docs/progress.md`): reads formats 1 and 2 as before and writes format 3, which adds `profile`, `skips`, `asks`, `reviews` and `custom`, still one entry per line with sorted keys. A recurring plan's ticks, skips, asks and reviews are kept per month (`seo/2026-11/seo/Every cycle`) from its cycle day; a group whose hint starts with "once" isn't. Ids are unchanged: the tag, `{if …}` conditions and an ask's `→ [Kind]` are never part of the hashed text.
+- **Checklists:** the **[Ask client]** tag (`→ [Claude]` says what a yes turns it into), `{if …}` conditions after an item or a heading (`{if cms}`, `{if ecommerce, multilingual}`, `{if package: pro}`, `{if type: migration}`, `a | b`, `not x`), and `extends: <list>` at the top of a list. An item whose conditions don't match the profile isn't part of the project (not "not needed").
+- **`pnpm progress`:** `ask`, `answer … yes|no --note`, `skip … --reason` and `unskip`, `review … pass|fail|accept`, `custom add|hide|reword`, `profile`, and `--month` for a recurring plan. An item can be named alone, without its checklist, when it's unique. `show` lists what to ask the client, what's waiting on the client and what's not needed, with the reasons.
+- **Skills:** new items for a blog, a newsletter sign-up, an accessibility statement, a cookie consent banner and analytics events ([Ask client]); localization items `{if multilingual}`, a test booking `{if booking}`, a content brief `{if package: growth}`, a visual baseline comparison `{if package: pro}`; the payments test is `{if ecommerce}` and the CMS items `{if cms}`.
+- **Tests:** `tests/fixtures/progress/` (format 1, 2 and 3 files, checklists with tags, conditions and `extends`, an operation script and its golden output), shared with kit's `@weftly/progress`.
+
 ## 0.24.1 — 2026-11-10
 
 **For client repos:** nothing to do.

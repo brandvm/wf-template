@@ -1,0 +1,195 @@
+{
+  "build": [
+    {
+      "title": "Before building",
+      "hint": "design handoff",
+      "items": [
+        {
+          "owner": "person",
+          "text": "Final designs approved in writing, every page at every breakpoint."
+        },
+        {
+          "owner": "ask-client",
+          "text": "A cookie consent banner?",
+          "then": "claude"
+        },
+        {
+          "owner": "ask-client",
+          "text": "A newsletter sign-up, and which list it adds people to?",
+          "then": "person"
+        },
+        {
+          "owner": "ask-client",
+          "text": "Redirect map from the old site?",
+          "when": [
+            "type:migration"
+          ]
+        },
+        {
+          "owner": "claude",
+          "text": "Migration crawl saved.",
+          "when": [
+            "type:migration|type:redesign"
+          ]
+        },
+        {
+          "owner": "claude",
+          "text": "Fresh site, no old URLs.",
+          "when": [
+            "!type:migration"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Page done",
+      "hint": "per page",
+      "items": [
+        {
+          "owner": "claude-checks",
+          "text": "No broken links (`links`)."
+        },
+        {
+          "owner": "claude",
+          "text": "CMS fields bound.",
+          "when": [
+            "cms"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pre-launch QA · Content",
+      "items": [
+        {
+          "owner": "person",
+          "text": "Proofread every page."
+        },
+        {
+          "owner": "ask-client",
+          "text": "An accessibility statement page?",
+          "then": "claude"
+        }
+      ]
+    },
+    {
+      "title": "Pre-launch QA · Shop",
+      "items": [
+        {
+          "owner": "person",
+          "text": "Payments: a test purchase and a refund.",
+          "when": [
+            "ecommerce"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pre-launch QA · Languages",
+      "items": [
+        {
+          "owner": "claude",
+          "text": "Every language's CMS items translated.",
+          "when": [
+            "multilingual",
+            "cms"
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": [
+    {
+      "title": "Every cycle",
+      "items": [
+        {
+          "owner": "claude-checks",
+          "text": "No broken links on the live site (`links`)."
+        },
+        {
+          "owner": "claude-checks",
+          "text": "Every page has a title and a description."
+        },
+        {
+          "owner": "person",
+          "text": "Search Console shows no new errors."
+        },
+        {
+          "owner": "claude",
+          "text": "CMS items' SEO fields filled for new items.",
+          "when": [
+            "cms"
+          ]
+        },
+        {
+          "owner": "claude",
+          "text": "Each language has its own title and description.",
+          "when": [
+            "multilingual"
+          ]
+        },
+        {
+          "owner": "ask-client",
+          "text": "Blog posts this cycle: the topics, and who writes them?",
+          "then": "claude",
+          "when": [
+            "cms"
+          ]
+        },
+        {
+          "owner": "claude",
+          "text": "A brief for each new page or post.",
+          "when": [
+            "package:growth"
+          ]
+        },
+        {
+          "owner": "claude",
+          "text": "A content audit of the oldest pages.",
+          "when": [
+            "package:starter"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Monthly report",
+      "items": [
+        {
+          "owner": "claude",
+          "text": "Report drafted from the month's list."
+        },
+        {
+          "owner": "person",
+          "text": "Report reviewed and sent to the client."
+        }
+      ]
+    },
+    {
+      "title": "Baseline",
+      "hint": "once, at the start",
+      "items": [
+        {
+          "owner": "person",
+          "text": "Search Console and analytics shared with the agency."
+        },
+        {
+          "owner": "claude",
+          "text": "Baseline recorded: clicks, impressions, top queries."
+        }
+      ]
+    },
+    {
+      "title": "Extras",
+      "items": [
+        {
+          "owner": "claude",
+          "text": "Product schema valid on every product page.",
+          "when": [
+            "ecommerce"
+          ]
+        }
+      ]
+    }
+  ]
+}

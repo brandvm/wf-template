@@ -1,7 +1,12 @@
 {
-  "format": 2,
+  "format": 3,
+  "profile": {},
   "plans": [],
   "ticks": {},
+  "skips": {},
+  "asks": {},
+  "reviews": {},
+  "custom": {},
   "todos": [],
   "components": [],
   "history": []

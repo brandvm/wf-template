@@ -1,0 +1,29 @@
+{
+  "about": "Applied in order to format-2.json with lists/build.md (set build) and lists/seo.md (set seo); the result is ops.out.json, and views.expected.json is what each plan shows at now. month is the cycle of at unless given.",
+  "start": "format-2.json",
+  "now": "2026-11-19T12:00:00.000Z",
+  "pages": ["/", "/about"],
+  "ops": [
+    {"op": "profile", "patch": {"features": ["cms", "forms"], "platform": "webflow", "type": "new-build", "packages": {"seo": "growth"}}},
+    {"op": "ask", "plan": "build", "set": "build", "group": "Before building", "item": "A cookie consent", "via": "email", "at": "2026-11-10T09:00:00.000Z"},
+    {"op": "answer", "plan": "build", "set": "build", "group": "Before building", "item": "A cookie consent", "answer": "no", "note": "Declined cookie banner", "at": "2026-11-12T09:00:00.000Z"},
+    {"op": "ask", "plan": "build", "set": "build", "group": "Before building", "item": "A newsletter", "via": "call", "at": "2026-11-11T09:00:00.000Z"},
+    {"op": "answer", "plan": "build", "set": "build", "group": "Before building", "item": "A newsletter", "answer": "yes", "at": "2026-11-13T09:00:00.000Z"},
+    {"op": "skip", "plan": "build", "set": "build", "group": "Page done", "page": "/about", "item": "No broken links", "reason": "Page dropped from the plan", "at": "2026-11-14T09:00:00.000Z"},
+    {"op": "tick", "plan": "build", "set": "build", "group": "Page done", "page": "/", "item": "No broken links", "by": "check", "at": "2026-11-14T10:00:00.000Z"},
+    {"op": "skip", "plan": "build", "set": "build", "group": "Before building", "item": "Fresh site", "reason": "Not sure yet", "at": "2026-11-14T11:00:00.000Z"},
+    {"op": "unskip", "plan": "build", "set": "build", "group": "Before building", "item": "Fresh site"},
+    {"op": "reword", "plan": "build", "set": "build", "group": "Before building", "item": "Final designs", "text": "Final designs approved by the client in writing."},
+    {"op": "tick", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Search Console shows", "by": "you", "at": "2026-11-15T09:00:00.000Z"},
+    {"op": "review", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "No broken links", "result": "fail", "ran": "2026-11-16T03:00:00.000Z", "output": "reports/seo/2026-11/links.txt", "at": "2026-11-16T03:00:00.000Z"},
+    {"op": "untick", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Every page has a title", "at": "2026-11-16T04:00:00.000Z"},
+    {"op": "review", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Every page has a title", "result": "pass", "ran": "2026-11-16T03:00:00.000Z", "at": "2026-11-16T03:00:00.000Z"},
+    {"op": "accept", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Every page has a title", "at": "2026-11-17T09:00:00.000Z"},
+    {"op": "add", "plan": "seo", "set": "seo", "group": "Every cycle", "text": "[Person] Check the booking widget"},
+    {"op": "tick", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Check the booking widget", "by": "you", "at": "2026-11-17T10:00:00.000Z"},
+    {"op": "hide", "plan": "seo", "set": "seo", "group": "Monthly report", "item": "Report drafted"},
+    {"op": "ask", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "Blog posts", "at": "2026-11-18T09:00:00.000Z"},
+    {"op": "tick", "plan": "seo", "set": "seo", "group": "Every cycle", "item": "A brief", "by": "claude", "at": "2026-11-01T09:00:00.000Z", "month": "2026-10"},
+    {"op": "plan-add", "kind": "maintenance", "on": "2026-11-03"}
+  ]
+}

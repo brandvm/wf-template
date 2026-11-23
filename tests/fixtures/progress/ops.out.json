@@ -1,0 +1,62 @@
+{
+  "format": 3,
+  "profile": {"platform":"webflow","type":"new-build","features":["cms","forms"],"packages":{"seo":"growth"}},
+  "plans": [
+    {"id":"build","kind":"new-build","status":"active","started":"2026-10-01"},
+    {"id":"seo","kind":"seo","status":"active","started":"2026-10-02","cycle":{"day":2}},
+    {"id":"maintenance","kind":"maintenance","status":"active","started":"2026-11-03","cycle":{"day":3}}
+  ],
+  "ticks": {
+    "build/build/Before building": {
+      "47f841f9d5e2": {"text":"Final designs approved in writing, every page at every breakpoint.","by":"you","at":"2026-10-03T09:00:00.000Z"}
+    },
+    "build/build/page//": {
+      "7a8a2127ccb3": {"text":"No broken links (`links`).","by":"check","at":"2026-11-14T10:00:00.000Z"}
+    },
+    "seo/2026-10/seo/Every cycle": {
+      "80d94e2a5501": {"text":"A brief for each new page or post.","by":"claude","at":"2026-11-01T09:00:00.000Z"}
+    },
+    "seo/2026-11/seo/Every cycle": {
+      "5d846dcc0077": {"text":"Every page has a title and a description.","by":"check","at":"2026-11-17T09:00:00.000Z"},
+      "b9ed48ccc2df": {"text":"Check the booking widget","by":"you","at":"2026-11-17T10:00:00.000Z"},
+      "c58158add6c5": {"text":"Search Console shows no new errors.","by":"you","at":"2026-11-15T09:00:00.000Z"}
+    },
+    "seo/seo/Baseline": {
+      "38da0ff44589": {"text":"Search Console and analytics shared with the agency.","by":"you","at":"2026-10-02T10:00:00.000Z"}
+    },
+    "seo/seo/Every cycle": {
+      "75d8267d5cb5": {"text":"No broken links on the live site (`links`).","by":"check","at":"2026-10-20T08:00:00.000Z"}
+    }
+  },
+  "skips": {
+    "build/build/page//about": {
+      "6d3664038e6d": {"reason":"Page dropped from the plan","by":"you","at":"2026-11-14T09:00:00.000Z"}
+    }
+  },
+  "asks": {
+    "build/build/Before building": {
+      "03fafebebb19": {"state":"yes","asked":"2026-11-11T09:00:00.000Z","via":"call","answered":"2026-11-13T09:00:00.000Z","by":"you"},
+      "54e381bf2d22": {"state":"no","asked":"2026-11-10T09:00:00.000Z","via":"email","answered":"2026-11-12T09:00:00.000Z","note":"Declined cookie banner","by":"you"}
+    },
+    "seo/2026-11/seo/Every cycle": {
+      "428cf4ebd363": {"state":"waiting","asked":"2026-11-18T09:00:00.000Z","by":"you"}
+    }
+  },
+  "reviews": {
+    "seo/2026-11/seo/Every cycle": {
+      "75d8267d5cb5": {"result":"fail","ran":"2026-11-16T03:00:00.000Z","output":"reports/seo/2026-11/links.txt"}
+    }
+  },
+  "custom": {
+    "build/build/Before building": {"reworded":{"47f841f9d5e2":"Final designs approved by the client in writing."}},
+    "seo/seo/Every cycle": {"added":["[Person] Check the booking widget"]},
+    "seo/seo/Monthly report": {"hidden":["331edfe25296"]}
+  },
+  "todos": [
+    {"id":"t-1a2b3c4d","text":"Swap the hero photo","done":false,"from":"the client"}
+  ],
+  "components": ["Nav"],
+  "history": [
+    {"at":"2026-10-02T10:00:00.000Z","text":"Started seo"}
+  ]
+}
