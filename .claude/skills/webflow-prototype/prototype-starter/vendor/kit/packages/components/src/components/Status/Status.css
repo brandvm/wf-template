@@ -1,0 +1,124 @@
+/* Status's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Status */
+.w-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  flex: none;
+  background: var(--w-text-4);
+  display: inline-block;
+}
+.w-dot.ok {
+  background: var(--w-ok);
+}
+.w-dot.warn {
+  background: var(--w-warn);
+}
+.w-dot.err {
+  background: var(--w-err);
+}
+.w-dot.on {
+  background: var(--w-accent);
+}
+.w-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  flex: none;
+  background: var(--w-text-4);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.06);
+  display: inline-block;
+}
+.w-ring.ok {
+  background: var(--w-ok);
+  box-shadow: 0 0 0 3px var(--w-ok-soft);
+}
+.w-ring.on {
+  background: var(--w-accent);
+  box-shadow: 0 0 0 3px var(--w-accent-soft);
+}
+.w-ring.err {
+  background: var(--w-err);
+  box-shadow: 0 0 0 3px var(--w-err-soft);
+}
+.w-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: calc(20px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--w-bg-control);
+  color: var(--w-text-2);
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.w-tag {
+  max-width: 100%;
+  min-width: 0;
+}
+.w-tag > svg {
+  flex: none;
+}
+.w-tag .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-tag.mono {
+  font-family: var(--w-mono);
+  font-weight: 400;
+}
+.w-tag.accent {
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+}
+.w-tag.warn {
+  background: var(--w-warn-soft);
+  color: var(--w-warn);
+}
+.w-tag.err {
+  background: var(--w-err-soft);
+  color: var(--w-err-text);
+}
+.w-tag.ok {
+  background: var(--w-ok-soft);
+  color: var(--w-ok);
+}
+.w-kbd {
+  min-width: 20px;
+  height: calc(20px + var(--w-dh));
+  padding: 0 4px;
+  white-space: nowrap;
+  flex: none;
+  border-radius: 5px;
+  background: var(--w-bg-control);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.w-kbd .w-key-ic,
+.w-shortcut .w-key-ic {
+  width: 11px;
+  height: 11px;
+  stroke-width: 1.75;
+}
+.w-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.w-shortcut > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.w-kbds {
+  display: inline-flex;
+  gap: 4px;
+}

@@ -1,0 +1,947 @@
+/* Workflow's styles. Loaded by styles/index.css, which sets the order. */
+
+/* 0.2 behaviours carried over: all widths, push history, shortcut sheet, offline queue, share QR, setup doctor,
+   token dialog, frame map, classes. Imported by styles/index.css. States are fills and surface steps, never borders. */
+/* The buttons here draw their own fills, wherever they are placed. */
+:where(.w-wf-width .go, .w-wf-push .hd, .w-wf-key .chord, .w-wf-check button.hd) {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+}
+:where(
+    .w-wf-widths-head,
+    .w-wf-keys .df,
+    .w-wf-queue-head,
+    .w-wf-share .top,
+    .w-wf-doctor-head,
+    .w-wf-token .df,
+    .w-wf-map-head,
+    .w-wf-classes-head .row,
+    .w-wf-crow
+  )
+  .sp {
+  flex: 1;
+}
+.w-wf-err {
+  color: var(--w-err-text);
+  font-size: var(--w-fs-sm);
+}
+/* Inline code here is plain mono text, whatever the page around it styles code as. */
+:is(.w-wf-pushes, .w-wf-files, .w-wf-tokst) code:not(.w-code) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--w-mono);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-wf-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  color: var(--w-text-2);
+  white-space: nowrap;
+}
+/* ---------- All widths ---------- */
+.w-wf-widths {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-wf-widths-head {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-widths-row {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.w-wf-width {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  min-width: 0;
+}
+.w-wf-width .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  height: var(--w-h-sm);
+  padding: 0 var(--w-s-8);
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-width .hd b {
+  color: var(--w-text-1);
+  font-weight: 600;
+}
+.w-wf-width .hd .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-wf-width .aff {
+  padding: 0 var(--w-s-8);
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-wf-width .pv {
+  margin-top: var(--w-s-4);
+  overflow: hidden;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-panel);
+  box-shadow: var(--w-shadow-page);
+  transition: transform var(--w-dur) var(--w-ease);
+}
+.w-wf-width .pg {
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.w-wf-width .pg iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.w-wf-width .go {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--w-r-md);
+}
+.w-wf-width:hover .hd,
+.w-wf-width:has(.go:focus-visible) .hd {
+  background: var(--w-hover);
+  color: var(--w-text-1);
+}
+.w-wf-width:hover .pv {
+  transform: translateY(-2px);
+}
+.w-wf-width.on .hd {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+/* ---------- Push history ---------- */
+/* Two left edges and one right: the chevron on the content edge, 12 in; the summary and everything the row opens
+   (files, Restore) one indent further, 24; the sha and the file changes end 12 from the right. The chevron's 12 and
+   the 12 gap after it make that indent. */
+.w-wf-pushes > ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-push {
+  border-radius: var(--w-r-lg);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-push.open {
+  background: var(--w-bg-panel);
+}
+.w-wf-push .hd {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-12);
+  width: 100%;
+  padding: var(--w-s-8) var(--w-s-12);
+  border-radius: var(--w-r-lg);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-push .hd:hover {
+  background: var(--w-hover);
+}
+.w-wf-push .hd > .w-ic {
+  margin-top: 3px;
+  color: var(--w-text-4);
+}
+.w-wf-push .what {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  flex: 1;
+  min-width: 0;
+}
+.w-wf-push .l1 {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-wf-push .msg {
+  color: var(--w-text-1);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-wf-push .l2 {
+  display: flex;
+  gap: var(--w-s-8);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-push .sha {
+  color: var(--w-text-4);
+  margin-top: 2px;
+}
+.w-wf-push .bd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  padding: 0 var(--w-s-12) var(--w-s-12) calc(var(--w-s-12) + var(--w-s-24));
+}
+.w-wf-push .bd[hidden] {
+  display: none;
+}
+.w-wf-push .acts {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-files li {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+  color: var(--w-text-2);
+}
+.w-wf-files li > .w-ic {
+  color: var(--w-text-4);
+}
+.w-wf-files code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-wf-files .ch {
+  margin-left: auto;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-files li.added .ch {
+  color: var(--w-ok);
+}
+.w-wf-files li.removed .ch {
+  color: var(--w-err-text);
+}
+/* Lines up with the paths above it: after the 14 px icon and the row's 8 px gap. */
+.w-wf-files li.more {
+  color: var(--w-text-3);
+  padding-left: calc(14px + var(--w-s-8));
+}
+/* The sheet's body is flush: the search sits 16 under the header on the dialog's 24 inset, and the rows' fills
+   start 16 in so their words line up with it at 24. */
+.w-wf-keys-search {
+  padding: var(--w-s-16) var(--w-s-24) var(--w-s-4);
+}
+.w-wf-keys-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--w-s-4) var(--w-s-16) var(--w-s-8);
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-gray-5) transparent;
+}
+.w-wf-keys-list section + section {
+  margin-top: var(--w-s-8);
+  box-shadow: inset 0 1px 0 var(--w-sep);
+}
+.w-wf-keys-list .g {
+  padding: var(--w-s-8) var(--w-s-8) var(--w-s-4);
+}
+.w-wf-keys-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--w-s-4);
+  min-height: calc(34px + var(--w-dh));
+  padding: var(--w-s-4) var(--w-s-4) var(--w-s-4) var(--w-s-8);
+  border-radius: var(--w-r-md);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-key:hover {
+  background: var(--w-hover);
+}
+.w-wf-key.rec,
+.w-wf-key.clash {
+  background: var(--w-bg-control);
+}
+.w-wf-key .l {
+  flex: 1;
+  min-width: 0;
+  color: var(--w-text-1);
+}
+/* The button hugs its keys, so its hover fill is a tight frame around them, never an empty block. */
+.w-wf-key .chord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--w-s-4);
+  height: var(--w-h-sm);
+  padding: 0 2px;
+  border-radius: var(--w-r-sm);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-key .chord:hover {
+  background: var(--w-hover);
+}
+/* Only while recording does it need room, for "Press keys". */
+.w-wf-key .chord[aria-pressed="true"] {
+  min-width: 96px;
+  padding: 0 var(--w-s-8);
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+  justify-content: center;
+}
+.w-wf-key .none {
+  color: var(--w-text-4);
+}
+.w-wf-key .rec-tx {
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+}
+.w-wf-key .hint {
+  flex-basis: 100%;
+  color: var(--w-warn);
+  font-size: var(--w-fs-xs);
+  text-align: right;
+  padding-right: var(--w-s-4);
+}
+.w-wf-clash {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--w-s-8);
+  padding: var(--w-s-8) var(--w-s-4) var(--w-s-4);
+  color: var(--w-text-2);
+}
+.w-wf-clash > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  flex: 1;
+}
+.w-wf-clash .acts {
+  display: inline-flex;
+  gap: var(--w-s-4);
+}
+.w-wf-keys .df {
+  align-items: center;
+}
+/* A key and what it does, in the sheet's help line: ⌫ Remove. */
+.w-wf-keys-how {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* ---------- Offline queue ---------- */
+.w-wf-queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-wf-queue-head {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-height: var(--w-h-md);
+}
+.w-wf-queue-head .st {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-2);
+  min-width: 0;
+}
+.w-wf-queue-head .st.warn > .w-ic {
+  color: var(--w-warn);
+}
+.w-wf-queue-head .st.err > .w-ic {
+  color: var(--w-err-text);
+}
+.w-wf-queue-head .st.ok > .w-ic {
+  color: var(--w-ok);
+}
+.w-wf-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-qi {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  padding: var(--w-s-8);
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-panel);
+}
+.w-wf-qi .ic {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 18px;
+  color: var(--w-text-4);
+}
+.w-wf-qi.failed .ic {
+  color: var(--w-err-text);
+}
+.w-wf-qi .what {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+  flex: 1;
+  min-width: 0;
+}
+.w-wf-qi .msg {
+  color: var(--w-text-1);
+  font-weight: 500;
+  line-height: var(--w-lh-md);
+}
+.w-wf-qi .meta {
+  display: flex;
+  gap: var(--w-s-8);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-qi.failed .meta > span:first-child {
+  color: var(--w-err-text);
+}
+.w-wf-qi .err {
+  color: var(--w-text-2);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-qi .acts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  flex: none;
+}
+.w-wf-qi .q {
+  color: var(--w-text-2);
+  margin-right: var(--w-s-4);
+}
+/* ---------- QR and Share ---------- */
+.w-wf-qr {
+  display: block;
+  flex: none;
+  border-radius: var(--w-r-md);
+}
+.w-wf-qr .bg {
+  fill: var(--w-gray-11);
+}
+.w-wf-qr .fg {
+  fill: var(--w-gray-0);
+}
+.w-wf-qr.none {
+  display: grid;
+  place-items: center;
+  padding: var(--w-s-8);
+  background: var(--w-bg-control);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  text-align: center;
+}
+.w-wf-share {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  width: 340px;
+  max-width: 100%;
+}
+/* The heading's row: the title and Live, then Open at the end. Open is a ghost button, so it pulls out by its own
+   padding and its words end on the popover's 12 px inset, like the Copy link button's fill below it. */
+.w-wf-share .top {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-wf-share .top > .w-btn {
+  flex: none;
+  margin-right: -8px;
+}
+.w-wf-share .ttl {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-share .live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  white-space: nowrap;
+}
+.w-wf-share .hd p {
+  margin: var(--w-s-4) 0 0;
+  color: var(--w-text-3);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-wf-share .link {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-share .url {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  flex: 1;
+  min-width: 0;
+  height: var(--w-h-md);
+  padding: 0 var(--w-s-8);
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  user-select: all;
+}
+.w-wf-share .url > .w-ic {
+  color: var(--w-text-4);
+}
+.w-wf-share .url > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-wf-share-msg {
+  min-height: var(--w-lh-sm);
+  margin-top: calc(var(--w-s-8) * -1);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-share .qr-row {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-12);
+  padding: var(--w-s-8);
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-panel);
+}
+.w-wf-share .txt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-1);
+  white-space: nowrap;
+}
+.w-wf-share .txt > .w-ic {
+  color: var(--w-text-3);
+}
+/* ---------- Setup doctor ---------- */
+.w-wf-doctor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-wf-doctor-head {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-ready {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  padding: var(--w-s-8) var(--w-s-12);
+  border-radius: var(--w-r-lg);
+  background: var(--w-ok-soft);
+  color: var(--w-text-1);
+}
+.w-wf-ready > .w-ic {
+  color: var(--w-ok);
+}
+.w-wf-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-check {
+  border-radius: var(--w-r-lg);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-check.open {
+  background: var(--w-bg-panel);
+}
+.w-wf-check .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  width: 100%;
+  min-height: calc(36px + var(--w-dh));
+  padding: var(--w-s-8) var(--w-s-12);
+  border-radius: var(--w-r-lg);
+}
+.w-wf-check button.hd {
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-check button.hd:hover {
+  background: var(--w-hover);
+}
+.w-wf-check .mk {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--w-bg-control);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+}
+.w-wf-check.ok .mk {
+  background: var(--w-ok-soft);
+  color: var(--w-ok);
+}
+.w-wf-check.problem .mk {
+  background: var(--w-err-soft);
+  color: var(--w-err-text);
+}
+.w-wf-check.checking .mk {
+  background: none;
+}
+.w-wf-check .nm {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-1);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.w-wf-check.ok .nm {
+  color: var(--w-text-2);
+  font-weight: 400;
+}
+.w-wf-check .dt {
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+}
+.w-wf-check .chev {
+  margin-left: auto;
+  color: var(--w-text-4);
+}
+.w-wf-check .bd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  padding: 0 var(--w-s-12) var(--w-s-12) 40px;
+}
+.w-wf-check .bd[hidden] {
+  display: none;
+}
+.w-wf-check .bd p {
+  margin: 0;
+  color: var(--w-text-2);
+  line-height: var(--w-lh-md);
+}
+.w-wf-check .bd p.what {
+  color: var(--w-text-3);
+}
+.w-wf-check .cmd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  max-width: 100%;
+}
+.w-wf-check .cmd .w-code {
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.w-wf-check .acts {
+  display: flex;
+  gap: var(--w-s-4);
+}
+.w-wf-token-row {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+}
+.w-wf-token-row .w-field-wrap {
+  flex: 1;
+}
+.w-wf-token-row .w-field {
+  padding-right: var(--w-s-2);
+}
+.w-wf-tokst {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  min-height: calc(20px + var(--w-dh));
+  color: var(--w-text-3);
+  line-height: var(--w-lh-md);
+}
+.w-wf-tokst > .w-ic {
+  margin-top: 2px;
+}
+.w-wf-tokst .w-spin {
+  margin-top: 3px;
+}
+.w-wf-tokst.ok {
+  color: var(--w-text-1);
+}
+.w-wf-tokst.ok > .w-ic {
+  color: var(--w-ok);
+}
+.w-wf-tokst.bad {
+  color: var(--w-text-1);
+}
+.w-wf-tokst.bad > .w-ic {
+  color: var(--w-err-text);
+}
+.w-wf-tokst .col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  min-width: 0;
+}
+.w-wf-tokst .scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--w-s-4);
+}
+.w-wf-tokst code.raw {
+  color: var(--w-text-3);
+  word-break: break-word;
+}
+/* Where to make the token: the service's mark and the path to it, then the scopes to give it. */
+.w-wf-token-how {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-wf-token-how .where {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-token-how .where > .w-ic {
+  flex: none;
+  color: var(--w-text-2);
+}
+.w-wf-token-how .where .w-crumbs {
+  flex: 1;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.w-wf-token-make {
+  align-self: flex-start;
+}
+.w-wf-token-how .scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--w-s-4);
+}
+.w-wf-token .df {
+  align-items: center;
+}
+.w-wf-token-safe {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  white-space: nowrap;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+/* ---------- Frame map ---------- */
+.w-wf-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-wf-map-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--w-s-12);
+}
+.w-wf-map-head .srch {
+  width: 220px;
+}
+.w-wf-map-sum {
+  display: flex;
+  gap: var(--w-s-12);
+  color: var(--w-text-2);
+  font-size: var(--w-fs-sm);
+}
+.w-wf-map-table td {
+  vertical-align: middle;
+}
+.w-wf-map-table td:nth-child(2) {
+  width: 200px;
+}
+.w-wf-map-table .w-select {
+  width: 100%;
+}
+.w-wf-map-table tr.unmapped td {
+  background: var(--w-bg-panel);
+}
+.w-wf-map-table .fr {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-wf-map-table .fr > .w-ic,
+.w-wf-map-table .bp > .w-ic {
+  color: var(--w-text-4);
+}
+.w-wf-map-table .fr .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-wf-map-table .fr .sz {
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  white-space: nowrap;
+}
+.w-wf-map-table .bp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  white-space: nowrap;
+}
+/* ---------- Classes panel ---------- */
+.w-wf-classes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-wf-classes-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-wf-classes-head .row {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-wf-classes-head .w-t-muted {
+  font-size: var(--w-fs-xs);
+}
+.w-wf-ctree {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-wf-crow {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  height: var(--w-h-row);
+  padding: 0 var(--w-s-8) 0 var(--w-s-2);
+  border-radius: var(--w-r-md);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-wf-crow:hover {
+  background: var(--w-hover);
+}
+.w-wf-crow.on {
+  background: var(--w-bg-control);
+}
+.w-wf-crow.combo {
+  padding-left: var(--w-s-24);
+}
+.w-wf-crow .tw {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--w-text-4);
+}
+.w-wf-crow .w-cls {
+  height: calc(20px + var(--w-dh));
+  font-size: var(--w-fs-xs);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-wf-crow.unused .w-cls {
+  opacity: 0.6;
+}
+.w-wf-crow .n {
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+}
+/* Renaming a class in place: an InlineRename the width of a long class name, not the whole row. */
+.w-wf-rename {
+  flex: 0 1 140px;
+}
+.w-wf-rename input {
+  font-size: var(--w-fs-xs);
+}
+.w-wf-uses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  padding: var(--w-s-8);
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-panel);
+}
+.w-wf-uses .hd {
+  padding: var(--w-s-2) var(--w-s-4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-wf-width .hd,
+  .w-wf-width .pv,
+  .w-wf-push,
+  .w-wf-push .hd,
+  .w-wf-key,
+  .w-wf-key .chord,
+  .w-wf-check,
+  .w-wf-check button.hd,
+  .w-wf-crow,
+  .w-wf-width:hover .pv {
+    transform: none;
+  }
+}

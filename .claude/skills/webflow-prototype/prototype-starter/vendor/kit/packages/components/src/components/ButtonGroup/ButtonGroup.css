@@ -1,0 +1,139 @@
+/* ButtonGroup's styles. Loaded by styles/index.css, which sets the order.
+   Buttons joined into one control: the members touch, and each after the first draws a faint 1 px line on its
+   leading edge, lighter than its fill, so the group reads as one control lightly parted, not as buttons with a dark
+   gap between them. Only the group's outer corners stay round. Members are the library's own Button, IconButton and
+   Select trigger. */
+
+.w-bgroup {
+  --w-bgroup-h: var(--w-h-md);
+  --w-bgroup-r: var(--w-r-lg);
+  --w-bgroup-line: rgb(255 255 255 / 0.08);
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  isolation: isolate;
+}
+.w-bgroup > * {
+  position: relative;
+}
+.w-bgroup > :not(:first-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--w-bgroup-line);
+  pointer-events: none;
+}
+.w-bgroup.v > :not(:first-child)::after {
+  inset: 0 0 auto 0;
+  width: auto;
+  height: 1px;
+}
+.w-bgroup.sm {
+  --w-bgroup-h: var(--w-h-sm);
+  --w-bgroup-r: var(--w-r-sm);
+}
+.w-bgroup.lg {
+  --w-bgroup-h: var(--w-h-lg);
+}
+/* In a bar, a group is the bar's control height, as every control there is (LAYOUT §11): its members line up on the
+   bar's centre line with the controls beside it. */
+.w-titlebar .w-bgroup {
+  --w-bgroup-h: var(--w-ctl);
+}
+.w-bgroup.v {
+  flex-direction: column;
+}
+
+/* Every member: the group's height, square corners. */
+.w-bgroup > .w-btn,
+.w-bgroup > .w-ib,
+.w-bgroup > .w-select {
+  flex: none;
+  height: var(--w-bgroup-h);
+  border-radius: 0;
+}
+.w-bgroup.v > .w-btn,
+.w-bgroup.v > .w-select {
+  width: 100%;
+}
+.w-bgroup.v > .w-btn {
+  justify-content: flex-start;
+}
+/* An IconButton is quiet on its own; in a group it takes a secondary Button's fill, so the members read as one. */
+.w-bgroup > .w-ib {
+  width: var(--w-bgroup-h);
+  background: var(--w-bg-control);
+  color: var(--w-text-2);
+}
+.w-bgroup.v > .w-ib {
+  width: 100%;
+}
+.w-bgroup > .w-ib:hover {
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-1);
+}
+.w-bgroup > .w-ib.on {
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+}
+.w-bgroup > .w-select {
+  min-width: 0;
+}
+/* A split button whose main half is primary: its arrow is primary too, so the two read as one blue control, parted
+   by a light line. */
+.w-bgroup > .w-btn.primary ~ .w-ib {
+  background: var(--w-accent);
+  color: var(--w-text-on-accent);
+}
+.w-bgroup > .w-btn.primary ~ .w-ib::after,
+.w-bgroup > .w-btn.primary:not(:first-child)::after {
+  background: rgb(255 255 255 / 0.24);
+}
+/* One shadow for the whole group, not one per member: a member's own drop shadow would fall across its neighbour
+   at the join. Each member keeps only its top highlight. */
+.w-bgroup:has(> .w-btn.primary) {
+  border-radius: var(--w-bgroup-r);
+  box-shadow: var(--w-shadow-btn);
+}
+.w-bgroup > .w-btn.primary {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.w-bgroup > .w-btn.primary ~ .w-ib:hover {
+  background: var(--w-accent-hi);
+}
+.w-bgroup > .w-btn.primary ~ .w-ib:active {
+  background: var(--w-accent-lo);
+}
+/* A joined button doesn't shrink when pressed: its edges would part from its neighbours'. Its fill answers instead. */
+.w-bgroup > .w-btn:active {
+  transform: none;
+}
+.w-bgroup > .w-btn:not(.primary, .ghost, .danger):active,
+.w-bgroup > .w-ib:active,
+.w-bgroup > .w-select:active {
+  background: var(--w-gray-6);
+}
+/* The focused member's ring draws over its neighbours. */
+.w-bgroup > :focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/* The outer corners. */
+.w-bgroup:not(.v) > :first-child {
+  border-start-start-radius: var(--w-bgroup-r);
+  border-end-start-radius: var(--w-bgroup-r);
+}
+.w-bgroup:not(.v) > :last-child {
+  border-start-end-radius: var(--w-bgroup-r);
+  border-end-end-radius: var(--w-bgroup-r);
+}
+.w-bgroup.v > :first-child {
+  border-start-start-radius: var(--w-bgroup-r);
+  border-start-end-radius: var(--w-bgroup-r);
+}
+.w-bgroup.v > :last-child {
+  border-end-start-radius: var(--w-bgroup-r);
+  border-end-end-radius: var(--w-bgroup-r);
+}

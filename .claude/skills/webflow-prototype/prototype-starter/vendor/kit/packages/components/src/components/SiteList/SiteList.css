@@ -1,0 +1,153 @@
+/* SiteList's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Sites as aligned rows: the heading row and every site share one set of columns (site, made with, next, last change,
+   the menu's room), faint hairlines part the sites, and a narrow list drops its quieter columns first. What's next is
+   a tag, never cut: its column keeps the tag's width, and the site's domain gives way instead. */
+.w-sites {
+  container-type: inline-size;
+  min-width: 0;
+}
+/* One set of columns for the heading and every site: the rows are subgrids of it, so a column sized by its widest
+   tag is the same width in every row. */
+.w-sites-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(max-content, 1fr) minmax(0, 1.3fr) 28px;
+  column-gap: 12px;
+}
+.w-sites-list,
+.w-site,
+.w-sites-head,
+.w-site-main {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.w-sites-head,
+.w-site-main {
+  align-items: center;
+  padding: 0 8px;
+}
+.w-sites-head {
+  height: 28px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--w-sep);
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  line-height: var(--w-lh-xs);
+  font-weight: 500;
+}
+.w-site {
+  position: relative;
+}
+/* A hairline between sites, inset to the rows' padding; it gives way next to the row under the pointer. */
+.w-site + .w-site::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--w-sep);
+  pointer-events: none;
+}
+.w-site:hover::before,
+.w-site:hover + .w-site::before,
+.w-site.is-open::before,
+.w-site.is-open + .w-site::before {
+  opacity: 0;
+}
+.w-site-main {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: var(--w-r-md);
+  background: none;
+  color: var(--w-text-3);
+  font: inherit;
+  font-size: var(--w-fs-sm);
+  text-align: start;
+  transition: background-color var(--w-dur-fast);
+}
+.w-site-main:hover,
+.w-site.is-open .w-site-main {
+  background: var(--w-hover);
+}
+.w-site-main:active {
+  background: var(--w-pressed);
+}
+.w-site-main > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.w-site-main .nm {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--w-text-1);
+  font-size: var(--w-fs-md);
+  font-weight: 500;
+}
+/* The domain gives way before the name. */
+.w-site-main .dm {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-site-main .fl {
+  flex: none;
+}
+.w-site-main .pf svg {
+  flex: none;
+}
+.w-site-main .pf > span,
+.w-site-main .ls {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-site-main .ls {
+  display: block;
+}
+/* The menu sits in the row's last column, seen on hover, with keyboard focus in the row, or while it's open. */
+.w-site .mo {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity var(--w-dur-fast);
+}
+.w-site:hover .mo,
+.w-site:focus-within .mo,
+.w-site.is-open .mo {
+  opacity: 1;
+}
+@media (hover: none) {
+  .w-site .mo {
+    opacity: 1;
+  }
+}
+
+/* Narrow: the last change goes first, then what it's made with. */
+@container (max-width: 640px) {
+  .w-sites-grid {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(max-content, 1fr) 28px;
+  }
+  .w-sites-head .ls,
+  .w-site-main .ls {
+    display: none;
+  }
+}
+@container (max-width: 440px) {
+  .w-sites-grid {
+    grid-template-columns: minmax(0, 1fr) max-content 28px;
+  }
+  .w-sites-head .pf,
+  .w-site-main .pf {
+    display: none;
+  }
+}

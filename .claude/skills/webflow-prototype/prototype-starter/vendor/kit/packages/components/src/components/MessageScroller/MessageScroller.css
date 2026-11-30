@@ -1,0 +1,53 @@
+/* MessageScroller's styles. Loaded by styles/index.css, which sets the order.
+   A scroll box that stays at its newest content; the Jump to latest button floats over its foot, centred, while
+   you are scrolled up. The box has no surface of its own: it sits on whatever holds it. */
+
+.w-msgscroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.w-msgscroll > .sc {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+.w-msgscroll > .sc > .ct {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.w-msgscroll > .jump {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--w-s-12);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: w-msgscroll-in var(--w-dur) var(--w-ease);
+}
+.w-msgscroll > .jump > * {
+  pointer-events: auto;
+  background: var(--w-bg-control-hi);
+  box-shadow: var(--w-shadow-float);
+}
+.w-msgscroll > .jump > .w-btn:hover {
+  background: var(--w-gray-6);
+}
+@keyframes w-msgscroll-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-msgscroll > .jump {
+    animation: none;
+  }
+}

@@ -1,0 +1,417 @@
+/* Overlays's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-menu .grp {
+  padding: 8px 8px 4px;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+}
+/* Menus and popovers */
+.w-menu {
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  padding: var(--w-pad-panel);
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-overlay);
+}
+.w-mi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--w-h-row);
+  padding: 0 8px;
+  border-radius: var(--w-r-md);
+  color: var(--w-text-2);
+  text-align: left;
+}
+/* A menu item is one line (LAYOUT §11, No wrapping): the menu grows to fit it. The label always shows whole; the note
+   on the right gives way first (it shrinks a thousand times faster) and never runs past 240 px, cut with an ellipsis
+   and whole in its tooltip. */
+.w-mi {
+  white-space: nowrap;
+}
+.w-mi > .tx {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-mi > .k {
+  flex: 0 1000 auto;
+  min-width: 0;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 12px;
+}
+/* An item with a second line under its label (`detail`): as tall as its two lines, the second quieter. */
+.w-mi.two {
+  height: auto;
+  min-height: var(--w-h-row);
+  padding-block: 4px;
+}
+.w-mi > .lines {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.w-mi > .lines > .tx,
+.w-mi > .lines > .d {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-mi > .lines > .d {
+  color: var(--w-text-4);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-mi:hover,
+.w-mi.is-hover {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+.w-mi .k {
+  margin-left: auto;
+  color: var(--w-text-4);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-mi svg {
+  color: var(--w-text-3);
+}
+.w-menu hr {
+  border: 0;
+  height: 1px;
+  background: var(--w-sep);
+  margin: 4px 8px;
+}
+.w-menu.flat {
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.w-menu .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+}
+.w-menu .head b {
+  display: block;
+  color: var(--w-text-1);
+  font-weight: 500;
+  font-size: var(--w-fs-md);
+}
+.w-menu .head small {
+  color: var(--w-text-3);
+}
+/* Command palette */
+.w-pal {
+  width: 600px;
+  border-radius: var(--w-r-3xl);
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-overlay);
+  overflow: hidden;
+}
+.w-pal .in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  color: var(--w-text-1);
+  font-size: var(--w-fs-lg);
+}
+.w-pal .in .ph {
+  color: var(--w-text-4);
+}
+.w-pal .crumb {
+  font-size: var(--w-fs-sm);
+  color: var(--w-text-1);
+  background: var(--w-bg-control-hi);
+  padding: 4px 8px;
+  border-radius: var(--w-r-sm);
+}
+.w-pal .list {
+  padding: var(--w-s-8);
+  box-shadow: 0 -1px 0 var(--w-sep);
+}
+.w-pal .g {
+  padding: 8px var(--w-row-inset) 4px;
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+  color: var(--w-text-4);
+}
+/* Rows on the 4 grid, 32 (36 Relaxed) for the palette's larger text, with their words the row inset inside the fill:
+   on the list's 8 px box edge, so they line up with the field's text at 16. */
+.w-pal .it {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--w-h-lg);
+  padding: 0 var(--w-row-inset);
+  border-radius: var(--w-r-lg);
+  color: var(--w-text-2);
+  font-size: var(--w-fs-md);
+}
+.w-pal .it.on {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+.w-pal .it .cur {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--w-text-4);
+  flex: 0 1000 auto;
+  min-width: 0;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-block: 2px;
+}
+/* One line per item: a long name or note is cut short rather than wrapped, and the list scrolls inside the window. */
+.w-pal .it > .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-pal .it > span:has(> .w-kbds) {
+  flex: none;
+}
+.w-pal .list {
+  max-height: min(440px, calc(100vh - 220px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-gray-5) transparent;
+}
+.w-pal .it .w-kbds {
+  margin-left: 12px;
+}
+.w-pal .it .cur + .w-kbds {
+  margin-left: 12px;
+}
+.w-pal .it > .w-kbds:first-of-type:not(.cur + .w-kbds) {
+  margin-left: auto;
+}
+.w-pal .ft {
+  display: flex;
+  gap: 16px;
+  padding: 8px 16px;
+  color: var(--w-text-4);
+  font-size: calc(11.5px + var(--w-dt));
+  box-shadow: 0 -1px 0 var(--w-sep);
+}
+.w-pal .ft span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+/* Dialog */
+.w-dialog {
+  width: 440px;
+  border-radius: var(--w-r-3xl);
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-overlay);
+  overflow: hidden;
+}
+.w-dialog.wide {
+  width: 640px;
+  max-width: calc(100vw - 48px);
+}
+.w-dialog.wide .db {
+  max-height: min(560px, calc(100vh - 220px));
+  overflow-y: auto;
+}
+/* 24 on all four sides, 16 between the header, the body and the footer. */
+.w-dialog .dh {
+  padding: 24px 24px 0;
+}
+.w-dialog .dh p {
+  margin: 8px 0 0;
+  color: var(--w-text-3);
+  font-size: calc(12.5px + var(--w-dt));
+  line-height: var(--w-lh-md);
+}
+.w-dialog .db {
+  padding: 16px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.w-dialog .df {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 16px 24px 24px;
+}
+.w-dialog > :is(.dh, .db):last-child {
+  padding-bottom: 24px;
+}
+/* Notice */
+.w-notice {
+  width: 340px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: var(--w-r-xl);
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-overlay);
+}
+.w-notice .ic {
+  margin-top: 1px;
+  color: var(--w-ok);
+  display: inline-grid;
+}
+.w-notice.err .ic {
+  color: var(--w-err);
+}
+.w-notice.warn .ic {
+  color: var(--w-warn);
+}
+.w-notice.info .ic {
+  color: var(--w-text-2);
+}
+.w-notice .t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w-notice .t b {
+  color: var(--w-text-1);
+  font-weight: 600;
+}
+.w-notice .t > span:not(.acts) {
+  color: var(--w-text-3);
+}
+.w-notice .acts {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.w-notice .raw {
+  margin: 8px 0 0;
+  padding: 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-app);
+  color: var(--w-text-3);
+  font: var(--w-fs-xs)/var(--w-lh-sm) var(--w-mono);
+  white-space: pre-wrap;
+}
+/* Tooltip */
+.w-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--w-r-sm);
+  background: #000;
+  color: var(--w-text-1);
+  font-size: calc(11.5px + var(--w-dt));
+  box-shadow: var(--w-shadow-float);
+}
+.w-pal .it[hidden],
+.w-pal .g[hidden] {
+  display: none;
+}
+.w-mi.on {
+  color: var(--w-text-1);
+}
+.w-mi .chk {
+  margin-left: auto;
+  color: var(--w-accent-text);
+  display: inline-grid;
+}
+.w-pal .in input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--w-text-1);
+  font: inherit;
+}
+.w-pal .in input::placeholder {
+  color: var(--w-text-4);
+}
+.w-pal .list .grp {
+  display: contents;
+}
+.w-tip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.w-tip-anchor > .w-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 50;
+  pointer-events: none;
+  animation: w-tip 120ms var(--w-ease-out);
+}
+/* Shown at once after a neighbour's tooltip: it is already being read, so it doesn't fade in again. */
+.w-tip-anchor > .w-tip.now {
+  animation: none;
+}
+.w-tip-anchor.below > .w-tip {
+  bottom: auto;
+  top: calc(100% + 8px);
+  animation-name: w-tip-below;
+}
+.w-tip.wide {
+  white-space: normal;
+  width: max-content;
+  max-width: 280px;
+  line-height: var(--w-lh-sm);
+}
+.w-tip-anchor.wide > .w-tip {
+  left: 0;
+  transform: none;
+  animation-name: w-tip-start;
+}
+.w-mi.danger {
+  color: var(--w-err-text);
+}
+.w-mi.danger svg {
+  color: var(--w-err-text);
+}
+.w-mi.danger:hover {
+  background: var(--w-err-soft);
+}
+/* ---------- Shortcut sheet ---------- */
+.w-dialog.w-wf-keys {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  height: min(600px, calc(100vh - 64px));
+}
+/* ---------- Token dialog ---------- */
+.w-dialog.w-wf-token {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+}
+@keyframes w-tip-below {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -2px);
+  }
+}
+@keyframes w-tip-start {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

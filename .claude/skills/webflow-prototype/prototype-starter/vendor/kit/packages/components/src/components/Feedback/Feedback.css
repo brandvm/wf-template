@@ -1,0 +1,133 @@
+/* Feedback's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Progress */
+.w-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--w-bg-control-hi);
+  overflow: hidden;
+}
+.w-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--w-accent);
+}
+.w-bar.ok i {
+  background: var(--w-ok);
+}
+/* Total not known: a short piece sweeps across, slow and even. With reduced motion it holds still, half lit. */
+.w-bar.indet i {
+  width: 40%;
+  animation: w-bar-sweep 1.6s var(--w-ease) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-bar.indet i {
+    width: 100%;
+    opacity: 0.4;
+    animation: none;
+  }
+}
+.w-spin {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  background: conic-gradient(var(--w-text-1) 0 25%, rgb(255 255 255 / 0.18) 0);
+  -webkit-mask: radial-gradient(circle, transparent 55%, #000 57%);
+  mask: radial-gradient(circle, transparent 55%, #000 57%);
+  animation: w-rot 0.8s linear infinite;
+}
+.w-skel {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--w-bg-control)
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.06) 50%, transparent 70%) -50vw 0 / 150vw
+    100% repeat-x fixed;
+  animation: w-skel 2.2s linear infinite;
+}
+.w-shimmer {
+  color: var(--w-text-3);
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, var(--w-text-3) 40%, var(--w-text-1) 50%, var(--w-text-3) 60%) 100% 0 /
+    300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: w-sweep 2s linear infinite;
+}
+.w-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px;
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-panel);
+}
+.w-step .ic {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+  display: grid;
+  place-items: center;
+  color: var(--w-text-3);
+  flex: none;
+}
+.w-step.run .ic {
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+}
+.w-step.wait {
+  opacity: 0.55;
+}
+.w-step code {
+  font: 500 var(--w-fs-sm) var(--w-mono);
+  color: var(--w-text-1);
+}
+.w-step .nm {
+  font-weight: 500;
+  color: var(--w-text-1);
+  white-space: nowrap;
+}
+.w-step .sum {
+  flex: 1;
+  min-width: 0;
+  color: var(--w-text-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-step .st {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--w-text-4);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-step.err .sum,
+.w-step.err .st {
+  color: var(--w-err-text);
+}
+.w-step.ok .st svg {
+  color: var(--w-ok);
+}
+@keyframes w-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes w-bar-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes w-skel {
+  to {
+    background-position: 100vw 0;
+  }
+}

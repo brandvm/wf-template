@@ -1,0 +1,194 @@
+/* List's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Rows: tree, list, settings navigation */
+.w-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--w-h-row);
+  padding: 0 var(--w-row-inset, 8px);
+  border-radius: var(--w-r-md);
+  color: var(--w-text-2);
+  white-space: nowrap;
+  transition: background-color var(--w-dur-fast);
+}
+.w-row:hover,
+.w-row.is-hover {
+  background: var(--w-hover);
+}
+.w-row.on {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+.w-row.on .ic {
+  color: var(--w-accent-text);
+}
+.w-row .car {
+  width: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--w-text-4);
+  flex: none;
+}
+/* The icon slot centres what it holds (an icon, an avatar, a dot) on the row's text, never on a text baseline, and is
+   at least an avatar wide, so names start in one column whether a row leads with a 14 px icon or a 16 px avatar. */
+.w-row .ic {
+  color: var(--w-text-3);
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+}
+.w-row .ic > * {
+  display: grid;
+  place-items: center;
+}
+/* A row's name shows whole; its hint on the right (a path, a count) gives way first and never runs past 160 px. */
+.w-row .nm {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-row .tg {
+  flex: 0 1000 auto;
+  margin-left: auto;
+  padding-left: 12px;
+  min-width: 0;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+.w-row.dim {
+  color: var(--w-text-4);
+}
+.w-row.lg {
+  height: calc(30px + var(--w-dh));
+  font-size: calc(12.5px + var(--w-dt));
+}
+.w-group-label {
+  /* The label starts where its rows' content does: the row inset inside the rows' fills. */
+  padding: 12px var(--w-row-inset, 8px) 4px;
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+  color: var(--w-text-4);
+  letter-spacing: 0.02em;
+}
+.w-frow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(30px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: var(--w-r-md);
+  color: var(--w-text-2);
+  white-space: nowrap;
+}
+/* The leading status (a dot, a spinner while busy, a switch) sits in a slot at least 12 px wide, on the content edge:
+   a dot turning into a spinner never moves the words after it. */
+.w-frow > .lead {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-width: 12px;
+}
+.w-frow:hover,
+.w-frow.is-hover {
+  background: var(--w-hover);
+}
+.w-frow small {
+  margin-left: auto;
+  color: var(--w-text-4);
+  font-size: calc(11.5px + var(--w-dt));
+}
+button.w-frow {
+  width: 100%;
+  text-align: left;
+}
+.w-frow[aria-expanded="true"] {
+  background: var(--w-hover);
+}
+.w-frow small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A footer row's status icon in colour (the words keep theirs), and a toned hint that can be a button of its own. */
+.w-frow.warn > .lead > svg {
+  color: var(--w-warn);
+}
+.w-frow.err > .lead > svg {
+  color: var(--w-err-text);
+}
+.w-frow-hint {
+  margin-left: auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-4);
+  font-size: 11.5px;
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-frow-hint > .t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button.w-frow-hint:hover,
+.w-frow-hint[aria-expanded="true"] {
+  background: var(--w-hover);
+  color: var(--w-text-2);
+}
+.w-frow-hint.warn {
+  color: var(--w-warn);
+}
+.w-frow-hint.err {
+  color: var(--w-err-text);
+}
+.w-frow-hint.ok {
+  color: var(--w-ok);
+}
+.w-frow-hint.accent {
+  color: var(--w-accent-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-frow-hint {
+    transition: none;
+  }
+}
+.w-row.hidden {
+  display: none;
+}
+/* ---------- Lists ---------- */
+button.w-row {
+  width: 100%;
+  text-align: left;
+}
+/* Divided: a faint hairline between rows, inset to their padding, that gives way beside the row under the pointer. */
+.w-list.divided > * + * {
+  position: relative;
+}
+.w-list.divided > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--w-row-inset, 8px);
+  right: var(--w-row-inset, 8px);
+  height: 1px;
+  background: var(--w-sep);
+  pointer-events: none;
+}
+.w-list.divided > :hover::before,
+.w-list.divided > :hover + *::before {
+  opacity: 0;
+}
+.w-list-group {
+  display: flex;
+  flex-direction: column;
+}

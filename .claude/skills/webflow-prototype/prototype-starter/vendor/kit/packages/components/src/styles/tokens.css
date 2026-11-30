@@ -1,0 +1,191 @@
+/* Weftly 0.3 design tokens. A pro design tool on near-black: surfaces step up in lightness instead of using borders;
+   blue (#007AFF) only for the main action, selection and focus; green / amber / red only for status. */
+:root {
+  /* Palette: neutral greys with the faintest cool tint, so panels read as one material */
+  --w-gray-0: #0b0b0c;
+  --w-gray-1: #111112;
+  --w-gray-2: #141415;
+  --w-gray-3: #1c1c1e;
+  --w-gray-4: #242427;
+  --w-gray-5: #2c2c30;
+  --w-gray-6: #36363b;
+  --w-gray-7: #48484e;
+  --w-gray-8: #6b6b72;
+  --w-gray-9: #94949b;
+  --w-gray-10: #c9c9ce;
+  --w-gray-11: #f4f4f5;
+  --w-blue: #007aff;
+  --w-blue-hi: #1f8bff;
+  --w-blue-lo: #0062cc;
+  --w-blue-text: #5aa9ff;
+  --w-green: #32d74b;
+  --w-amber: #ffd60a;
+  --w-red: #ff453a;
+  --w-red-text: #ff6961;
+
+  /* Surfaces, darkest to lightest */
+  --w-bg-app: var(--w-gray-0); /* window, canvas */
+  --w-bg-panel: var(--w-gray-2); /* side panels, cards, settings groups */
+  --w-bg-float: var(--w-gray-3); /* floating bars, menus, popovers, dialogs, notices */
+  --w-bg-control: var(--w-gray-4); /* fields, segments, secondary buttons */
+  --w-bg-control-hi: var(--w-gray-5); /* segment thumb, hovered control, avatars */
+  --w-bg-scrim: rgb(0 0 0 / 0.45);
+  --w-hover: rgb(255 255 255 / 0.045);
+  --w-pressed: rgb(255 255 255 / 0.08);
+  --w-sep: rgb(255 255 255 / 0.06); /* only between rows inside one surface, never around a rounded shape */
+
+  /* Text */
+  --w-text-1: var(--w-gray-11); /* titles, values, selected */
+  --w-text-2: var(--w-gray-10); /* body */
+  --w-text-3: var(--w-gray-9); /* labels, secondary (4.9:1 on panel) */
+  --w-text-4: var(--w-gray-8); /* hints, counts, placeholders (non-essential only) */
+  --w-text-on-accent: #ffffff;
+
+  /* Accent and status */
+  --w-accent: var(--w-blue);
+  --w-accent-hi: var(--w-blue-hi);
+  --w-accent-lo: var(--w-blue-lo);
+  --w-accent-soft: rgb(0 122 255 / 0.16);
+  --w-accent-text: var(--w-blue-text);
+  --w-ok: var(--w-green);
+  --w-warn: var(--w-amber);
+  --w-err: var(--w-red);
+  --w-err-text: var(--w-red-text);
+  --w-ok-soft: rgb(50 215 75 / 0.16);
+  --w-warn-soft: rgb(255 214 10 / 0.12);
+  --w-err-soft: rgb(255 69 58 / 0.14);
+  --w-focus: var(--w-blue-text);
+  /* Bound to a variable. Purple means only this, as in Webflow and Framer. */
+  --w-bind: #b794ff;
+  --w-bind-soft: rgb(183 148 255 / 0.16);
+  /* Bridge for the shared 0.2 helpers (the woven-w mark in art.js reads --wt-accent) */
+  --wt-accent: var(--w-accent);
+
+  /* Type */
+  --w-font: "Inter", -apple-system, system-ui, sans-serif;
+  --w-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --w-fs-xs: 11px;
+  --w-fs-sm: 12px;
+  --w-fs-md: 13px;
+  --w-fs-lg: 15px;
+  --w-fs-xl: 20px;
+  --w-lh-xs: 14px;
+  --w-lh-sm: 16px;
+  --w-lh-md: 18px;
+  --w-lh-lg: 20px;
+  --w-lh-xl: 26px;
+  --w-track-tight: -0.01em;
+  --w-track-display: -0.02em;
+  --w-track-caps: 0.04em;
+
+  /* Space: the only spacing steps (docs/LAYOUT.md section 11). 2 is for a segmented control's inset alone. */
+  --w-s-2: 2px;
+  --w-s-4: 4px;
+  --w-s-8: 8px;
+  --w-s-12: 12px;
+  --w-s-16: 16px;
+  --w-s-24: 24px;
+  --w-s-32: 32px;
+
+  /* Radius */
+  --w-r-xs: 4px;
+  --w-r-sm: 6px;
+  --w-r-md: 7px;
+  --w-r-lg: 8px;
+  --w-r-xl: 11px;
+  --w-r-2xl: 12px;
+  --w-r-3xl: 14px;
+  --w-r-full: 999px;
+
+  /* Sizes */
+  --w-h-sm: 24px;
+  --w-h-md: 28px;
+  --w-h-lg: 32px;
+  --w-h-row: 28px;
+  --w-titlebar: 38px;
+  --w-toolbar: 40px;
+  --w-panel-l: 248px;
+  --w-panel-r: 272px;
+  --w-panel-head: 36px;
+  --w-pad-panel: 8px;
+  --w-rail: 44px;
+  /* Alignment (docs/LAYOUT.md section 11). The title bar is 38 px in both densities (the window buttons fix it) and
+     its controls --w-ctl-title; the toolbar under it is 40 (44 Relaxed) and its controls --w-ctl-tool, 6 px
+     from its top and bottom. --w-ctl-tool is the LensSwitch's base height (--w-h-md), so the lens tray keeps its
+     own design in the toolbar and every other control matches it. Each bar hands
+     its own to its controls as --w-ctl. Groups in a bar are
+     --w-gap-group apart (the hairline in the middle), controls in a group --w-gap-ctl. A row's content starts
+     --w-row-inset inside its fill: in a panel, fills sit on the box edge (the panel's padding) and content on the
+     content edge, 8 further in. A popover opens --w-pop-gap below its trigger. */
+  --w-ctl-title: 28px;
+  --w-ctl-tool: 28px;
+  --w-gap-ctl: 4px;
+  --w-gap-group: 12px;
+  --w-row-inset: 8px;
+  --w-pop-gap: 4px;
+  /* Bars keep the same space at both ends, 8, in both densities (LAYOUT §11, Equal ends). */
+  --w-bar-end: 8px;
+  /* Client tabs: the open tab and the toolbar under it are one surface, --w-tab-surface, two steps lighter than the
+     title bar so the open tab stands out from it. Its top corners are --w-tab-radius: the close button's 4 plus its
+     4 px inset, so the two are concentric (outer = inner + gap). Its foot flares out into the toolbar by
+     --w-tab-flare. The strip keeps a whole flare of room inside each end, so the first and last tabs flare in full,
+     and a tab's edge sits --w-tab-inset from the control beside the strip (the logo menu, "+"): the flare plus 4 clear.
+     A chevron covers --w-tab-more of an end while tabs are out of view there: the flare's room, a 28 px button and
+     a --w-tab-fade fade. A tab is --w-tab-h tall, flush with the title bar's foot: the title bar's content box, 6
+     below its top, so its centre line is y 22. The title bar and its controls are the same size in both densities
+     (38 and 28), so these are too; Relaxed would override them below if the title bar ever grew. */
+  --w-tab-surface: var(--w-gray-3);
+  /* A hovered tab there: quieter than --w-hover, which on the title bar is as light as the open tab itself. */
+  --w-tab-hover: rgb(255 255 255 / 0.04);
+  --w-tab-h: 32px;
+  --w-tab-radius: 8px;
+  --w-tab-flare: 8px;
+  --w-tab-inset: 12px;
+  --w-tab-fade: 16px;
+  --w-tab-more: 52px;
+
+  /* Density: how much taller every other control is, and how much larger its text, than compact. Components
+     write their own sizes as calc(Npx + var(--w-dh)) and calc(Npx + var(--w-dt)), so a density is only tokens. */
+  --w-dh: 0px;
+  --w-dt: 0px;
+
+  /* Elevation (shadows only; no outlines) */
+  --w-shadow-btn: 0 1px 2px rgb(0 0 0 / 0.4);
+  --w-shadow-float:
+    inset 0 1px 0 rgb(255 255 255 / 0.04), 0 10px 30px -6px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.35);
+  --w-shadow-overlay:
+    inset 0 1px 0 rgb(255 255 255 / 0.05), 0 30px 80px -10px rgb(0 0 0 / 0.8), 0 4px 12px rgb(0 0 0 / 0.4);
+  --w-shadow-page: 0 24px 60px -20px rgb(0 0 0 / 0.8);
+
+  /* Motion: controls answer within 200 ms; content may take longer */
+  --w-dur-fast: 80ms;
+  --w-dur: 140ms;
+  --w-dur-slow: 200ms;
+  --w-ease: cubic-bezier(0.64, 0.05, 0, 1);
+  --w-ease-out: var(--w-ease); /* one curve for everything; -out is kept as an alias */
+}
+
+/* Densities: the same components at two sizes (docs/LAYOUT.md section 8). :root holds Compact, the app's default;
+   Relaxed is a step roomier. Set data-density="relaxed" on any element, or WeftlyProvider's density prop, to relax
+   everything inside it. */
+[data-density="relaxed"] {
+  --w-fs-xs: 12px;
+  --w-fs-sm: 13px;
+  --w-fs-md: 14px;
+  --w-fs-lg: 16px;
+  --w-lh-xs: 16px;
+  --w-lh-sm: 18px;
+  --w-lh-md: 20px;
+  --w-lh-lg: 22px;
+  --w-h-sm: 28px;
+  --w-h-md: 32px;
+  --w-h-lg: 36px;
+  --w-h-row: 32px;
+  --w-toolbar: 44px;
+  --w-pad-panel: 12px;
+  --w-rail: 48px;
+  --w-panel-head: 40px;
+  --w-ctl-tool: 32px;
+  --w-dh: 4px;
+  --w-dt: 1px;
+}

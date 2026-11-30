@@ -1,0 +1,81 @@
+/* Field's styles. Loaded by styles/index.css, which sets the order. */
+
+html[data-kbd] .w-field:focus-within,
+.w-field.is-focus-ring {
+  outline: 2px solid var(--w-focus);
+  outline-offset: 2px;
+}
+/* A key chip inside a field would match the field's fill and disappear, so it goes one step lighter there. */
+.w-field .w-kbd {
+  background: var(--w-gray-6);
+  color: var(--w-text-2);
+}
+.w-field:focus-within .w-kbd {
+  background: var(--w-gray-7);
+}
+/* Fields */
+.w-field-wrap {
+  width: 100%;
+  min-width: 0;
+}
+.w-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  height: var(--w-h-md);
+  padding: 0 8px;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  transition: background-color var(--w-dur-fast);
+}
+.w-field:hover,
+.w-field.is-hover {
+  background: var(--w-bg-control-hi);
+}
+.w-field:focus-within,
+.w-field.is-focus {
+  background: var(--w-gray-6);
+}
+.w-field > svg {
+  color: var(--w-text-4);
+}
+.w-field input {
+  flex: 1;
+  min-width: 60px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.w-field input::placeholder {
+  color: var(--w-text-4);
+}
+.w-field.error {
+  background: var(--w-err-soft);
+}
+.w-field-msg {
+  font-size: var(--w-fs-xs);
+  color: var(--w-text-4);
+  margin-top: 4px;
+}
+.w-field-msg.error {
+  color: var(--w-err-text);
+}
+.w-field.mono input {
+  font-family: var(--w-mono);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-field.sm {
+  height: calc(26px + var(--w-dh));
+  border-radius: var(--w-r-sm);
+  gap: 4px;
+}
+.w-field:has(input:disabled) {
+  opacity: 0.45;
+  pointer-events: none;
+}

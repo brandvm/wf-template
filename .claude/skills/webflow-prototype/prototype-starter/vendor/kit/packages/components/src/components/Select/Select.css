@@ -1,0 +1,112 @@
+/* Select's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: calc(26px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  font-weight: 500;
+}
+.w-select:hover,
+.w-select.is-hover {
+  background: var(--w-bg-control-hi);
+}
+.w-select svg {
+  color: var(--w-text-4);
+}
+/* Select variant="inline": quiet text and a chevron inside another control (a field's unit, the prompt's mode). */
+.w-select-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  height: calc(22px + var(--w-dh));
+  padding: 0 4px;
+  border-radius: var(--w-r-xs);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  white-space: nowrap;
+  transition:
+    background-color var(--w-dur-fast) var(--w-ease),
+    color var(--w-dur-fast) var(--w-ease);
+}
+.w-select-inline:hover,
+.w-select-inline[aria-expanded="true"] {
+  background: var(--w-hover);
+  color: var(--w-text-1);
+}
+.w-select-inline > svg:last-child {
+  color: var(--w-text-4);
+}
+.w-select-inline.ok {
+  color: var(--w-ok);
+}
+.w-select-inline.warn {
+  color: var(--w-warn);
+}
+.w-select-inline.err {
+  color: var(--w-err-text);
+}
+.w-select-inline.accent {
+  color: var(--w-accent-text);
+}
+.w-select-inline[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+/* A switcher never changes width (LAYOUT §11): chip and inline selects size to their widest option. */
+.w-select-size {
+  display: inline-grid;
+  justify-items: start;
+}
+.w-select-size > * {
+  grid-area: 1 / 1;
+}
+.w-select-size > .ghost::before {
+  content: attr(data-l);
+  visibility: hidden;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-select-inline {
+    transition: none;
+  }
+}
+.w-chip-menu {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 220px;
+  height: calc(20px + var(--w-dh));
+  padding: 0 4px 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-1);
+  font-size: var(--w-fs-sm);
+  font-weight: 500;
+}
+.w-chip-menu .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-chip-menu svg {
+  flex: none;
+  color: var(--w-text-3);
+}
+.w-chip-menu:hover,
+.w-chip-menu.is-hover,
+.w-chip-menu[aria-expanded="true"] {
+  background: var(--w-gray-6);
+}
+/* A long Select scrolls inside the window instead of running off it; the chosen option is scrolled into sight. */
+.w-select-menu {
+  max-height: min(440px, calc(100vh - 16px));
+  overflow-y: auto;
+}
