@@ -13,6 +13,16 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.2.0 — 2026-11-30
+
+The localhost prototype now lives in the repo, as `prototype/`, and is committed with everything else. Before, `new-project` put it in the workspace beside the repo, where it was never versioned: the approved design reference existed on one machine only.
+
+**For client repos:** nothing breaks: the scripts look for `prototype/` in the repo first, then `../prototype`. To move an existing prototype in, see the lesson "The prototype lived outside the repo and was never versioned" (lessons/loader-release-ci.md): move the folder, set `"prototypeDir": "prototype"` in `webflow-build.config.json`, update the workspace's `.claude/launch.json` and hook paths, scan it for keys (client repos are public), commit.
+
+- **`scripts/new-project.mjs`:** copies the prototype starter to `prototype/` in the repo (also with `--no-workspace`) and writes `"prototypeDir": "prototype"`; the workspace `CLAUDE.md` points there.
+- **`webflow-build/scripts/lib.mjs`** (`wf:preflight`, `wf:styles`) and **`scripts/progress.mjs`:** find `prototype/` in the repo, then `../prototype`.
+- **Docs:** README, the webflow-prototype and webflow-build skills, `docs/progress.md`; a new lesson in `lessons/loader-release-ci.md`.
+
 ## 1.0.1 — 2026-11-20
 
 `pnpm test` passes in a client repo straight after `pnpm new-project`; before this, a new client repo's first push failed CI.

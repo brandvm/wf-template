@@ -87,10 +87,11 @@ What `pnpm new-project` does, and the person's steps after it, in order.
    ```
    This sets the `package.json` name, the **Project facts** in `AGENTS.md`,
    `REPO` in `loader.html`, the title of `docs/handoff/HANDOFF.md`, and
-   writes `webflow-build.config.json`. Around the repo it sets up the
-   workspace: `CLAUDE.md` (imports `AGENTS.md`, `GOTCHAS.md` and
-   `docs/handoff/`), `.mcp.json`, links to the skills, `prototype/` and
-   `Assets/`. It only does that when the folder holds nothing but the
+   writes `webflow-build.config.json`. It copies the prototype starter to
+   `prototype/` in the repo, so the prototype is committed with everything
+   else. Around the repo it sets up the workspace: `CLAUDE.md` (imports
+   `AGENTS.md`, `GOTCHAS.md` and `docs/handoff/`), `.mcp.json`, links to
+   the skills and `Assets/`. It only does that when the folder holds nothing but the
    repo, and never overwrites a file (`--no-workspace` skips it).
 2. Repo Settings → Pages → Source: **GitHub Actions**; Collaborators and
    teams → add the `developers` team (Write).

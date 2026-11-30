@@ -246,12 +246,13 @@ export function findItem(group, text) {
 }
 
 /**
- * Whether the Prototype stage counts: a site whose workspace has a localhost
- * prototype (`new-project` makes ../prototype) or one with a Prototype tick.
+ * Whether the Prototype stage counts: a site with a localhost prototype
+ * (`new-project` makes prototype/ in the repo; older workspaces have
+ * ../prototype) or one with a Prototype tick.
  */
 export function fromFigma(p, plan, dir = root) {
   if (Object.keys(p.ticks[`${plan.id}/build/Prototype`] ?? {}).length) return true;
-  return fs.existsSync(path.join(dir, '../prototype/package.json'));
+  return ['prototype/package.json', '../prototype/package.json'].some((f) => fs.existsSync(path.join(dir, f)));
 }
 
 /** A plan's first stage with something left to do (pages from the config; components from the file). */

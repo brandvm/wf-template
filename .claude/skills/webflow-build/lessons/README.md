@@ -10,7 +10,7 @@ of them every session.
 | [designer.md](designer.md) | Designer and canvas: How the Designer, the canvas and publishing behave: combos, components, tag styles, forms, grids, empty elements. | 52 |
 | [css.md](css.md) | Repo CSS: Repo CSS against the Designer: cascade, focus, fixed children, overflow. | 32 |
 | [js.md](js.md) | JavaScript modules: Modules, GSAP, Lenis, Barba, Finsweet and Webflow's own scripts. | 51 |
-| [loader-release-ci.md](loader-release-ci.md) | Loader, release and CI: The three snippets, releases with jsDelivr tags, and the CI checks. | 23 |
+| [loader-release-ci.md](loader-release-ci.md) | Loader, release and CI: The three snippets, releases with jsDelivr tags, and the CI checks. | 24 |
 
 Webflow's own default stylesheet, what any unset property falls back
 to, is in [../reference/](../reference/README.md).
@@ -277,6 +277,7 @@ to, is in [../reference/](../reference/README.md).
 
 **Loader, release and CI** ([loader-release-ci.md](loader-release-ci.md))
 
+- The prototype lived outside the repo and was never versioned
 - Template tests assume the template's own state and fail in a client repo
 - A GitHub Pages outage leaves staging on the old bundle
 - A site duplicated from the starter runs the template's bundle
