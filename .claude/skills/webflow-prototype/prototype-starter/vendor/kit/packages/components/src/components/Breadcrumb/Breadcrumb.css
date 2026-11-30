@@ -1,0 +1,28 @@
+/* Breadcrumb's styles. Loaded by styles/index.css, which sets the order. */
+
+/* A path to a place: steps with an arrow icon between them, the last one the place itself. */
+.w-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  line-height: var(--w-lh-sm);
+}
+.w-crumbs > li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.w-crumbs > li.sep {
+  color: var(--w-text-4);
+}
+.w-crumbs > li[aria-current] {
+  color: var(--w-text-1);
+  font-weight: 500;
+}

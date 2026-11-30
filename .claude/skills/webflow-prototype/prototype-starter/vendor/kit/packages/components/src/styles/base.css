@@ -1,0 +1,158 @@
+/* What every part relies on, loaded before the parts: focus, optical centring, the text utilities. Each part's own
+   styles are beside it, in components/<Part>/<Part>.css; rules several parts share that must come after them are in
+   shared-components.css. */
+
+/* Weftly 0.3 components. Every state is a fill or text change, never a border. The .is-hover / .is-pressed / .is-focus
+   classes mirror the real states so the library can show them side by side. */
+.w {
+  color: var(--w-text-2);
+  font: var(--w-fs-sm)/var(--w-lh-sm) var(--w-font);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01", "tnum";
+  letter-spacing: -0.003em;
+}
+:where(.w) *,
+:where(.w) *::before,
+:where(.w) *::after {
+  box-sizing: border-box;
+}
+:where(.w) button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: default;
+}
+/* Focus. A click focuses quietly (fields lift one step). The ring is for the keyboard only: it appears when you Tab or use
+   arrows (html[data-kbd], set by behaviour.js) and goes away as soon as you use the mouse. Text inputs never draw their own
+   outline; their field shows it. */
+.w :focus {
+  outline: none;
+}
+html[data-kbd] .w :focus-visible,
+.w .is-focus:not(.w-field) {
+  outline: 2px solid var(--w-focus);
+  outline-offset: 2px;
+}
+html[data-kbd] .w input:focus-visible,
+html[data-kbd] .w textarea:focus-visible {
+  outline: none;
+}
+.w-t-title {
+  color: var(--w-text-1);
+  font-size: var(--w-fs-xl);
+  line-height: var(--w-lh-xl);
+  font-weight: 600;
+  letter-spacing: var(--w-track-display);
+}
+.w-t-head {
+  color: var(--w-text-1);
+  font-size: var(--w-fs-md);
+  line-height: var(--w-lh-md);
+  font-weight: 600;
+  letter-spacing: var(--w-track-tight);
+}
+.w-t-label {
+  color: var(--w-text-1);
+  font-size: calc(11.5px + var(--w-dt));
+  line-height: var(--w-lh-sm);
+  font-weight: 600;
+}
+.w-t-caps {
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  line-height: var(--w-lh-xs);
+  font-weight: 600;
+  letter-spacing: var(--w-track-caps);
+  text-transform: uppercase;
+}
+.w-t-muted {
+  color: var(--w-text-3);
+}
+.w-t-hint {
+  color: var(--w-text-4);
+}
+.w-mono {
+  font-family: var(--w-mono);
+}
+/* Code, keys and sample output are in the code font, never the browser's own monospace, a touch smaller than the
+   text around them (mono reads larger than Inter at the same size). No specificity, so a part's own rule wins. */
+:where(.w) :where(code, kbd, samp, pre) {
+  font-family: var(--w-mono);
+  font-size: 0.92em;
+}
+.w-fill {
+  width: 100%;
+}
+/* Read by screen readers, not shown. */
+.w-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes w-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes art-pulse {
+  0% {
+    stroke-dashoffset: 16;
+    opacity: 1;
+  }
+  40% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  41%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+@keyframes art-ring {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+@keyframes art-lift {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  8%,
+  22% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes art-face {
+  0%,
+  30%,
+  100% {
+    fill: var(--w-bg-control-hi);
+  }
+  8%,
+  22% {
+    fill: var(--w-accent);
+  }
+}
+@keyframes art-bar {
+  50% {
+    fill: var(--w-gray-4);
+  }
+}

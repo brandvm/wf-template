@@ -1,0 +1,199 @@
+/* Files's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-files-tree {
+  flex: 1 1 auto;
+  min-height: 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 8px;
+  border-radius: var(--w-r-md);
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-gray-5) transparent;
+}
+.w-files-tree.drop {
+  background: var(--w-accent-soft);
+}
+.w-files-none {
+  padding: 8px;
+  color: var(--w-text-4);
+}
+/* The filter is a Field; this only places it over the rows. */
+.w-files-filter {
+  width: auto;
+  margin: 0 4px 4px;
+}
+/* Open editors */
+.w-openeds {
+  display: flex;
+  flex-direction: column;
+}
+.w-openeds-n {
+  margin-left: 4px;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+.w-openeds-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 8px;
+  display: flex;
+  flex-direction: column;
+}
+.w-opened {
+  padding: 0 2px 0 0;
+  gap: 0;
+}
+.w-opened .open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 8px;
+  color: inherit;
+  text-align: left;
+}
+.w-opened .nm {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-opened .dir {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+.w-opened.preview .nm {
+  font-style: italic;
+}
+.w-opened > .x {
+  flex: none;
+}
+/* Unsaved: a dot in the close button's place (its idle mark), until you point at the row. */
+.w-opened > .x .idle .w-dot {
+  background: var(--w-text-2);
+}
+/* File preview: images and fonts in the editor's place */
+.w-preview {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-panel);
+  overflow: hidden;
+}
+.w-preview-stage {
+  flex: 1;
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+}
+.w-preview-stage.checker {
+  background-color: var(--w-gray-2);
+  background-image: conic-gradient(
+    var(--w-gray-3) 25%,
+    transparent 0 50%,
+    var(--w-gray-3) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+.w-preview-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.w-preview-font {
+  width: 100%;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--w-text-1);
+}
+.w-preview-font .aa {
+  font-size: 72px;
+  line-height: 1;
+}
+.w-preview-font .abc {
+  color: var(--w-text-2);
+  font-size: var(--w-fs-lg);
+  line-height: calc(22px + 2 * var(--w-dt));
+  overflow-wrap: anywhere;
+}
+.w-preview-font p {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-preview-font .px {
+  flex: none;
+  width: 22px;
+  color: var(--w-text-4);
+  font: var(--w-fs-xs) var(--w-font);
+  font-variant-numeric: tabular-nums;
+}
+.w-preview-none {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--w-text-3);
+}
+.w-preview figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--w-bg-float);
+  color: var(--w-text-2);
+  font-size: var(--w-fs-sm);
+}
+.w-preview figcaption .nm {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-preview figcaption .facts {
+  color: var(--w-text-4);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.w-fileicon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.w-fileicon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.w-drag-ghost {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  padding: 4px 8px;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-float);
+  color: var(--w-text-1);
+  font: 500 var(--w-fs-sm) var(--w-font);
+  white-space: nowrap;
+  box-shadow: var(--w-shadow-float);
+}

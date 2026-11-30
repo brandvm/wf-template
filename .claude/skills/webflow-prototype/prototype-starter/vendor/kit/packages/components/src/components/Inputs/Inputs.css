@@ -1,0 +1,235 @@
+/* Inputs's styles. Loaded by styles/index.css, which sets the order. */
+
+html[data-kbd] .w-textarea:focus-visible {
+  outline: 2px solid var(--w-focus);
+  outline-offset: 2px;
+}
+.w-textarea {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  font: inherit;
+  resize: none;
+  outline: none;
+}
+.w-textarea:focus {
+  background: var(--w-gray-6);
+}
+/* ---------- Editing inputs ---------- */
+.w-numfield {
+  cursor: text;
+}
+.w-numfield input {
+  min-width: 0;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.w-numfield .pre {
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  cursor: ew-resize;
+  user-select: none;
+  padding-right: 2px;
+}
+.w-numfield .pre:hover {
+  color: var(--w-text-2);
+}
+.w-numfield .unit {
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+.w-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--w-r-md);
+  text-align: left;
+  width: 100%;
+}
+.w-radio:hover {
+  background: var(--w-hover);
+}
+.w-radio.on {
+  background: var(--w-accent-soft);
+}
+.w-radio .mark {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--w-bg-control-hi);
+  flex: none;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--w-dur) var(--w-ease);
+}
+.w-radio .mark::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform var(--w-dur-slow) var(--w-ease);
+}
+.w-radio.on .mark {
+  background: var(--w-accent);
+}
+.w-radio.on .mark::after {
+  transform: scale(1);
+}
+.w-radio .tx-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w-radio b {
+  color: var(--w-text-1);
+  font-weight: 500;
+}
+.w-radio small {
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+/* RadioGroup variant="card": cards side by side (the host picker), each a surface step up, the chosen one tinted. */
+.w-radios.card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--w-s-12);
+}
+.w-radio.card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--w-s-8);
+  padding: var(--w-s-12) var(--w-s-16) var(--w-s-16);
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-panel);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-radio.card:hover {
+  background: var(--w-bg-float);
+}
+.w-radio.card.on {
+  background: var(--w-accent-soft);
+}
+.w-radio.off {
+  opacity: 0.6;
+}
+.w-radio.off:hover {
+  background: none;
+}
+.w-radio.card.off:hover {
+  background: var(--w-bg-panel);
+}
+.w-radio.card .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-radio.card .hd b {
+  color: var(--w-text-1);
+  font-size: var(--w-fs-md);
+  font-weight: 600;
+  letter-spacing: var(--w-track-tight);
+}
+.w-radio.card .ic {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--w-r-md);
+  display: grid;
+  place-items: center;
+  background: var(--w-bg-control);
+  color: var(--w-text-2);
+  flex: none;
+}
+.w-radio.card.on .ic {
+  background: var(--w-accent);
+  color: var(--w-text-on-accent);
+}
+.w-radio.card .chk {
+  margin-left: auto;
+  width: 14px;
+  display: inline-grid;
+  color: var(--w-accent-text);
+}
+.w-radio.card .tx-col {
+  gap: var(--w-s-4);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-radio.card .why {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-warn);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-radio.card {
+    transition: none;
+  }
+}
+.w-combo {
+  position: relative;
+  width: 100%;
+}
+/* Drawn above the page (SuggestionList's anchor), so no panel clips it; it places and sizes itself. */
+.w-combo-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+.w-combo-list .w-mi .tx {
+  white-space: nowrap;
+}
+.w-combo-list .w-mi {
+  cursor: default;
+}
+/* ---------- Suggestions ---------- */
+/* Suggestions under a field that keeps focus (Combobox, the font search, the value editor, mentions). */
+.w-suggest {
+  display: flex;
+  flex-direction: column;
+}
+.w-suggest .w-mi {
+  flex: none;
+  cursor: default;
+}
+/* Nothing matches: a quiet line in place of the suggestions, lined up with their text. */
+.w-suggest > .empty {
+  display: flex;
+  align-items: center;
+  height: var(--w-h-row);
+  padding: 0 8px;
+  color: var(--w-text-3);
+  white-space: nowrap;
+}
+/* ---------- Number field with units (UnitField) ---------- */
+.w-numfield.units {
+  padding-right: 2px;
+}
+.w-numfield.none input {
+  color: var(--w-text-4);
+  cursor: default;
+}
+/* Units are shown in capitals, as Webflow does: lowercase "px" sits low in the button and never looks centred.
+   The line is trimmed to the capitals so they sit in the exact middle. The value itself stays "24px". */
+.w-numfield .w-select-inline .tx,
+.w-numfield-units .w-mi .tx {
+  text-transform: uppercase;
+  font-size: calc(10.5px + var(--w-dt));
+  font-weight: 600;
+  letter-spacing: var(--w-track-caps);
+  text-box: trim-both cap alphabetic;
+}

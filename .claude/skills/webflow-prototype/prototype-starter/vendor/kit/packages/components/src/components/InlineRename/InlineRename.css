@@ -1,0 +1,40 @@
+/* InlineRename's styles. Loaded by styles/index.css, which sets the order. */
+
+/* ---------- Inline rename ---------- */
+/* A field over a row's name while it is renamed; why a name can't be used shows under it. */
+.w-rename {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.w-rename input {
+  flex: 1;
+  min-width: 0;
+  height: calc(20px + var(--w-dh));
+  padding: 0 4px;
+  margin: 0 -4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--w-gray-6);
+  color: var(--w-text-1);
+  font: inherit;
+  outline: none;
+}
+.w-rename input[aria-invalid] {
+  background: var(--w-err-soft);
+}
+.w-rename .err {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: calc(100% + 2px);
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-float);
+  color: var(--w-err-text);
+  font-size: var(--w-fs-xs);
+  white-space: normal;
+}

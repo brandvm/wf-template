@@ -5,12 +5,10 @@ import { defineConfig } from 'vite';
 const root = import.meta.dirname;
 
 // kit (Weftly's design system: @weftly/components, @weftly/editor), used
-// only by the prototype canvas at /design/canvas. kit is private: it is not
-// in this repo or on npm. It is read as TypeScript source from a local
-// checkout (WEFTLY_KIT, or ~/Documents/Projects/weftlyhq/kit as seen from
-// <Client>/prototype). Without it the site pages run as usual and
-// /design/canvas says what it needs.
-const kit = process.env.WEFTLY_KIT ?? resolve(root, '../../../Projects/weftlyhq/kit');
+// only by the prototype canvas at /design/canvas. Its source is part of the
+// starter, in vendor/kit, read as TypeScript through the aliases below;
+// nothing outside the prototype folder is read.
+const kit = resolve(root, 'vendor/kit');
 const hasKit = existsSync(resolve(kit, 'packages/components/src/index.ts'));
 
 // Pages, at the URLs they will have in Webflow (folder/index.html). A CMS
@@ -19,7 +17,7 @@ const hasKit = existsSync(resolve(kit, 'packages/components/src/index.ts'));
 const pages = {
   home: 'index.html',
   // The prototype canvas: the site at three breakpoints, with Inspect and
-  // presence. A dev tool, never built in Webflow; needs kit.
+  // presence. A dev tool, never built in Webflow; built on vendor/kit.
   ...(hasKit ? { canvas: 'design/canvas/index.html' } : {}),
 };
 
@@ -92,7 +90,7 @@ const canvasNeedsKit = () => ({
     server.middlewares.use((req, res, next) => {
       if (!/^\/design\/canvas(\/|\/index\.html)?(\?|$)/.test(req.url ?? '')) return next();
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.end(`<!doctype html><meta charset="utf-8"><title>Prototype canvas</title><body style="font:15px/1.5 system-ui;max-width:36em;margin:15vh auto;padding:0 1.5em"><h1 style="font-size:20px">The canvas needs kit</h1><p>The prototype canvas is built from kit (Weftly's design system), which is private and not part of this template. Point <code>WEFTLY_KIT</code> at a local kit checkout, or keep one at <code>${kit}</code>, then restart <code>pnpm dev</code>.</p><p>Every other prototype page works without it.</p></body>`);
+      res.end(`<!doctype html><meta charset="utf-8"><title>Prototype canvas</title><body style="font:15px/1.5 system-ui;max-width:36em;margin:15vh auto;padding:0 1.5em"><h1 style="font-size:20px">The canvas needs kit</h1><p>The prototype canvas is built from kit (Weftly's design system), whose source belongs in <code>${kit}</code>. Copy <code>vendor/kit</code> from the template's prototype starter and restart <code>pnpm dev</code>.</p><p>Every other prototype page works without it.</p></body>`);
     });
   },
 });

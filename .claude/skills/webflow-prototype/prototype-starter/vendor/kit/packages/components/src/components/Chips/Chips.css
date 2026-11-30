@@ -1,0 +1,107 @@
+/* Chips's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Class chips: the base class is the strongest; combos sit beside it */
+.w-cls {
+  display: inline-flex;
+  align-items: center;
+  height: calc(22px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-accent);
+  color: var(--w-text-on-accent);
+  font-weight: 500;
+}
+.w-cls.combo {
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+}
+.w-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.w-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  white-space: nowrap;
+  height: calc(22px + var(--w-dh));
+  padding: 0 2px 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+  font: 500 calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-chip > button {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--w-r-xs);
+  display: inline-grid;
+  place-items: center;
+  color: var(--w-text-3);
+}
+.w-chip > button:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--w-text-1);
+}
+.w-chip.armed {
+  background: var(--w-err-soft);
+}
+.w-chip .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-chip {
+  max-width: 100%;
+}
+.w-chip.lead {
+  gap: 4px;
+  padding-left: 4px;
+}
+.w-chip > svg,
+.w-chip > .w-fileicon {
+  flex: none;
+  color: var(--w-text-3);
+}
+.w-chip .meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: var(--w-text-4);
+  font-family: var(--w-font);
+  white-space: nowrap;
+}
+.w-chip.neutral {
+  background: var(--w-bg-control-hi);
+}
+.w-chip.warn {
+  background: var(--w-warn-soft);
+}
+.w-chip.warn .meta > svg {
+  color: var(--w-warn);
+}
+/* An offer: something you could add, quiet until pointed at. */
+.w-chip.offer {
+  gap: 4px;
+  padding: 0 8px 0 4px;
+  background: none;
+  color: var(--w-text-3);
+  transition:
+    background-color 160ms var(--w-ease),
+    color 160ms var(--w-ease);
+}
+.w-chip.offer:hover {
+  background: var(--w-gray-6);
+  color: var(--w-text-1);
+}
+html[data-kbd] .w-chip.offer:focus-visible {
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-chip.offer {
+    transition: none;
+  }
+}

@@ -1,0 +1,80 @@
+/* Avatar's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Avatars */
+.w-av {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--w-r-sm);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-1);
+  font-size: 11px;
+  font-weight: 600;
+}
+.w-av.xs {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  font-size: 9.5px;
+}
+.w-av.lg {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.w-av.round {
+  border-radius: 50%;
+}
+/* The picture covers the tile; the initial under it shows until it has loaded. */
+.w-av.pic {
+  position: relative;
+  overflow: hidden;
+}
+.w-av > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.w-av > img.loading {
+  opacity: 0;
+}
+/* Teammates: each person has their own colour (like multiplayer cursors). Saving right now = spaced apart, with a ring in
+   their colour. Idle = overlapped in a stack after them, dimmed, no ring. */
+.w-avs {
+  display: flex;
+  align-items: center;
+}
+.w-avs .w-av {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  position: relative;
+  font-size: 10px;
+  color: var(--w-text-1);
+  background: var(--w-bg-control-hi);
+  flex: none;
+  transition: opacity var(--w-dur);
+}
+.w-avs .w-av.live {
+  box-shadow:
+    0 0 0 2px var(--w-bg-app),
+    0 0 0 3.5px var(--w-gray-8);
+  margin-right: 8px;
+}
+.w-avs .w-av.idle {
+  opacity: 0.55;
+  box-shadow: 0 0 0 2px var(--w-bg-app);
+}
+.w-avs .w-av.idle + .w-av.idle {
+  margin-left: -8px;
+}
+.w-avs .w-av:hover {
+  z-index: 2;
+  opacity: 1;
+}

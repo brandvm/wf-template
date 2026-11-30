@@ -1,0 +1,67 @@
+/* Switch's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Switch and checkbox (motion after affectUI, MIT): while pressed the thumb stretches toward where it's going; the tick
+   draws itself; the box gives a little on press. The track is 26 × 16 inside a 32 × 24 hit target. */
+.w-switch {
+  --w: 26px;
+  --h: 16px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--w) + 6px);
+  height: 24px;
+  margin: -4px -3px;
+  border-radius: var(--w-r-full);
+}
+.w-switch::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--w-r-full);
+  background: var(--w-bg-control-hi);
+  transition: background-color var(--w-dur) var(--w-ease);
+}
+/* The knob is drawn between a left and a right inset, not as a width that slides. Pressing pulls the far edge toward
+   the other side; releasing moves both. Each edge only ever travels between its two resting places, so the knob
+   cannot leave the track whatever the timing or easing. (A width plus a translate could: the width grew faster than
+   the knob moved.) */
+.w-switch::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 5px;
+  right: calc(var(--w) - var(--h) + 5px);
+  height: calc(var(--h) - 4px);
+  border-radius: var(--w-r-full);
+  background: var(--w-text-3);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  transition:
+    left var(--w-dur-slow) var(--w-ease),
+    right var(--w-dur-slow) var(--w-ease),
+    background-color var(--w-dur) var(--w-ease);
+}
+.w-switch.on::before {
+  background: var(--w-accent);
+}
+.w-switch.on::after {
+  left: calc(var(--w) - var(--h) + 5px);
+  right: 5px;
+  background: #fff;
+}
+.w-switch:not(.on):active::after {
+  right: calc(var(--w) - var(--h));
+}
+.w-switch.on:active::after {
+  left: calc(var(--w) - var(--h));
+}
+@media (hover: hover) {
+  .w-switch:not(.on):hover::before {
+    background: var(--w-gray-6);
+  }
+  .w-switch.on:hover::before {
+    background: var(--w-accent-hi);
+  }
+}

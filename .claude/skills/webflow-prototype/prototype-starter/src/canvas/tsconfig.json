@@ -1,7 +1,6 @@
 {
-  // The prototype canvas, checked on its own (pnpm check:canvas): it needs
-  // kit, read as source from a local checkout (see vite.config.js). Edit the
-  // two @weftly paths if kit is elsewhere.
+  // The prototype canvas, checked on its own (pnpm check:canvas), with kit's
+  // source from vendor/kit (see vite.config.js).
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     // kit's source uses ES2023 (findLast).
@@ -14,8 +13,8 @@
       "react/*": ["../../node_modules/@types/react/*"],
       "react-dom": ["../../node_modules/@types/react-dom/index.d.ts"],
       "react-dom/*": ["../../node_modules/@types/react-dom/*"],
-      "@weftly/components": ["../../../../../Projects/weftlyhq/kit/packages/components/src/index.ts"],
-      "@weftly/editor": ["../../../../../Projects/weftlyhq/kit/packages/editor/src/index.ts"]
+      "@weftly/components": ["../../vendor/kit/packages/components/src/index.ts"],
+      "@weftly/editor": ["../../vendor/kit/packages/editor/src/index.ts"]
     }
   },
   "include": ["."],

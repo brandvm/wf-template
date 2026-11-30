@@ -1,0 +1,119 @@
+/* Checklist's styles. Loaded by styles/index.css, which sets the order. */
+
+/* A group: its heading (title, count, action) on the rows' content edge, then the rows. */
+.w-cl-group + .w-cl-group {
+  margin-top: 8px;
+  padding-top: 4px;
+  box-shadow: inset 0 1px 0 var(--w-sep);
+}
+.w-cl-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--w-h-row);
+  padding: 0 var(--w-row-inset, 8px);
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+  color: var(--w-text-3);
+  white-space: nowrap;
+}
+.w-cl-head .nm {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-cl-head .ct {
+  flex: 0 1000 auto;
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+  color: var(--w-text-4);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.w-cl-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A row: tick, kind, words (the button), state, Run. Selection and hover are fills, never lines. */
+.w-cl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--w-h-row);
+  padding: 0 var(--w-row-inset, 8px);
+  border-radius: var(--w-r-md);
+  color: var(--w-text-2);
+  white-space: nowrap;
+  transition: background-color var(--w-dur-fast);
+}
+.w-cl-row.meta {
+  min-height: calc(var(--w-h-row) + 16px);
+}
+.w-cl-row:hover {
+  background: var(--w-hover);
+}
+.w-cl-row.on {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+.w-cl-row.done .nm,
+.w-cl-row.skipped .nm {
+  color: var(--w-text-4);
+}
+.w-cl-kind {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  color: var(--w-text-3);
+}
+.w-cl-row.on .w-cl-kind {
+  color: var(--w-text-2);
+}
+.w-cl-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.w-cl-text .nm,
+.w-cl-text small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-cl-text small {
+  font-size: var(--w-fs-xs);
+  color: var(--w-text-4);
+}
+.w-cl-row .w-tag {
+  flex: none;
+}
+.w-cl-running {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-cl-row {
+    transition: none;
+  }
+}

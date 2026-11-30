@@ -1,0 +1,283 @@
+/* Rules several parts share that must come after those parts (a bar's icons, disabled controls…), from what was
+   components.css. styles/index.css loads it after those parts and before the next group's. */
+
+/* Optical centring: labels are trimmed to cap height and alphabetic baseline, so they sit in the visual middle of their control. */
+.w .tx {
+  text-box: trim-both cap alphabetic;
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
+/* Icons in a bar's controls and the rail are 16; in small chips (the environment, the address's open button, a
+   tab's close, the arrows that open a menu) 14. */
+.w-titlebar .w-ic,
+.w-rail .w-ic {
+  width: 16px;
+  height: 16px;
+}
+/* What the width affects gives way first when the bar is narrow; it is always in the width's tooltip. */
+.w-handle {
+  width: 5px;
+  height: 48px;
+  border-radius: 3px;
+  background: var(--w-gray-6);
+}
+.w-handle:hover,
+.w-handle.is-hover {
+  background: var(--w-accent);
+  height: 64px;
+}
+.w-switch,
+.w-check,
+.w-row,
+.w-mi,
+.w-pal .it,
+.w-select,
+.w-select-inline,
+.w-chip-menu,
+.w-chip button,
+.w-card,
+.w-linkrow,
+.w-src,
+.w-frow,
+.w-addr,
+.w-logo {
+  cursor: default;
+}
+/* Things you can operate */
+.w-width,
+.w-handle {
+  cursor: ew-resize;
+}
+.w-chip.gone,
+.w-notice.gone {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 140ms,
+    transform 140ms;
+}
+.w-row:active,
+.w-linkrow:active,
+.w-src:active,
+.w-frow:active,
+.w-mi:active,
+.w-addr:active,
+.w-chip-menu:active,
+.w-select:active,
+.w-logo:active {
+  background: var(--w-pressed);
+}
+/* Every floating layer (a menu, a popover, a dialog's scrim) is on one level, so the one opened last, which comes
+   later in <body>, is on top: a Select's menu opens over the dialog it's in, a confirm dialog over its popover. */
+.w-pop {
+  position: fixed;
+  z-index: 200;
+  animation: w-pop 140ms var(--w-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-seg > .thumb,
+  .w-avs .w-av {
+    transition: none;
+  }
+  .w-btn,
+  .w-switch::after {
+    transition: none;
+  }
+  .w-btn.loading > span::after,
+  .w-skel,
+  .w-shimmer,
+  .w-spin {
+    animation: none;
+  }
+}
+/* Illustrations (art.js, after affectUI): empty states only */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.art-tile rect {
+  fill: var(--w-bg-panel);
+}
+.art-tile svg {
+  color: var(--w-text-3);
+}
+.art-line {
+  fill: none;
+  stroke: var(--w-bg-control-hi);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.art-pulse {
+  fill: none;
+  stroke: var(--w-accent-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 100;
+  stroke-dashoffset: 16;
+  animation: art-pulse 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  filter: drop-shadow(0 0 3px var(--w-accent));
+}
+.art-ring {
+  fill: none;
+  stroke: var(--w-accent);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-ring 3.6s ease-out 1.44s infinite;
+}
+.art-slab {
+  animation: art-lift 5.2s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+.art-slab .face {
+  fill: var(--w-bg-control-hi);
+  animation: art-face 5.2s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+.art-slab .side {
+  fill: var(--w-bg-control);
+}
+.art-win .frame {
+  fill: var(--w-bg-control);
+}
+.art-win .page {
+  fill: var(--w-bg-panel);
+}
+.art-win .dot {
+  fill: var(--w-gray-6);
+}
+.art-win .bar {
+  fill: var(--w-bg-control-hi);
+  animation: art-bar 2.4s ease-in-out infinite;
+}
+.art-win:not(.front) .bar {
+  opacity: 0.35;
+}
+.art-win.front .dot.d0 {
+  fill: var(--w-err);
+}
+.art-win.front .dot.d1 {
+  fill: var(--w-warn);
+}
+.art-win.front .dot.d2 {
+  fill: var(--w-ok);
+}
+.art-tabs .glow {
+  fill: var(--w-accent);
+  opacity: 0.35;
+}
+.wt-empty .art {
+  max-width: 320px;
+  margin: 0 auto 8px;
+}
+.ins-empty .art {
+  max-width: 150px;
+  margin: 0 auto 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-pulse,
+  .art-ring,
+  .art-slab,
+  .art-slab .face,
+  .art-win .bar {
+    animation: none;
+  }
+  .art-pulse {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-tip-anchor > .w-tip,
+  .w-seg-tip {
+    animation: none;
+  }
+}
+/* Disabled controls: dimmed and not clickable. */
+.w-switch[disabled],
+.w-check[disabled],
+.w-select[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-scrim,
+  .w-scrim-box,
+  .w-notices > div,
+  .w-combo-list {
+    animation: none;
+  }
+  .w-radio .mark::after {
+    transition: none;
+  }
+}
+.w .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.w-surface,
+.w-popover {
+  padding: 12px;
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-float);
+  box-shadow: var(--w-shadow-overlay);
+}
+/* ---------- File tree ---------- */
+.w-files {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.w-file {
+  position: relative;
+}
+.w-file.drop {
+  background: var(--w-accent-soft);
+}
+.w-file .gs {
+  flex: none;
+  width: 12px;
+  text-align: center;
+  font: 600 calc(10.5px + var(--w-dt)) var(--w-mono);
+}
+.w-file.st-modified .nm,
+.w-file.st-modified .gs {
+  color: var(--w-warn);
+}
+.w-file.st-added .nm,
+.w-file.st-added .gs,
+.w-file.st-untracked .nm,
+.w-file.st-untracked .gs {
+  color: var(--w-ok);
+}
+.w-file.st-deleted .nm {
+  text-decoration: line-through;
+  color: var(--w-text-4);
+}
+.w-file.st-deleted .gs,
+.w-file.st-conflict .gs,
+.w-file.st-conflict .nm {
+  color: var(--w-err-text);
+}
+/* Ignored by git: dimmed, never hidden. */
+.w-file.ignored .nm,
+.w-file.ignored .ic {
+  opacity: 0.5;
+}
+/* The part of a name that matches the filter. */
+.w-file .nm mark {
+  background: none;
+  color: var(--w-accent-text);
+  font-weight: 600;
+}
+.w-pop.w-menu hr {
+  border: 0;
+  height: 1px;
+  background: var(--w-sep);
+  margin: 4px 8px;
+}

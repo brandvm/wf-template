@@ -1,0 +1,145 @@
+/* TitleBar's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Title bar */
+/* The title bar: [lights · logo] [client tabs · +], 38 px. Its content box is the client tabs' height, --w-tab-h (32),
+   flush with its foot, so 6 px of padding sit above it and its centre line is y 22, not the bar's middle: the tabs
+   fill the box, and the window buttons, the logo menu, "+" and the chevrons (28) are centred in it. The toolbar under
+   it (also a .w-titlebar, which resets the padding): [lenses] [the lens's controls, flexible] [people · Share ·
+   toggle]. */
+/* Groups sit --w-gap-group apart with the hairline in the middle of the gap (it takes 1 of the 12 px, never more);
+   controls in a group --w-gap-ctl apart. The right end lines up with the right panel's inner edge (LAYOUT §11). */
+.w-titlebar {
+  --w-ctl: var(--w-ctl-title);
+  container: bar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: var(--w-titlebar);
+  padding-top: calc(var(--w-titlebar) - var(--w-tab-h));
+  padding-right: var(--w-bar-end);
+  background: var(--w-bg-app);
+  box-shadow: inset 0 -1px 0 var(--w-sep);
+  white-space: nowrap;
+}
+.w-bar-sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 calc((var(--w-gap-group) - 1px) / 2);
+  background: var(--w-sep);
+}
+.w-tb-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--w-gap-ctl);
+}
+.w-tb-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--w-gap-ctl);
+}
+.w-logo.dot {
+  position: relative;
+}
+.w-logo.dot::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--w-accent);
+  box-shadow: 0 0 0 2px var(--w-bg-app);
+}
+/* The toolbar: the client's own bar under the title bar. Its first lens lines up with the rail's buttons below. */
+.w-toolbar {
+  --w-ctl: var(--w-ctl-tool);
+  height: var(--w-toolbar);
+  padding: 0 var(--w-bar-end);
+}
+/* With a tab open, the toolbar under the title bar is the open tab's surface, and no hairline parts them. */
+.w-titlebar:has(> .w-client-tabs.open) {
+  box-shadow: none;
+}
+.w-titlebar:has(> .w-client-tabs.open) + .w-toolbar {
+  background: var(--w-tab-surface);
+}
+/* Every control in a bar is that bar's control height, --w-ctl (LAYOUT §11): buttons, fields, the lenses, the
+   breakpoints, people and Share. A segment is 4 shorter (a 2 px inset all round); what sits inside a control (the
+   address's chip and path, its open button) is 4 shorter too. Avatars are drawn smaller, centred in a control's box. */
+.w-titlebar :is(.w-ib:not(.xs), .w-you) {
+  width: var(--w-ctl);
+  height: var(--w-ctl);
+}
+.w-titlebar :is(.w-btn, .w-width, .w-avs) {
+  height: var(--w-ctl);
+}
+.w-titlebar .w-seg > button {
+  height: calc(var(--w-ctl) - 4px);
+}
+.w-titlebar .w-seg.icons > button {
+  width: calc(var(--w-ctl) - 4px);
+  min-width: 0;
+  padding: 0;
+}
+.w-titlebar :is(.w-chip-menu, .w-addr) {
+  height: calc(var(--w-ctl) - 4px);
+}
+.w-titlebar .w-bps > .w-chip-menu {
+  height: var(--w-ctl);
+}
+/* Small parts keep 14 px icons in the bars. The lens switch keeps its own base design: 14 px icons, as in the library. */
+.w-titlebar :is(.w-chip-menu, .w-addr-field .w-ib, .w-tab > .x, .w-logo, .w-seg.active-label) .w-ic {
+  width: 14px;
+  height: 14px;
+}
+.w-titlebar .w-addr-field .w-ib {
+  width: calc(var(--w-ctl) - 4px);
+  height: calc(var(--w-ctl) - 4px);
+}
+/* The window buttons: 14 px, 9 apart, from x 12, so they end at 72; the logo follows one group gap later. Centred
+   on the bar's centre line, y 22, like every other control in it. */
+.w-lights {
+  flex: none;
+  display: flex;
+  gap: 9px;
+  width: 72px;
+  padding: 0 0 0 12px;
+  margin-right: var(--w-gap-group);
+}
+.w-lights i {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: #3a3a3d;
+}
+/* In the app, macOS draws the real buttons over this space (14 px buttons from x 13, centred on y 22, as set by the
+   window). */
+.w-lights.native {
+  padding: 0;
+}
+.w-titlebar.bare {
+  padding-left: var(--w-pad-panel);
+}
+.w-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--w-ctl, var(--w-h-md));
+  padding: 0 4px;
+  border-radius: var(--w-r-md);
+  color: var(--w-text-3);
+}
+.w-logo:hover,
+.w-logo.is-hover {
+  background: var(--w-hover);
+}
+.w-logo > svg:first-child {
+  width: 20px;
+  height: 20px;
+}
