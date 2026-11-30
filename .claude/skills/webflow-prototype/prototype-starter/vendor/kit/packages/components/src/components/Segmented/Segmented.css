@@ -1,0 +1,195 @@
+/* Segmented's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Segmented control (thumb drawn by the selected item's fill) */
+/* Options share one width, the widest one's. When that doesn't fit, .fit gives each its own width with the
+   same padding, and any room left over is shared out evenly. */
+.w-seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-control);
+}
+.w-seg-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 50;
+  pointer-events: none;
+  animation: w-tip 120ms var(--w-ease-out);
+}
+/* The thumb glides under the selected item (placed by behaviour.js); without it, the item's own fill shows. */
+.w-seg > .thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 0;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control-hi);
+  box-shadow: var(--w-shadow-btn);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    left var(--w-dur-slow) var(--w-ease-out),
+    width var(--w-dur-slow) var(--w-ease-out),
+    opacity var(--w-dur-fast);
+}
+.w-seg.ready > .thumb {
+  opacity: 1;
+}
+.w-seg.ready > button.on {
+  background: none;
+  box-shadow: none;
+}
+.w-seg > button {
+  position: relative;
+  z-index: 1;
+}
+.w-seg:active > .thumb {
+  scale: 0.97;
+}
+.w-seg > button {
+  height: var(--w-h-sm);
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-3);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition:
+    color var(--w-dur-fast),
+    background-color var(--w-dur-fast);
+}
+.w-seg > button:hover,
+.w-seg > button.is-hover {
+  color: var(--w-text-1);
+}
+.w-seg > button.on {
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-1);
+  box-shadow: var(--w-shadow-btn);
+}
+.w-seg > button .n {
+  color: var(--w-text-4);
+  font-weight: 400;
+}
+.w-seg.icons > button {
+  min-width: 28px;
+  padding: 0;
+}
+.w-seg.full {
+  display: grid;
+}
+.w-seg.fit {
+  display: inline-flex;
+}
+.w-seg.full.fit {
+  display: flex;
+}
+.w-seg.fit > button {
+  flex: 1 1 auto;
+}
+/* Content widths: each option its icon and label plus 12 (16 Relaxed) on both sides, rounded up to the 4 px grid. */
+.w-seg.content > button {
+  flex: none;
+  padding: 0 calc(12px + var(--w-dh));
+  width: calc-size(fit-content, round(up, size, 4px));
+}
+.w-seg.mini > button {
+  height: calc(20px + var(--w-dh));
+  padding: 0 8px;
+  font-size: var(--w-fs-xs);
+  border-radius: 5px;
+}
+.w-seg.mini {
+  border-radius: var(--w-r-md);
+}
+.w-seg.mini > .thumb {
+  border-radius: 5px;
+}
+/* Wrapping (wrap): each option its own width on as many lines as it takes; the thumb follows the option's line. */
+.w-seg.wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+.w-seg.wrap > button {
+  flex: none;
+}
+.w-seg.wrap > .thumb {
+  bottom: auto;
+  transition:
+    left var(--w-dur-slow) var(--w-ease-out),
+    top var(--w-dur-slow) var(--w-ease-out),
+    width var(--w-dur-slow) var(--w-ease-out),
+    opacity var(--w-dur-fast);
+}
+.w-seg > button .pre {
+  color: var(--w-text-4);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-seg.wrap > .thumb {
+    transition: none;
+  }
+}
+/* The lenses (LAYOUT §3): only the active one shows its label; the others are icon-sized squares. LensSwitch sets each
+   segment's width; it changes in 160 ms. */
+.w-seg.active-label {
+  display: inline-flex;
+  --w-lens-pad: calc(12px + var(--w-dh));
+  --w-lens-gap: 6px;
+}
+.w-seg.active-label > button {
+  flex: none;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    width 160ms var(--w-ease),
+    color var(--w-dur-fast);
+}
+.w-seg.active-label > button.on {
+  padding: 0 var(--w-lens-pad);
+}
+.w-seg.active-label > button > .tx {
+  overflow: hidden;
+  white-space: nowrap;
+  margin-left: var(--w-lens-gap);
+  transition: opacity 160ms var(--w-ease);
+}
+.w-seg.active-label > button:not(.on) > .tx {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-seg.active-label > button,
+  .w-seg.active-label > button > .tx {
+    transition: none;
+  }
+}
+/* The weights: a wrapping Segmented, one width for every weight and as many columns as fit, so the rows line up
+   instead of wrapping ragged. Each is drawn in the chosen family at its own weight. */
+.w-seg.w-fp-weights {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+@keyframes w-tip {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 2px);
+  }
+}
+.w-seg > button:disabled {
+  opacity: 0.4;
+}

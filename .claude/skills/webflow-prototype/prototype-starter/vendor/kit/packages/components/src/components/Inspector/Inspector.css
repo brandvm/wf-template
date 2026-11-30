@@ -1,0 +1,290 @@
+/* Inspector's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-num {
+  display: flex;
+  align-items: center;
+  height: var(--w-h-md);
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+.w-num i {
+  font-style: normal;
+  color: var(--w-text-4);
+  font-weight: 400;
+  margin-right: 4px;
+}
+/* A panel section keeps the panel's two edges (LAYOUT §11). Boxes (fields, selects, chips, the box model, link
+   rows' fills) start on the box edge, the panel's padding; text (the title, labels, notes, the text inside a field)
+   starts on the content edge, --w-row-inset further in. On its own the section brings the panel's padding; inside a
+   PanelBody, which already has it, the section adds none. */
+.w-sec {
+  padding: var(--w-s-8) var(--w-pad-panel) var(--w-s-12);
+}
+.w-panel-body > .w-sec {
+  padding-inline: 0;
+}
+.w-sec + .w-sec {
+  box-shadow: 0 -1px 0 var(--w-sep);
+}
+.w-sec > .w-sec-head {
+  padding-inline: var(--w-row-inset);
+}
+.w-sec .w-kv > span {
+  padding-left: var(--w-row-inset);
+}
+/* Link rows fill from the box edge, so their words sit on the content edge. */
+.w-sec .w-linkrow,
+.w-sec .w-src:not(.accent) {
+  margin-inline: 0;
+}
+.w-sec button.w-linkrow,
+.w-sec button.w-src:not(.accent) {
+  width: 100%;
+}
+.w-kv {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  row-gap: var(--w-s-4);
+}
+.w-kv > span {
+  height: var(--w-h-md);
+  display: flex;
+  align-items: center;
+  color: var(--w-text-3);
+}
+.w-kv > b {
+  height: var(--w-h-md);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  font-weight: 500;
+  min-width: 0;
+}
+.w-kv > .pair {
+  display: flex;
+  gap: 4px;
+}
+.w-kv.plain > b {
+  background: none;
+  padding: 0;
+  color: var(--w-text-2);
+  font-weight: 400;
+}
+.w-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+.w-linkrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--w-h-lg);
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: var(--w-r-md);
+  color: var(--w-text-2);
+}
+.w-linkrow:hover,
+.w-linkrow.is-hover {
+  background: var(--w-hover);
+}
+.w-linkrow > span:last-child {
+  color: var(--w-text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.w-src {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--w-h-md);
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-2);
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-src:hover,
+.w-src.is-hover {
+  background: var(--w-hover);
+}
+.w-src i {
+  font-style: normal;
+  color: var(--w-text-4);
+}
+.w-src > .path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* tone="accent": a small blue file link inside a sentence. */
+.w-src.accent {
+  display: inline-flex;
+  gap: 4px;
+  height: 22px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 4px;
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+  vertical-align: middle;
+}
+.w-src.accent i {
+  color: var(--w-text-3);
+}
+.w-src.accent:hover {
+  background: rgb(0 122 255 / 0.26);
+}
+/* Box model: margin, padding and content nested, each ring wide enough that its four numbers never crowd */
+.w-box {
+  position: relative;
+  border-radius: var(--w-r-xl);
+  background: rgb(255 255 255 / 0.03);
+  padding: 24px 36px;
+  text-align: center;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.w-box .b2 {
+  position: relative;
+  border-radius: var(--w-r-lg);
+  background: rgb(255 255 255 / 0.045);
+  padding: 24px 34px;
+}
+.w-box .b3 {
+  border-radius: var(--w-r-sm);
+  background: var(--w-accent-soft);
+  padding: 12px 8px;
+  color: var(--w-text-1);
+  font-size: var(--w-fs-sm);
+  font-weight: 500;
+}
+.w-box .lab {
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  font-size: calc(9.5px + var(--w-dt));
+  font-weight: 600;
+  letter-spacing: var(--w-track-caps);
+  text-transform: uppercase;
+}
+.w-box .n {
+  position: absolute;
+  color: var(--w-text-2);
+  font-weight: 500;
+}
+.w-box .n.z {
+  color: var(--w-text-4);
+  font-weight: 400;
+}
+.w-box .n.t {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.w-box .n.b {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.w-box .n.l {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.w-box .n.r {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* Editable: each number is a field in the same place, filled while you type in it. */
+.w-box.editable input.n {
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--w-text-2);
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.w-box.editable input.n.z {
+  color: var(--w-text-4);
+  font-weight: 400;
+}
+.w-box.editable input.n:hover {
+  background: var(--w-hover);
+}
+.w-box.editable input.n:focus {
+  background: var(--w-gray-6);
+  color: var(--w-text-1);
+}
+html[data-kbd] .w-box.editable input.n:focus-visible {
+  outline: 2px solid var(--w-focus);
+  outline-offset: 1px;
+}
+.w-box.editable input.n.t {
+  top: 2px;
+}
+.w-box.editable input.n.b {
+  bottom: 2px;
+}
+.w-box.editable input.n.l {
+  left: 2px;
+}
+.w-box.editable input.n.r {
+  right: 2px;
+}
+.w-kv > .w-select {
+  height: var(--w-h-md);
+}
+.w-kv > .w-select .tx {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* React port: the same parts as real buttons (they were plain elements in the prototype). */
+button.w-src,
+button.w-linkrow {
+  width: calc(100% + 16px);
+  text-align: left;
+}
+button.w-src.accent {
+  width: auto;
+}
+.w-swatch-btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  border-radius: 4px;
+}
+.w-swatch-btn:hover {
+  background: var(--w-hover);
+}
+/* The bigger editor's button is an IconButton row action (reveal="hover"): it shows with the dot, on hover or focus. */
+html[data-kbd] .w-swatch-btn:focus-visible {
+  outline: 2px solid var(--w-focus);
+  outline-offset: 1px;
+}

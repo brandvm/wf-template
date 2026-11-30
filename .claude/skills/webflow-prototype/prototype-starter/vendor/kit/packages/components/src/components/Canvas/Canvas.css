@@ -1,0 +1,156 @@
+/* Canvas's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-pagectl {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--w-gap-ctl);
+}
+.w-drag-gap {
+  flex: 0 0 24px;
+  align-self: stretch;
+}
+/* The canvas bar: one slim bar above the page, on the panel surface, like a browser's */
+.w-addr-field {
+  flex: 1 1 auto;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--w-ctl, calc(24px + var(--w-dh)));
+  padding: 0 2px;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+}
+.w-addr {
+  flex: 1 1 auto;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  height: calc(20px + var(--w-dh));
+  padding: 0 6px;
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-2);
+  font-size: var(--w-fs-sm);
+  text-align: left;
+}
+.w-addr:hover,
+.w-addr.is-hover {
+  background: var(--w-hover);
+}
+.w-addr.static:hover,
+.w-addr.static:active {
+  background: none;
+}
+.w-addr-tx {
+  display: flex;
+  min-width: 0;
+}
+.w-addr-tx .head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-addr-tx b {
+  color: var(--w-text-1);
+  font-weight: 500;
+}
+.w-addr-tx .tail {
+  flex: none;
+}
+.w-bps {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--w-gap-ctl, 2px);
+}
+.w-width {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--w-h-sm);
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-1);
+  font-size: var(--w-fs-sm);
+  font-weight: 500;
+  cursor: ew-resize;
+}
+/* The width keeps room for four digits, so 991 and 1440 take the same space and nothing beside it moves. */
+.w-width > .tx {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.w-width:hover,
+.w-width.is-hover {
+  background: var(--w-hover);
+}
+.w-width i {
+  font-style: normal;
+  color: var(--w-text-4);
+  font-weight: 400;
+}
+/* Short ("Base", "≤ 991") and a steady width, so the buttons after it never move as the width changes. */
+.w-cascade {
+  min-width: 6ch;
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 4px 0 2px;
+}
+@container bar (max-width: 1599px) {
+  .w-cascade {
+    display: none;
+  }
+}
+/* Selection marks on the page */
+.w-sel {
+  position: relative;
+  border: 1.5px solid var(--w-accent);
+}
+.w-sel .lbl {
+  position: absolute;
+  left: -1.5px;
+  top: -21px;
+  display: flex;
+  gap: 2px;
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+}
+.w-sel .lbl span {
+  padding: 2px 4px;
+  border-radius: 4px 4px 0 0;
+  background: #2a2a2d;
+  color: var(--w-text-2);
+}
+.w-sel .lbl span.me {
+  background: var(--w-accent);
+  color: #fff;
+}
+.w-sel .sz {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--w-accent);
+  color: #fff;
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+}
+.w-sel .lbl button {
+  padding: 2px 4px;
+  border-radius: 4px 4px 0 0;
+  background: #2a2a2d;
+  color: var(--w-text-2);
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+}
+.w-sel .lbl button:hover {
+  color: var(--w-text-1);
+}

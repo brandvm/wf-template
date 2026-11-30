@@ -1,0 +1,33 @@
+/* Tree's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Tree: a row being dragged, and where it would land (a line before or after a row, or a fill to go inside). */
+.w-tree .w-row {
+  position: relative;
+}
+.w-tree .w-row.drag {
+  opacity: 0.4;
+}
+.w-tree .w-row.dim .nm,
+.w-tree .w-row.dim .ic {
+  opacity: 0.45;
+}
+.w-tree .w-row.drop-inside {
+  background: var(--w-accent-soft);
+}
+.w-tree .w-row.drop-before::before,
+.w-tree .w-row.drop-after::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--w-accent);
+  pointer-events: none;
+}
+.w-tree .w-row.drop-before::before {
+  top: -1px;
+}
+.w-tree .w-row.drop-after::after {
+  bottom: -1px;
+}

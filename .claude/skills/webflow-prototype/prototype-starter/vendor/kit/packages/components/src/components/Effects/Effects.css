@@ -1,0 +1,205 @@
+/* Effects' styles: BorderBeam, ThinkingOrb and ScrollFade. Loaded by styles/index.css, which sets the order. */
+
+/* ---------- Border beam ----------
+   A layer the size of the wrapped element, filled with a conic gradient that is clear for most of the turn and
+   bright near 70%, then cut down to its 1 px ring with a mask (the content box excluded from the whole box). A
+   registered angle turns the gradient; a blurred copy behind it is the glow. Learned from Border Beam by Jakub
+   Antalik (libraries.dev, MIT). */
+@property --w-beam-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --w-beam-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.w-beam {
+  --w-beam-c: var(--w-text-1);
+  --w-beam-r: 0px;
+  --w-beam-dur: 2000ms;
+  position: relative;
+  display: grid;
+  isolation: isolate;
+}
+.w-beam[data-tone="accent"] {
+  --w-beam-c: var(--w-accent);
+}
+.w-beam-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--w-beam-r);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--w-dur-slow) var(--w-ease);
+  /* Paused unless running: switched off, the beam fades out where it is rather than jumping home. */
+  animation: w-beam-turn var(--w-beam-dur) linear infinite paused;
+}
+.w-beam[data-active] > .w-beam-fx {
+  opacity: 1;
+}
+.w-beam[data-active]:not([data-paused]) > .w-beam-fx {
+  animation-play-state: running;
+}
+.w-beam[data-variant="line"] > .w-beam-fx {
+  animation-name: w-beam-run;
+}
+.w-beam-fx i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.w-beam-ring,
+.w-beam-glow > i {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--w-beam-angle),
+    transparent 0 58%,
+    color-mix(in srgb, var(--w-beam-c) 25%, transparent) 63%,
+    var(--w-beam-c) 69%,
+    color-mix(in srgb, var(--w-beam-c) 50%, var(--w-gray-11)) 70%,
+    transparent 76% 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* The glow blurs the already-cut ring: the filter sits on a parent, so it applies after the child's mask. */
+.w-beam-glow {
+  filter: blur(8px) brightness(1.4);
+  opacity: 0.75;
+}
+.w-beam-glow > i {
+  padding: 2px;
+}
+/* Line: the light runs along the bottom edge, between the corners, fading in and out at the ends. */
+.w-beam[data-variant="line"] .w-beam-ring,
+.w-beam[data-variant="line"] .w-beam-glow > i {
+  inset: auto max(var(--w-beam-r), 4px) 0;
+  height: 1px;
+  padding: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    transparent calc(var(--w-beam-x) - 22%),
+    var(--w-beam-c) var(--w-beam-x),
+    transparent calc(var(--w-beam-x) + 22%)
+  );
+  mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+}
+.w-beam[data-variant="line"] .w-beam-glow > i {
+  height: 3px;
+  bottom: -1px;
+}
+@keyframes w-beam-turn {
+  to {
+    --w-beam-angle: 360deg;
+  }
+}
+@keyframes w-beam-run {
+  from {
+    --w-beam-x: -22%;
+  }
+  to {
+    --w-beam-x: 122%;
+  }
+}
+/* Reduced motion: a still, faint ring (or line) instead of a travelling light. */
+@media (prefers-reduced-motion: reduce) {
+  .w-beam-fx {
+    animation: none;
+    transition: none;
+  }
+  .w-beam .w-beam-ring,
+  .w-beam[data-variant="line"] .w-beam-ring {
+    background: color-mix(in srgb, var(--w-beam-c) 35%, transparent);
+  }
+  .w-beam-glow {
+    display: none;
+  }
+}
+
+/* ---------- Thinking orb ----------
+   The dots are drawn on the canvas in the canvas's own colour, read from here. */
+.w-orb {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: var(--w-text-1);
+}
+.w-orb[data-tone="accent"] {
+  color: var(--w-accent);
+}
+
+/* ---------- Scroll fade ----------
+   A mask clear at an edge only while the content is scrolled away from it. The fade lengths are registered, so
+   they ease in and out instead of snapping. */
+@property --w-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --w-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.w-scroll-fade {
+  --w-fade: 24px;
+  --w-fade-start: 0px;
+  --w-fade-end: 0px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-gray-5) transparent;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--w-fade-start),
+    #000 calc(100% - var(--w-fade-end)),
+    transparent
+  );
+  transition:
+    --w-fade-start var(--w-dur) var(--w-ease),
+    --w-fade-end var(--w-dur) var(--w-ease);
+}
+.w-scroll-fade[data-axis="x"] {
+  overflow: auto hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--w-fade-start),
+    #000 calc(100% - var(--w-fade-end)),
+    transparent
+  );
+}
+.w-scroll-fade[data-axis="x"]:dir(rtl) {
+  mask-image: linear-gradient(
+    to left,
+    transparent,
+    #000 var(--w-fade-start),
+    #000 calc(100% - var(--w-fade-end)),
+    transparent
+  );
+}
+.w-scroll-fade:not([data-at-start]) {
+  --w-fade-start: var(--w-fade);
+}
+.w-scroll-fade:not([data-at-end]) {
+  --w-fade-end: var(--w-fade);
+}
+/* Keyboard focus: the mask would hide the ring, so the edges show in full while it has focus. The ring sits inside,
+   as the area usually fills its panel edge to edge. */
+html[data-kbd] .w .w-scroll-fade:focus-visible {
+  mask-image: none;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-scroll-fade {
+    transition: none;
+  }
+}

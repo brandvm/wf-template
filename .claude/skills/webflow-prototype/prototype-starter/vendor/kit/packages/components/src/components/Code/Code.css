@@ -1,0 +1,245 @@
+/* Code's styles. Loaded by styles/index.css, which sets the order. */
+
+/* ---------- Files and code ---------- */
+.w-ftabs {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 4px 0;
+}
+.w-ftab {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--w-h-md);
+  border-radius: var(--w-r-md) var(--w-r-md) 0 0;
+  color: var(--w-text-3);
+}
+.w-ftab > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 4px 0 8px;
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-ftab:hover {
+  color: var(--w-text-1);
+}
+.w-ftab.on {
+  background: var(--w-bg-panel);
+  color: var(--w-text-1);
+}
+.w-ftab .dirty {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--w-text-3);
+}
+.w-ftab > .x {
+  margin-right: 4px;
+}
+.w-codeview,
+.w-diff pre {
+  margin: 0;
+  padding: 8px 0;
+  overflow: auto;
+  font: var(--w-fs-sm)/var(--w-lh-lg) var(--w-mono);
+  color: var(--w-text-2);
+  background: var(--w-bg-app);
+  border-radius: var(--w-r-lg);
+  tab-size: 2;
+}
+.w-codeview .ln,
+.w-diff .ln {
+  display: flex;
+  min-width: max-content;
+  padding-right: 16px;
+}
+.w-codeview .ln > span,
+.w-diff .ln > span {
+  white-space: pre;
+}
+.w-codeview .ln > i,
+.w-diff .ln > i {
+  flex: none;
+  width: 40px;
+  padding-right: 12px;
+  text-align: right;
+  font-style: normal;
+  color: var(--w-text-4);
+  user-select: none;
+}
+.w-codeview .ln.hl {
+  background: var(--w-accent-soft);
+}
+.w-codeview .ln.hl > i {
+  color: var(--w-accent-text);
+}
+.w-diff {
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-app);
+  overflow: hidden;
+}
+.w-diff pre {
+  border-radius: 0;
+  padding-top: 4px;
+}
+.w-diff .stat {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 4px;
+  font: 500 calc(11.5px + var(--w-dt)) var(--w-mono);
+  color: var(--w-text-4);
+}
+.w-diff .stat .add {
+  color: var(--w-ok);
+}
+.w-diff .stat .del {
+  color: var(--w-err-text);
+}
+.w-diff .ln > i {
+  width: 34px;
+  padding-right: 8px;
+}
+.w-diff .ln b {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: calc(20px + var(--w-dh));
+  vertical-align: top;
+  font-weight: 400;
+  color: var(--w-text-4);
+}
+.w-diff .ln.add {
+  background: var(--w-ok-soft);
+  color: var(--w-text-1);
+}
+.w-diff .ln.add b {
+  color: var(--w-ok);
+}
+.w-diff .ln.del {
+  background: var(--w-err-soft);
+  color: var(--w-text-1);
+}
+.w-diff .ln.del b {
+  color: var(--w-err-text);
+}
+.w-diff .ln.gap {
+  color: var(--w-text-4);
+  font-family: var(--w-font);
+  font-size: calc(11.5px + var(--w-dt));
+  padding-block: 2px;
+}
+.w-diff .ln.gap > span {
+  padding-left: 16px;
+}
+/* Long lines scroll sideways as one block: the line numbers stay put (on the row's own tint), and a scrollbar shows on hover or focus. With .wrap they wrap at the edge instead. */
+.w-codeview .ln,
+.w-diff .ln {
+  --w-ln-bg: transparent;
+}
+.w-codeview .ln.hl {
+  --w-ln-bg: var(--w-accent-soft);
+}
+.w-diff .ln.add {
+  --w-ln-bg: var(--w-ok-soft);
+}
+.w-diff .ln.del {
+  --w-ln-bg: var(--w-err-soft);
+}
+.w-codeview .ln > i,
+.w-diff .ln > i {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: linear-gradient(var(--w-ln-bg), var(--w-ln-bg)), var(--w-bg-app);
+}
+.w-diff .ln > i + i {
+  left: 34px;
+}
+/* The scrollbar: drawn (not macOS overlay, which only shows while scrolling) by resetting any inherited scrollbar-color, its thumb painted in the box's own color, which is transparent until hover or focus. Changing the box's color makes Chromium repaint the thumb when the pointer leaves, which a :hover on the thumb alone doesn't. The code keeps its colour on the rows, which share one grid column so a tinted row runs as wide as the longest line. */
+.w-codeview,
+.w-diff pre {
+  display: grid;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+  color: transparent;
+}
+.w-codeview .ln,
+.w-diff pre .ln {
+  color: var(--w-text-2);
+}
+.w-codeview:hover,
+.w-codeview:focus-visible,
+.w-diff pre:hover,
+.w-diff pre:focus-visible {
+  color: var(--w-gray-7);
+}
+.w-codeview::-webkit-scrollbar,
+.w-diff pre::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+.w-codeview::-webkit-scrollbar-corner,
+.w-diff pre::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.w-codeview::-webkit-scrollbar-thumb,
+.w-diff pre::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+  background-color: currentColor;
+}
+.w-codeview.nonum .ln {
+  padding-left: 16px;
+}
+.w-codeview.wrap .ln,
+.w-diff.wrap .ln {
+  min-width: 0;
+}
+.w-codeview.wrap .ln > span,
+.w-diff.wrap .ln > span {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.w-diff.wrap .ln > span {
+  padding-left: 16px;
+  text-indent: -16px;
+}
+.w-log {
+  height: 180px;
+  overflow: auto;
+  padding: 8px 12px;
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-app);
+  font: calc(11.5px + var(--w-dt))/var(--w-lh-md) var(--w-mono);
+  color: var(--w-text-2);
+}
+.w-log .ln {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.w-log .ln i {
+  flex: none;
+  font-style: normal;
+  color: var(--w-text-4);
+}
+.w-log .ln.warn {
+  color: var(--w-warn);
+}
+.w-log .ln.err {
+  color: var(--w-err-text);
+}
+.w-log .none {
+  color: var(--w-text-4);
+  font-family: var(--w-font);
+}

@@ -1,0 +1,146 @@
+/* Button's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Button */
+.w-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: var(--w-h-md);
+  padding: 0 12px;
+  border-radius: var(--w-r-lg);
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--w-dur-fast) var(--w-ease),
+    transform var(--w-dur-fast) var(--w-ease);
+}
+.w-btn:hover,
+.w-btn.is-hover {
+  background: var(--w-bg-control-hi);
+}
+.w-btn:active,
+.w-btn.is-pressed {
+  transform: scale(0.97);
+}
+.w-btn.primary {
+  background: var(--w-accent);
+  color: var(--w-text-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    var(--w-shadow-btn);
+}
+.w-btn.primary:hover,
+.w-btn.primary.is-hover {
+  background: var(--w-accent-hi);
+}
+.w-btn.primary:active,
+.w-btn.primary.is-pressed {
+  background: var(--w-accent-lo);
+}
+.w-btn.ghost {
+  background: none;
+  color: var(--w-text-2);
+}
+.w-btn.ghost:hover,
+.w-btn.ghost.is-hover {
+  background: var(--w-hover);
+  color: var(--w-text-1);
+}
+.w-btn.danger {
+  background: var(--w-err-soft);
+  color: var(--w-err-text);
+}
+.w-btn.danger:hover,
+.w-btn.danger.is-hover {
+  background: rgb(255 69 58 / 0.22);
+}
+.w-btn.icon {
+  padding: 0;
+  width: var(--w-h-md);
+}
+.w-btn.sm.icon {
+  width: var(--w-h-sm);
+}
+.w-btn.sm {
+  height: var(--w-h-sm);
+  padding: 0 8px;
+  border-radius: var(--w-r-sm);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-btn.lg {
+  height: var(--w-h-lg);
+  padding: 0 16px;
+  font-size: var(--w-fs-md);
+}
+.w-btn[disabled],
+.w-btn.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.w-btn.start {
+  justify-content: flex-start;
+  padding-inline: var(--w-row-inset, 8px);
+  text-align: left;
+}
+.w-btn.block {
+  display: flex;
+  width: 100%;
+}
+.w-btn.start > .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Working: a shine sweeps across the label itself (painted into the glyphs, so it can't drift off the text). The label's
+   background box is padded past ascenders and descenders, which the cap-height trim would otherwise cut off. */
+.w-btn.loading {
+  pointer-events: none;
+}
+.w-btn.loading > .tx {
+  -webkit-text-fill-color: transparent;
+  padding-block: 4px;
+  margin-block: -4px;
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, currentColor 50%, transparent) 38%,
+      currentColor 50%,
+      color-mix(in srgb, currentColor 50%, transparent) 62%
+    )
+    100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: w-sweep 1040ms linear infinite;
+}
+.w-btn.copied {
+  color: var(--w-ok);
+}
+/* A button that takes turns with other labels keeps the widest one's width: each sits in one grid cell. */
+.w-btn-size {
+  display: inline-grid;
+  justify-items: center;
+}
+.w-btn-size > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.w-btn-size > .ghost {
+  visibility: hidden;
+}
+.w-btn-size > .ghost > .ic {
+  width: 14px;
+}
+.w-btn-size > .ghost > [data-l]::before {
+  content: attr(data-l);
+  white-space: nowrap;
+}
+@keyframes w-sweep {
+  to {
+    background-position: 0 0;
+  }
+}

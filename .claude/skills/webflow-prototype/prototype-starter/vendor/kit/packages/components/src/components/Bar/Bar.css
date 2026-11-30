@@ -1,0 +1,252 @@
+/* Bar's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-lenses {
+  flex: none;
+  display: flex;
+}
+/* Client tabs, after the logo menu. Each tab is as wide as its name, from 96 to 200 px; many tabs shrink to 96 px
+   each, then the strip scrolls sideways with "+" pinned after it. The open tab is the toolbar's surface, one shape
+   behind the tabs (.w-tab-shape) with convex top corners and concave flares into the toolbar, never a border. The
+   tabs are --w-tab-h tall and flush with the bar's foot, and the open tab's shape is exactly its tab's box, so its
+   name is centred in it, on the title bar's centre line. The strip keeps a flare's room inside each end, and the gap
+   beside it shrinks by as much: the first tab still starts 12 after the logo menu (--w-tab-inset), and the last ends
+   12 before "+". With no tabs (Home), there is no strip and "+" starts 12 after the logo menu. */
+.w-client-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--w-gap-ctl);
+  margin-left: calc(var(--w-tab-inset) - var(--w-tab-flare));
+}
+.w-client-tabs.empty {
+  margin-left: var(--w-tab-inset);
+}
+.w-client-tabs.empty > .w-tabstrip-wrap {
+  display: none;
+}
+.w-tabstrip-wrap {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-self: stretch;
+}
+.w-tabstrip {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--w-gap-ctl);
+  min-width: 0;
+  padding-inline: var(--w-tab-flare);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--w-tab-more);
+  scrollbar-width: none;
+}
+.w-tabstrip::-webkit-scrollbar {
+  display: none;
+}
+/* Each tab is as wide as its name (fit-content, rounded up to the 4 px grid), between 96 and 200, and shrinks to 96 before the strip scrolls. Its
+   width never changes on hover or when it opens: Close's room is kept at its end at all times. A hovered tab gets a
+   quiet fill in the open tab's outline (top corners rounded, flush with the bar's foot). */
+.w-tab {
+  position: relative;
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  width: calc-size(fit-content, round(up, size, 4px));
+  min-width: 96px;
+  max-width: 200px;
+  height: var(--w-tab-h);
+  border-radius: var(--w-tab-radius) var(--w-tab-radius) 0 0;
+  color: var(--w-text-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.w-tab:hover,
+.w-tab.is-hover,
+.w-tab.dragging {
+  color: var(--w-text-1);
+  background: var(--w-tab-hover);
+}
+.w-tab.on {
+  color: var(--w-text-1);
+}
+.w-tab-btn {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: inherit;
+  font: inherit;
+  border-radius: inherit;
+}
+/* Close's room, always kept, so the name is cut before it and the tab never resizes: its 4 px inset, its 20 and 4
+   clear. */
+.w-tab:has(> .x) > .w-tab-btn {
+  padding-right: calc(var(--w-gap-ctl) + 20px + var(--w-gap-ctl));
+}
+.w-tab-btn .tx {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Close is an IconButton (xs, reveal="hover") in the room kept at the tab's end. Its tile stays clear until the
+   pointer is on Close itself, then takes the icon button's own hover fill. */
+.w-tab > .x {
+  position: absolute;
+  right: var(--w-gap-ctl);
+  top: 50%;
+  translate: 0 -50%;
+}
+.w-tab-add {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+/* Separators, as in a browser: a hairline between neighbouring tabs and before "+", hidden either side of the open
+   and the hovered tab (their surface marks those edges). Each sits in the gap before its tab, and hides by opacity, so
+   nothing moves. */
+.w-tab::before,
+.w-tab-add::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--w-gap-ctl) / -2 - 0.5px);
+  top: 50%;
+  width: 1px;
+  height: 16px;
+  translate: 0 -50%;
+  background: var(--w-sep);
+  pointer-events: none;
+}
+.w-tab-add::before {
+  left: calc(var(--w-tab-inset) / -2 - 0.5px);
+}
+.w-tab:first-child::before {
+  content: none;
+}
+.w-tab[data-sep="hidden"]::before,
+.w-tab-add[data-sep="hidden"]::before {
+  opacity: 0;
+}
+/* The shape: exactly the open tab's box, rounded at the top, that moves with transform and width, and a flare (SVG) on each side of its foot that
+   travels with it. Each flare runs 1 px under the box, so no seam shows where they meet at any position. */
+.w-tab-shape {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: calc(100% - var(--w-tab-h));
+  bottom: 0;
+  background: var(--w-tab-surface);
+  pointer-events: none;
+}
+.w-tab-shape > .fl {
+  position: absolute;
+  bottom: 0;
+  right: calc(100% - 1px);
+  fill: var(--w-tab-surface);
+}
+.w-tab-shape > .fl.end {
+  right: auto;
+  left: calc(100% - 1px);
+  transform: scaleX(-1);
+}
+.w-tab-shape[data-motion="slide"] {
+  transition:
+    transform var(--w-dur-slow) var(--w-ease),
+    width var(--w-dur-slow) var(--w-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-tab-shape[data-motion] {
+    transition: none;
+  }
+}
+/* Overflow: a chevron over each end that has tabs out of view, on the title bar's own colour, fading into the tabs. */
+.w-tab-more {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  width: var(--w-tab-more);
+  pointer-events: none;
+}
+.w-tab-more.start {
+  left: 0;
+  padding-left: var(--w-tab-flare);
+  background: linear-gradient(to right, var(--w-bg-app) calc(100% - var(--w-tab-fade)), transparent);
+}
+/* ‹ starts 12 after the logo menu, as the first tab does; a hairline in the middle of that gap (as between a bar's
+   groups) parts the two chevrons, so ‹ never reads as part of the logo menu's ⌄. */
+.w-tab-more.start::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--w-tab-inset) / 2 - (var(--w-tab-inset) - var(--w-tab-flare)) - 0.5px);
+  top: 50%;
+  width: 1px;
+  height: 16px;
+  translate: 0 -50%;
+  background: var(--w-sep);
+}
+.w-tab-more.end {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: var(--w-tab-flare);
+  background: linear-gradient(to left, var(--w-bg-app) calc(100% - var(--w-tab-fade)), transparent);
+}
+.w-tab-more > .w-ib {
+  pointer-events: auto;
+}
+.w-you {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--w-ctl, var(--w-h-md));
+  height: var(--w-ctl, var(--w-h-md));
+  border-radius: 50%;
+}
+.w-you:hover,
+.w-you.is-hover {
+  background: var(--w-hover);
+}
+/* Your GitHub login at the top of your menu, after the GitHub mark. */
+.w-you-login {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-you-login > .tx {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The rail's first button is centred on the left panel's header row, its gear on the panel's last footer row. */
+.w-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--w-rail);
+  padding: calc((var(--w-panel-head) - var(--w-h-md)) / 2) 0 var(--w-pad-panel);
+  background: var(--w-bg-app);
+  box-shadow: inset -1px 0 0 var(--w-sep);
+}
+.w-rail-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}

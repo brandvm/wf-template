@@ -1,0 +1,360 @@
+/* Variables's styles. Loaded by styles/index.css, which sets the order. */
+
+/* ---------- Variable field ---------- */
+/* Bound to a variable is marked in purple, the one colour with that meaning (Webflow and Framer do the same). */
+.w-varfield {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: calc(26px + var(--w-dh));
+  padding: 0 2px 0 0;
+  border-radius: var(--w-r-sm);
+  background: var(--w-bg-control);
+  min-width: 0;
+}
+.w-varfield:hover {
+  background: var(--w-bg-control-hi);
+}
+.w-varfield .raw {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  height: 100%;
+}
+.w-varfield .raw input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--w-text-1);
+  font: inherit;
+  font-weight: 500;
+  padding: 0;
+}
+.w-varchip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: calc(22px + var(--w-dh));
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  text-align: left;
+}
+.w-varchip .nm {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.w-varchip .val {
+  margin-left: auto;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 45%;
+}
+.w-varfield.bound {
+  background: var(--w-bind-soft);
+}
+.w-varfield.bound .w-varchip .nm {
+  color: var(--w-bind);
+}
+.w-varfield.bound:hover {
+  background: rgb(183 148 255 / 0.22);
+}
+/* The dot: hidden until hover or focus while unbound, a solid purple dot while bound. Filled, never an outline. */
+.w-bind-dot {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+}
+.w-bind-dot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--w-gray-8);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity var(--w-dur-fast),
+    transform var(--w-dur) var(--w-ease),
+    background-color var(--w-dur-fast);
+}
+.w-varfield:hover .w-bind-dot i,
+.w-varfield:focus-within .w-bind-dot i {
+  opacity: 1;
+  transform: scale(1);
+}
+.w-bind-dot:hover i {
+  background: var(--w-bind);
+  transform: scale(1.15);
+}
+.w-varfield.bound .w-bind-dot i,
+.w-bind-dot.static i {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--w-bind);
+}
+@container (max-width: 230px) {
+  .w-varchip .val {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-bind-dot i {
+    transition: none;
+  }
+}
+.w-varpick {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w-varpick .list {
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0 -4px;
+}
+.w-varpick .none {
+  padding: 8px;
+  color: var(--w-text-4);
+}
+/* A row of the picker: the item, then its eye (hide from suggestions). A hidden row is quieter. */
+.w-varpick .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 4px;
+}
+.w-varpick .row > .w-mi {
+  flex: 1;
+  min-width: 0;
+}
+.w-varpick .row.hidden .w-mi {
+  color: var(--w-text-4);
+}
+/* A keyword field: the inline Select fills the field, as the value input does in a variable field. */
+.w-keyfield > .w-select-inline {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+}
+/* The bound source is the selection: its row keeps the selection fill. */
+.w-varpick .w-mi.on {
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+/* ---------- Variables panel ---------- */
+.w-vars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.w-vars-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.w-vars-head .sp {
+  flex: 1;
+}
+.w-vars-bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(36px + var(--w-dh));
+  padding: 0 8px 0 12px;
+  border-radius: var(--w-r-lg);
+  background: var(--w-accent-soft);
+  color: var(--w-text-1);
+}
+.w-vars-bulk .sp {
+  flex: 1;
+}
+.w-vars-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-x: auto;
+}
+.w-vars-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  gap: 8px;
+  min-height: calc(34px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: var(--w-r-md);
+}
+.w-vars-row:not(.head):hover {
+  background: var(--w-hover);
+}
+.w-vars-row.on {
+  background: var(--w-accent-soft);
+}
+.w-vars-row.head {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--w-sep);
+  min-height: var(--w-h-md);
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+}
+.w-vars-row .r {
+  text-align: right;
+}
+.w-vars-row .use {
+  color: var(--w-text-4);
+  font-variant-numeric: tabular-nums;
+}
+.w-vars-row .nm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--w-text-3);
+}
+.w-vars-row .nm .name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--w-text-1);
+  font: 500 var(--w-fs-sm) var(--w-mono);
+  padding: 4px;
+  margin: -4px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-vars-row .nm .name:hover {
+  background: var(--w-hover);
+}
+.w-vars-row .nm .w-rename input {
+  font-family: var(--w-mono);
+}
+/* A faint hairline between groups of variables. */
+.w-vars-group + .w-vars-group {
+  box-shadow: inset 0 1px 0 var(--w-sep);
+}
+.w-vars-group .hd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: calc(30px + var(--w-dh));
+  padding: 0 8px;
+  color: var(--w-text-2);
+  font-weight: 600;
+}
+.w-vars-group .n {
+  color: var(--w-text-4);
+  font-weight: 400;
+}
+.w-vars-none {
+  padding: 16px 12px;
+  color: var(--w-text-4);
+}
+/* ---------- Bindable field ---------- */
+.w-bindable {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  border-radius: var(--w-r-sm);
+}
+.w-bindable .slot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.w-bindable .slot {
+  align-items: center;
+}
+.w-bindable .slot > * {
+  flex: 1;
+  min-width: 0;
+}
+/* A switch or checkbox keeps its own size; only fields stretch to fill the row. */
+.w-bindable .slot > .w-switch,
+.w-bindable .slot > .w-check {
+  flex: none;
+  margin-left: 4px;
+}
+.w-bindable:hover .w-bind-dot i,
+.w-bindable:focus-within .w-bind-dot i {
+  opacity: 1;
+  transform: scale(1);
+}
+.w-bindable.bound {
+  background: var(--w-bind-soft);
+}
+.w-bindable.bound .w-varchip .nm,
+.w-bindable.bound .w-varchip > svg {
+  color: var(--w-bind);
+}
+.w-bindable.bound .w-bind-dot i {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--w-bind);
+}
+/* ---------- Attributes editor ---------- */
+.w-attrs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: stretch;
+}
+.w-attrs > .w-btn {
+  align-self: flex-start;
+}
+.w-attrs .none {
+  margin: 0;
+  color: var(--w-text-4);
+}
+.w-attr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 4px;
+}
+.w-attr-row .w-field {
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-attr-row .value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.w-attr-row .value > * {
+  flex: 1;
+}
+.w-attr-row .value > .w-switch {
+  flex: none;
+  margin-left: 4px;
+}
+.w-attr-row .err {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--w-err-text);
+  font-size: var(--w-fs-xs);
+  padding: 0 2px 2px;
+}

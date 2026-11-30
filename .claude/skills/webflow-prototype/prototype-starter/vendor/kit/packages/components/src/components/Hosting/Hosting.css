@@ -1,0 +1,520 @@
+/* Hosting's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Hosting components. Imported by styles/index.css. States are fills and surface steps, never borders. */
+/* The buttons here draw their own fills, wherever they are placed. */
+:where(.w-steps .go, .w-hostfile .hd, .w-dep .go) {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+:where(.w-steps .go, .w-hostfile .hd, .w-dep .go) {
+  background: none;
+}
+/* ---------- Status label: icon and word in the status colour ---------- */
+.w-depst {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  font-size: calc(11.5px + var(--w-dt));
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--w-text-3);
+}
+.w-depst.ready {
+  color: var(--w-ok);
+}
+.w-depst.failed {
+  color: var(--w-err-text);
+}
+.w-depst.building {
+  color: var(--w-warn);
+}
+.w-depst .w-spin {
+  background: conic-gradient(var(--w-warn) 0 25%, var(--w-warn-soft) 0);
+}
+/* ---------- Setup stepper ---------- */
+.w-hostsetup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-16);
+  min-width: 0;
+}
+.w-steps {
+  display: flex;
+  gap: var(--w-s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w-steps .go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  height: var(--w-h-md);
+  padding: 0 var(--w-s-12) 0 var(--w-s-4);
+  border-radius: var(--w-r-full);
+  color: var(--w-text-3);
+  transition:
+    background-color var(--w-dur-fast) var(--w-ease),
+    color var(--w-dur-fast) var(--w-ease);
+}
+.w-steps .go:not([disabled]):hover {
+  background: var(--w-hover);
+  color: var(--w-text-1);
+}
+.w-steps .go[disabled] {
+  color: var(--w-text-4);
+}
+.w-steps .n {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--w-bg-control);
+  font-size: var(--w-fs-xs);
+  font-weight: 600;
+}
+.w-steps li.on .go {
+  color: var(--w-text-1);
+  font-weight: 500;
+}
+.w-steps li.on .n {
+  background: var(--w-accent);
+  color: var(--w-text-on-accent);
+}
+.w-steps li.done .n {
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-1);
+}
+.w-hostsetup-body {
+  min-width: 0;
+}
+.w-hostsetup-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-hostsetup-foot .sp {
+  flex: 1;
+}
+.w-hostsetup-err,
+.w-depdetail-err {
+  color: var(--w-err-text);
+  font-size: var(--w-fs-sm);
+}
+.w-hostform {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-16);
+  max-width: 420px;
+}
+.w-hostrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-hostrow > .w-t-muted {
+  font-size: var(--w-fs-sm);
+}
+.w-hostrow.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--w-s-16);
+}
+/* A label and an info mark, whose tooltip explains the setting. */
+.w-hostrow.inline .tx {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  min-width: 0;
+  white-space: nowrap;
+}
+.w-hostrow.inline .tx .w-ic {
+  color: var(--w-text-3);
+}
+/* Host picker cards: mark, name and fact only; the sentence is the fact's tooltip, so no empty line under them. */
+.w-hostpick .w-radio.card .tx-col:empty {
+  display: none;
+}
+.w-hostaddr {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  padding: var(--w-s-8) var(--w-s-12);
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-panel);
+  color: var(--w-text-3);
+}
+.w-hostaddr b {
+  color: var(--w-text-1);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Review */
+.w-hostreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-24);
+}
+.w-hostsec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-hostsec-head {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-hostbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  padding: var(--w-s-12);
+  border-radius: var(--w-r-lg);
+  background: var(--w-err-soft);
+  color: var(--w-text-2);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-hostbox > .w-ic {
+  margin-top: 1px;
+  color: var(--w-err-text);
+}
+.w-hostbox .tx-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  min-width: 0;
+}
+.w-hostbox b {
+  color: var(--w-text-1);
+  font-weight: 600;
+}
+.w-hostlocs {
+  margin: var(--w-s-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+}
+.w-hostlocs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--w-s-8);
+}
+.w-hostlocs code,
+.w-hostlink code,
+.w-hostfile code {
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+  color: var(--w-text-1);
+}
+.w-hostfile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-hostfile .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  height: var(--w-h-md);
+  padding: 0 var(--w-s-8);
+  margin: 0 calc(-1 * var(--w-s-8));
+  border-radius: var(--w-r-md);
+  text-align: left;
+  color: var(--w-text-3);
+}
+.w-hostfile .hd:hover {
+  background: var(--w-hover);
+}
+.w-hostfile .hd code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-hostlink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+}
+.w-hostlink .hd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+  font-size: var(--w-fs-sm);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-hostnotes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+}
+.w-hostnotes li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  color: var(--w-text-2);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-hostnotes li > .w-ic {
+  margin-top: 1px;
+  color: var(--w-text-3);
+}
+.w-hostnotes .tx-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-hostnotes a,
+.w-depdetail-head .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-2);
+  text-decoration: none;
+  border-radius: var(--w-r-xs);
+}
+.w-hostnotes a:hover,
+.w-depdetail-head .links a:hover {
+  color: var(--w-text-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* ---------- Deployments list ---------- */
+.w-deps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-deps-head {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  flex-wrap: wrap;
+}
+.w-deps-head .sp {
+  flex: 1;
+}
+.w-deps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+}
+.w-dep {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--w-r-lg);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-dep:hover {
+  background: var(--w-hover);
+}
+.w-dep.on {
+  background: var(--w-accent-soft);
+}
+.w-dep .go {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--w-s-12);
+  padding: var(--w-s-8);
+  border-radius: var(--w-r-lg);
+  text-align: left;
+}
+.w-dep .go:active {
+  background: var(--w-pressed);
+}
+.w-dep .what {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+  min-width: 0;
+}
+.w-dep .l1,
+.w-dep .l2 {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+}
+.w-dep .msg {
+  color: var(--w-text-1);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.w-dep .sha,
+.w-dep .br code {
+  font: var(--w-fs-xs) var(--w-mono);
+  color: var(--w-text-3);
+  flex: none;
+}
+.w-dep .l2 {
+  color: var(--w-text-3);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-dep .l2 > span:last-child:not(.w-tag) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.w-dep .br {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  min-width: 0;
+  color: var(--w-text-3);
+}
+.w-dep .br code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-dep .when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--w-s-4);
+  color: var(--w-text-3);
+  font-size: calc(11.5px + var(--w-dt));
+  white-space: nowrap;
+}
+.w-dep .dur {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  color: var(--w-text-4);
+}
+.w-dep .url {
+  flex: none;
+  width: 200px;
+  padding-right: var(--w-s-8);
+  display: flex;
+  justify-content: flex-end;
+}
+.w-dep .url a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  max-width: 100%;
+  height: var(--w-h-sm);
+  padding: 0 var(--w-s-8);
+  border-radius: var(--w-r-sm);
+  color: var(--w-text-3);
+  text-decoration: none;
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-dep .url a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-dep .url a:hover {
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+}
+@container (max-width: 560px) {
+  .w-dep .url {
+    display: none;
+  }
+}
+.w-deps {
+  container-type: inline-size;
+}
+/* ---------- Deployment detail ---------- */
+.w-depdetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-depdetail-top {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+}
+.w-depdetail-top .sp {
+  flex: 1;
+}
+.w-depdetail-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+}
+.w-depdetail-head h3 {
+  margin: 0;
+}
+.w-depdetail-head .meta,
+.w-depdetail-head .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--w-s-4) var(--w-s-12);
+  color: var(--w-text-3);
+  font-size: calc(11.5px + var(--w-dt));
+}
+.w-depdetail-head .meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--w-s-4);
+}
+.w-depdetail-head .meta code {
+  font: var(--w-fs-xs) var(--w-mono);
+  color: var(--w-text-2);
+}
+.w-depconfirm {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  padding: var(--w-s-8) var(--w-s-12);
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-control);
+  min-width: 0;
+}
+.w-depconfirm .msg {
+  flex: 1;
+  min-width: 0;
+  color: var(--w-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-depconfirm code {
+  font: var(--w-fs-xs) var(--w-mono);
+  color: var(--w-text-3);
+}
+/* Inline code here is plain mono text, whatever the page around it styles code as. */
+:is(.w-hostsetup, .w-deps, .w-depdetail) code:not(.w-code) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-steps .go,
+  .w-dep {
+    transition: none;
+  }
+}

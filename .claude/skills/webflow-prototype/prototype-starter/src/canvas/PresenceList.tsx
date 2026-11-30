@@ -1,24 +1,32 @@
 // PROTOTYPE-ONLY: who is working on the prototype, and on what — a small
 // list in the canvas's corner, from kit's parts (Swatch for each agent's
 // colour, Dot for working/idle).
-import { Dot, Swatch, Teammates } from '@weftly/components';
+import { Dot, Swatch } from '@weftly/components';
 import { CURSOR_MS, ago, colorOf, labelOf, type Agent } from './presence';
 
-/** The toolbar's avatars: kit's Teammates, each in the agent's colour; a click goes to it (as in Figma). */
+/** The toolbar's avatars, in kit's avatar style (w-avs / w-av), each in the agent's colour; a click goes to it (as in Figma). */
 export function PresenceAvatars({ agents, onGo }: { agents: readonly Agent[]; onGo: (a: Agent) => void }) {
   if (!agents.length) return null;
-  const byName = new Map(agents.map((a) => [labelOf(a, agents), a]));
+  const people = agents
+    .map((a) => ({ a, name: labelOf(a, agents), live: a.state === 'working' && Date.now() - a.at < CURSOR_MS }))
+    .sort((x, y) => Number(y.live) - Number(x.live));
   return (
-    <Teammates
-      label="Who is working"
-      people={agents.map((a) => ({
-        name: labelOf(a, agents),
-        live: a.state === 'working' && Date.now() - a.at < CURSOR_MS,
-        color: colorOf(a.id),
-        title: `${labelOf(a, agents)} · ${a.status ?? (a.state === 'idle' ? 'Waiting' : 'Working')} · click to go there`,
-      }))}
-      onSelect={(p) => { const a = byName.get(p.name); if (a) onGo(a); }}
-    />
+    <div className="w-avs" role="list" aria-label="Who is working">
+      {people.map(({ a, name, live }) => (
+        <button
+          type="button"
+          key={a.id}
+          role="listitem"
+          className={`w-av round ${live ? 'live' : 'idle'}`}
+          style={{ background: colorOf(a.id), color: '#fff', border: 0, cursor: 'pointer' }}
+          title={`${name} · ${a.status ?? (a.state === 'idle' ? 'Waiting' : 'Working')} · click to go there`}
+          aria-label={`Go to ${name}`}
+          onClick={() => onGo(a)}
+        >
+          <span className="tx">{(name.trim().charAt(0) || '?').toUpperCase()}</span>
+        </button>
+      ))}
+    </div>
   );
 }
 

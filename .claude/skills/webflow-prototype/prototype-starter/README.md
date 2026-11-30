@@ -57,7 +57,8 @@ error instead of a silent move to the next one. Change both together.
 | `src/css/prototype.css` | Stand-ins for what Webflow ships, and the tag styles; never moved. Element rules are in `:where()`, so a site's real tag styles in `webflow.css` win |
 | `src/main.ts`, `src/modules/` | The module manifest and one file per module |
 | `CLASSES.md` | **Generated** (`pnpm classes`): every new class with its Designer name |
-| `design/canvas/index.html`, `src/canvas/` | The prototype canvas (below). Needs kit; checked on its own (`pnpm check:canvas`) |
+| `design/canvas/index.html`, `src/canvas/` | The prototype canvas (below); checked on its own (`pnpm check:canvas`) |
+| `vendor/kit/` | kit's source (Weftly's design system), which the canvas is built on |
 | `scripts/presence-hook.mjs` | Claude Code hook: tells the canvas what each agent is doing (registered in the workspace's `.claude/settings.json` by `pnpm new-project`) |
 | `scripts/canvas-shots.mjs`, `public/canvas-shots/` | Pictures of every page for the canvas's All pages view (not in git) |
 
@@ -76,7 +77,7 @@ pnpm classes             # new-classes*.css → CLASSES.md
 pnpm style-guide         # snapshot + CSS → design/style-guide/index.html
 pnpm check:style-guide   # every class is applied, and the layout is the fixed one
 pnpm check               # tsc
-pnpm check:canvas        # tsc for the canvas (needs kit)
+pnpm check:canvas        # tsc for the canvas
 pnpm canvas:shots        # pictures of every page for the canvas's All pages view
 pnpm dev:lan             # the dev server on the local network (teammates on the same Wi-Fi)
 pnpm build               # sanity check
@@ -124,11 +125,9 @@ It is a dev tool: never built in Webflow, `noindex`.
   (`scripts/presence-hook.mjs`) posts to the dev server's `/__presence`;
   it never blocks or fails a tool.
 - **kit:** the canvas's controls are kit (Weftly's design system:
-  `@weftly/components`, `@weftly/editor`), which is private and not in
-  this template. It is read as source from a local checkout:
-  `WEFTLY_KIT=/path/to/kit`, or `~/Documents/Projects/weftlyhq/kit` as
-  seen from `<Client>/prototype`. Without it every other page works and
-  `/design/canvas` says what it needs.
+  `@weftly/components`, `@weftly/editor`). Its source ships in the
+  starter at `vendor/kit/`, so the canvas needs nothing outside the
+  prototype folder.
 - The page list comes from `pages` in `vite.config.js` (each labelled by
   its `<title>`); pages under `design/` are left out of All pages.
 

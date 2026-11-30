@@ -39,3 +39,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 npm packages installed with `pnpm install` (Finsweet Attributes and the
 rest) are not copied into this repo; each carries its own licence in
 `node_modules/`.
+
+## kit (Weftly)
+
+`.claude/skills/webflow-prototype/prototype-starter/vendor/kit/` holds the source of kit's `@weftly/components` and `@weftly/editor` packages, which the prototype canvas is built on. Included by its owner; terms in `vendor/kit/LICENSE`.

@@ -1,0 +1,61 @@
+/* CodeBlock's styles. Loaded by styles/index.css, which sets the order.
+   A quiet shell, a step above the app's darkest surface, holding a header (the file, its language, Copy) and, 4 px
+   in, the CodeView on the darkest surface, its corners concentric with the shell's (as a Card's). */
+
+.w-codeblock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border-radius: var(--w-r-xl);
+  background: var(--w-gray-1);
+  overflow: hidden;
+}
+.w-codeblock > .hd {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+  height: calc(36px + var(--w-dh));
+  padding: 0 var(--w-s-8) 0 var(--w-s-16);
+  color: var(--w-text-3);
+}
+.w-codeblock > .hd .nm {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--w-text-2);
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-codeblock > .hd .lang-only {
+  display: inline-grid;
+  color: var(--w-text-4);
+}
+.w-codeblock > .hd .lang {
+  flex: none;
+  margin-left: auto;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+}
+.w-codeblock > .hd .cp {
+  flex: none;
+  margin-left: auto;
+}
+.w-codeblock > .hd .lang + .cp {
+  margin-left: 0;
+}
+.w-codeblock > .hd .cp.done {
+  color: var(--w-ok);
+}
+.w-codeblock > .bd {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 4px 4px;
+}
+/* The CodeView takes the caller's height bound (maxHeight), and scrolls inside it. */
+.w-codeblock > .bd > .w-codeview {
+  max-height: var(--w-codeblock-max, none);
+  border-radius: calc(var(--w-r-xl) - 4px);
+}

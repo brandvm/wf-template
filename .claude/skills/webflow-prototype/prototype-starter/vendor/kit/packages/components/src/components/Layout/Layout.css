@@ -1,0 +1,204 @@
+/* Layout's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Panel */
+.w-panel {
+  background: var(--w-bg-panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* Panels have two edges (LAYOUT §11): boxes (row fills, the filter field) on the box edge, the panel's padding;
+   content (the title, icons, chevrons, dots, switches, notes) on the content edge, --w-row-inset further in. A header
+   keeps the content edge at both ends. */
+.w-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--w-panel-head);
+  padding: 0 calc(var(--w-pad-panel) + var(--w-row-inset, 8px));
+  flex: none;
+}
+.w-panel-head.tabs {
+  padding: 0 var(--w-pad-panel);
+}
+/* Tabs are boxes: they start on the box edge. */
+.w-panel-head b {
+  color: var(--w-text-1);
+  font-weight: 600;
+  font-size: var(--w-fs-md);
+  letter-spacing: var(--w-track-tight);
+}
+.w-panel-foot {
+  padding: var(--w-pad-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+.w-panel-foot .w-frow {
+  height: var(--w-h-row);
+  padding: 0 var(--w-row-inset);
+}
+.w-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(22px + var(--w-dh));
+  margin-bottom: 4px;
+}
+.w-code {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: var(--w-r-md);
+  background: var(--w-bg-app);
+  color: var(--w-text-2);
+  font: calc(11.5px + var(--w-dt)) var(--w-mono);
+}
+.w-label {
+  display: block;
+  color: var(--w-text-3);
+  font-size: var(--w-fs-xs);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.w-code.block {
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: var(--w-lh-md);
+}
+/* ---------- Layout ---------- */
+.w-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.w-inline {
+  display: flex;
+  min-width: 0;
+}
+.w-inline.wrap {
+  flex-wrap: wrap;
+}
+.w-inline > .w-field-wrap,
+.w-inline > .w-combo {
+  flex: 1;
+}
+.w-inline > .w-btn,
+.w-inline > .w-ib,
+.w-inline > .w-tag,
+.w-inline > .w-dot,
+.w-inline > .w-ring {
+  flex: none;
+}
+.w-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-grid {
+  display: grid;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-note {
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  line-height: var(--w-lh-sm);
+  min-height: var(--w-lh-sm);
+  text-align: center;
+}
+.w-note b {
+  color: var(--w-text-1);
+  font-weight: 500;
+}
+.w-note.start {
+  text-align: left;
+}
+.w-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.w-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--w-r-2xl);
+  background: var(--w-bg-app);
+  overflow: hidden;
+}
+.w-panel.inset {
+  width: var(--w-panel-r);
+  border-radius: var(--w-r-2xl);
+  overflow: hidden;
+}
+.w-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: calc(var(--w-pad-panel) / 2) var(--w-pad-panel);
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-gray-5) transparent;
+}
+.w-surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+}
+.w-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--w-s-8);
+  text-align: center;
+  padding: var(--w-s-24);
+}
+.w-empty p {
+  margin: 0;
+  max-width: 260px;
+  color: var(--w-text-3);
+  font-size: calc(12.5px + var(--w-dt));
+  line-height: var(--w-lh-md);
+}
+.w-empty .w-t-head {
+  margin-top: 4px;
+}
+.w-empty > .art {
+  width: 100%;
+  max-width: 260px;
+}
+.w-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--w-bg-app);
+}
+.w-canvas-room {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.w-files-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--w-h-lg);
+  padding: 0 4px 0 8px;
+}
+.w-files-head .sp {
+  flex: 1;
+}
+/* In a panel, the filter and the rows sit on the panel's inner edge (LAYOUT §11). */
+.w-panel .w-files-tree {
+  padding-inline: 0;
+}
+.w-panel .w-files-filter {
+  margin-inline: 0;
+}
