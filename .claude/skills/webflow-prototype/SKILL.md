@@ -164,8 +164,9 @@ duplicated the starter site under the client's name
 3. Pages, one at a time, from their Figma frames (`webflow-build` › The
    prototype, from Figma). For each: build it; add the row for every class
    or component it introduced (`pnpm style-guide`); `pnpm screens` (every
-   width from 2560 to 360: overflow and errors) and `pnpm check:states`
-   (focus and pressed states); run **Prototype page done**; the person
+   width from 2560 to 360: overflow and errors), `pnpm ratios` if it has
+   pinned or full-screen sections (14 screen shapes) and `pnpm
+   check:states` (focus and pressed states); run **Prototype page done**; the person
    approves it at 1440, 820, 667 and 390.
 4. The client approves the prototype in writing.
 5. The handoff (below).

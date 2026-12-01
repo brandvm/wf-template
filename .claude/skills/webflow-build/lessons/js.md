@@ -943,3 +943,28 @@ refer to the project the lesson came from; Status is that project's.
   0.26 s.
 - Status: fixed in that project's repo
 - Found by: claude
+
+## Rules from Modern Web Guidance
+
+From Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance)
+(see [../reference/](../reference/README.md#chromes-modern-web-guidance)),
+for the repo's modules.
+
+- **Pause control:** autoplaying or looping motion that lasts more than 5
+  seconds (a background video, a marquee, a WebGL scene) needs a visible
+  pause button; `prefers-reduced-motion` does not replace it (WCAG 2.2.2;
+  Modern Web Guidance, accessibility).
+- **Reduced motion:** a module that skips its animation under
+  `prefers-reduced-motion: reduce` sets the end state (GSAP: `gsap.set`
+  to the final values, or `tl.progress(1)`), never leaves the start state
+  hidden (Modern Web Guidance, accessibility).
+- **Animate only `transform` and `opacity`** in GSAP tweens and
+  ScrollTrigger scrubs; other properties lay out or paint every frame
+  (Modern Web Guidance, Core Web Vitals).
+- **Scroll and resize handlers** run their work once per frame in
+  `requestAnimationFrame`, and read every layout value before writing any
+  style (Modern Web Guidance, Core Web Vitals).
+- **Split tasks over 50 ms** (building a WebGL scene, measuring many
+  elements, parsing CMS data): `await scheduler.yield()` between chunks,
+  with a `setTimeout(resolve, 0)` fallback where it is missing (Modern Web
+  Guidance, Core Web Vitals: INP).
