@@ -13,6 +13,22 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.3.0 — 2026-12-03
+
+Lessons harvested from ten client repos, rules for components a client can edit, and five small fixes those repos reported.
+
+**For client repos:** `pnpm update-skills`. It doesn't copy `tests/` or an existing `prototype/`: copy `tests/modules.spec.mjs` by hand if a starter module is switched off, and `screens.mjs`, `check-states.mjs` and `measure-type.mjs` from the prototype starter if a page has a looping video.
+
+- **Lessons:** mcp 130 entries (was 111), designer 70 (52), css 42 (35), js 65 (51), loader-release-ci 35 (24). New facts and corrections in older entries.
+- **`conventions.md` §10, Built for the client's team:** page slots, open and closed sections, theme variants, separate heading level and size, and the new-page test. Learned from Lumos and Mast; neither is installed.
+- **`reference/README.md`:** Modern Web Guidance is Apache 2.0; Webflow's own skills, and where this template differs from them.
+- **Prototype starter:** `screens`, `check-states` and `measure-type` no longer time out on a page with a looping video.
+- **`wf:parity`:** spaces a minifier drops in a custom property are not a difference.
+- **`update-skills`:** a site with its own Phosphor rules (a subset) doesn't get the full icon font.
+- **Finsweet recipe:** the pnpm overrides apply under `@finsweet/attributes` only, so a v1 package can be installed.
+- **Tests:** a starter module switched off in `src/index.ts` skips its test.
+- **Known, not fixed:** `--live` still measures staging in a11y, anchors, baseline, compare, html, links, load-film, pass and perf; `wf:overflow` misses text cut off by a clipping parent; `wf:styles` misses some classes.
+
 ## 1.2.0 — 2026-11-30
 
 The localhost prototype now lives in the repo, as `prototype/`, and is committed with everything else. Before, `new-project` put it in the workspace beside the repo, where it was never versioned: the approved design reference existed on one machine only.

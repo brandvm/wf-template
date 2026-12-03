@@ -21,7 +21,8 @@ const out = {};
 try {
   for (const width of list) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    await page.goto(server.url + '/design/style-guide', { waitUntil: 'networkidle' });
+    await page.goto(server.url + '/design/style-guide', { waitUntil: 'load' });
+    await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {}); // a looping video never goes idle
     await page.evaluate(() => document.fonts.ready);
     const rows = await page.$$eval('[data-sg-type]', (els) => els.map((el) => {
       const cs = getComputedStyle(el);

@@ -93,7 +93,8 @@ try {
     // shift every later control's index onto another element.
     await page.addInitScript(() => { try { localStorage.clear(); sessionStorage.clear(); } catch {} });
     const load = async () => {
-      await page.goto(server.url + p, { waitUntil: 'networkidle' });
+      await page.goto(server.url + p, { waitUntil: 'load' });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {}); // a looping video never goes idle
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(prepare);
       await page.mouse.move(width - 1, 899);

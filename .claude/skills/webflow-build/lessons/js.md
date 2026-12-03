@@ -6,6 +6,190 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-02 · A label published with an empty `for` ignores clicks
+- Area: js, designer
+- Symptom: choice chips built from radios didn't react to clicks (only the
+  1px radio in the centre did), and a checkbox's text didn't tick it.
+- Cause: Webflow publishes `for=""` on a label with no field set. A `for`
+  that matches nothing makes the browser ignore the field inside the
+  label.
+- Fix: set a real `for` on each label (designer.md, "Duplicate ids in CMS
+  lists and component instances"), or a small module that removes the
+  empty attribute from labels that hold a field. Test clicks near the
+  edge of a choice, not in its centre.
+- Status: fixed in that project
+
+### 2026-12-02 · ScrollTrigger measures once; cards came in late, early or never
+- Area: js
+- Symptom: cards faded in long after they were on screen on some pages,
+  and never on others.
+- Cause: the reveal module used `ScrollTrigger.batch`, which measures the
+  page when it starts. Modules that run later (an accordion, tabs, a
+  filter) and late photos then change the page's height. ScrollTrigger
+  measures again only on load and resize, and the bundle starts after
+  load.
+- Fix: one-time reveals use an IntersectionObserver with a very large top
+  margin, so items the visitor jumped past count as entered. What needs
+  ScrollTrigger (parallax, scrubs, pins) gets
+  `ScrollTrigger.refresh(true)` when the body's height changes (see "Lazy
+  ScrollTrigger builds: hidden and re-rendered trigger elements"). Test by
+  scrolling every page and logging each card's position when it starts.
+- Status: fixed in that project
+
+### 2026-12-02 · Reordering cards in a scroll-snap row: turn snapping off first
+- Area: js
+- Symptom: a looping card row kept reordering itself and skipping cards at
+  360px wide; it was fine at 320, 375 and 390.
+- Cause: after a card moved in the markup, the browser snapped back to the
+  old scroll position, which counted as a new scroll and moved another
+  card.
+- Fix: while a card moves, set `scroll-snap-type: none` and
+  `overflow-anchor: none` on the row, and turn snapping back on at rest.
+  Ignore scroll events the module caused itself. Test a range of widths,
+  not only the check widths.
+- Status: fixed in that project
+
+### 2026-12-02 · A WebGL texture from Webflow's CDN fails without `crossOrigin`
+- Area: js
+- Symptom: `texImage2D … cross-origin data` in the console, and an empty
+  canvas on staging; the prototype was fine.
+- Cause: on Webflow the image comes from another origin (the asset CDN);
+  the prototype served it from its own.
+- Fix: `img.crossOrigin = 'anonymous'` before setting `src`. The CDN sends
+  `access-control-allow-origin: *`.
+- Status: fixed in that project
+
+### 2026-12-02 · A page stayed scroll-locked while its intro animation ran slowly
+- Area: js
+- Symptom: a page couldn't be scrolled for over 40 s on a machine without
+  a graphics chip.
+- Cause: only a step in the GSAP intro timeline removed the scroll lock.
+  GSAP's lag smoothing stretches a timeline when frames are slow, and the
+  hero's 3D scene made every frame slow.
+- Fix: never let a scroll lock depend only on an animation finishing: jump
+  the intro to its end after a few seconds of real time with the page
+  visible (8 s in that project). Test with and without a GPU (Chrome's
+  `--disable-gpu`).
+- Status: fixed in that project
+
+### 2026-11-30 · IntersectionObserver never fires on a clip-path reveal
+- Area: js
+- Symptom: images that unveil with `clip-path` stayed hidden; their tweens
+  never started.
+- Cause: the element starts at `clip-path: inset(100% …)`. Chrome counts
+  an element hidden by its own clip-path as not on screen, so the observer
+  never reports it.
+- Fix: observe the parent frame and reveal its clipped children from
+  there.
+- Status: fixed in that project's prototype
+
+### 2026-11-30 · Tweening clip-path strings makes the shape lurch
+- Area: js
+- Symptom: an arch reveal started as a thin strip and shifted sideways as
+  it grew.
+- Cause: GSAP tweens `clip-path` by pairing the numbers in the two
+  strings. The browser shortened the start `inset()` to three values, so
+  they paired with the wrong sides of the four-value end.
+- Fix: tween one number and write the whole `clip-path` from it in
+  `onUpdate`. For an arch, use `ellipse()` at the bottom centre with both
+  radii scaled by that number: the shape is the same at every size. Put
+  the start clip in CSS under `html.is-loading`, so the first paint never
+  shows the full image.
+- Status: fixed in that project's prototype
+
+### 2026-11-24 · A video `poster` is fetched at load, wherever the video is
+- Area: js, perf
+- Symptom: posters of two videos at the bottom of a page (110 KB) loaded
+  before the first paint, although the videos had `preload="none"`.
+- Cause: the browser fetches a poster as soon as it reads the element, and
+  Lighthouse counts every request that ends before the first paint.
+- Fix: below the fold, put the URL in a `data-poster` custom attribute in
+  Webflow and have the video's module set `poster` when the video is
+  within a screen of the viewport. The canvas then shows no poster. Check
+  the network list at 390 and 1440: no poster request at load.
+- Status: fixed in that project
+
+### 2026-11-23 · The Finsweet recipe's pnpm overrides block the v1 attribute packages
+- Area: js
+- Symptom: after `pnpm finsweet add list`, adding a v1 package
+  (`pnpm add @finsweet/attributes-numbercount@1.2.1`) installed nothing,
+  and its import failed.
+- Cause: the recipe writes a global override (`'-'`) for every
+  per-attribute package that v2 lists but never published. The v1
+  packages have the same names.
+- Fix: in `pnpm-workspace.yaml`, limit that override to v2's dependency:
+  `'@finsweet/attributes>@finsweet/attributes-numbercount': '-'`. The v1
+  scripts start through `Webflow.push`, so a bundled
+  `import('@finsweet/attributes-…')` works without their script tag; add a
+  `declare module` (they have no types).
+- Status: worked around; open in the template (the recipe)
+
+### 2026-11-23 · Photos jump after a page transition on five pages
+- Area: js
+- Symptom: arriving by page transition, a photo jumped the moment the page
+  settled: a hero snapped bigger, parallax photos moved by 2–9% of the
+  page width, a band's photos by 30%. A normal load was fine.
+- Cause: the transition shows the arriving page before its modules start.
+  Each module then set its resting state (a zoom, a bigger frame, a
+  parallax offset), and a `fromTo` drew its "from" state first. On a
+  normal load that happens before the first paint.
+- Fix: put the resting state on the class (`transform: scale(1.15)`)
+  where you can. Any other module that changes the top of a page gets an
+  exported prepare step, which the transition calls on the arriving page
+  before showing it; parallax sets its resting position at once, with no
+  "from" frame. To find them, arrive at each page through the transition
+  and flag any image that moves more than 1% of the page width in one
+  frame.
+- Status: fixed in that project's prototype
+
+### 2026-11-20 · GSAP folds an element's CSS `scale` into its transform
+- Area: js
+- Symptom: a cursor bubble stayed at 60% size (82px instead of 120).
+- Cause: CSS hid it with `scale: 0.6` and showed it with `scale: 1`, while
+  GSAP moved it with `x`/`y`. GSAP reads an element's `scale`, `rotate`
+  and `translate` into its own transform matrix and sets those properties
+  to `none`, so the CSS `scale` no longer applied.
+- Fix: keep GSAP transforms and CSS `scale` on different elements. Or
+  move the element with the CSS `translate` property from a plain object
+  (`gsap.quickTo(pos, 'x', { onUpdate })`) and leave `scale` to CSS.
+- Status: fixed in that project's prototype
+
+### 2026-11-20 · smooothy moves the slider on vertical page scrolls
+- Area: js
+- Symptom: with the pointer over a smooothy slider, scrolling the page up
+  or down made the slider glide.
+- Cause: smooothy (0.0.35) listens to the wheel whatever `scrollInput`
+  says and uses its `deltaX` without checking the direction; a vertical
+  trackpad scroll always carries a little `deltaX`.
+- Fix: switch its wheel input off with `virtualScroll: { mouseMultiplier:
+  0, touchMultiplier: 0, firefoxMultiplier: 0 }`, and move the slider from
+  your own wheel handler on a clearly sideways swipe only (|deltaX| ≥ 4
+  and more than 1.5 × |deltaY|). Drag and touch swipe still work.
+- Status: fixed in that project's prototype
+
+### 2026-11-20 · Entrances replay on a page swapped in by a transition
+- Area: js
+- Symptom: the arriving page showed its content during the transition,
+  then its reveals hid it and played it in again.
+- Cause: page modules start after the swap (Barba `afterEnter`), so their
+  start states (opacity 0, a load intro) hit content already on screen.
+- Fix: the transition sets a shared "swapped in" flag before it starts the
+  page's modules. While it is set, reveals leave on-screen items as they
+  are and the load intro is skipped; reveals below the fold play as usual.
+- Status: fixed in that project's prototype
+
+### 2026-11-20 · Stacked-cards transition: the colour card between the pages has no height
+- Area: js, css
+- Symptom: Osmo's "Stacked Cards" page transition ran, but the colour card
+  between the two pages never showed.
+- Cause: the transition sets `perspective` on the Barba wrapper, which
+  makes the wrapper the box its `position: fixed` children measure from.
+  With both pages fixed during the swap, the wrapper has no height, so the
+  `inset: 0` card was 0px tall. In the demo the wrapper is `<body>`.
+- Fix: set `minHeight: '100vh'` on the wrapper together with the
+  `perspective`, and clear both afterwards.
+- Status: fixed in that project's prototype
+
 ### 2026-11-18 · WebGL scores fine locally and badly on PageSpeed Insights
 - Area: js, perf
 - Symptom: a page with a WebGL hero shader scored 97 desktop in local
@@ -20,10 +204,12 @@ refer to the project the lesson came from; Status is that project's.
   renderer matches swiftshader / llvmpipe / software (a CSS gradient or
   still under the canvas is the hero then); also stop animating when
   frames average over 50 ms. PageSpeed after: mobile 97 (TBT 0), desktop
-  99. Measure WebGL and canvas pages on PageSpeed Insights, not only
-  local Lighthouse. See "A WebGL context created before the first paint
-  delays it".
-- Status: fixed in that project
+  99. A three.js hero on another site scored 36–55 on phones the same way
+  (TBT 160 s); without a graphics chip it now keeps a still and plays the
+  intro on that. Measure WebGL and canvas pages on PageSpeed Insights, and
+  locally with Chrome's `--disable-gpu` as well as without. See "A WebGL
+  context created before the first paint delays it".
+- Status: fixed in two projects
 
 ### 2026-11-13 · Anchor links draw a focus ring around the target section
 - Area: js, css
@@ -98,6 +284,8 @@ refer to the project the lesson came from; Status is that project's.
   `transform`: `img.style.scale = 'var(--reveal-scale, 1)'` and tween
   `--reveal-scale` with GSAP (or WAAPI on `scale`). Rule: one module owns
   `transform` on an element; others use `scale`, `translate`, `rotate`.
+  This works only when GSAP does not tween that element's `transform`: see
+  "GSAP folds an element's CSS `scale` into its transform".
 - Status: fixed in that project's prototype
 
 ### 2026-11-09 · A custom dropdown over a native select: what bites
@@ -704,7 +892,9 @@ refer to the project the lesson came from; Status is that project's.
   ignores a new `src`.
 - Fix: the module removes `srcset` and `sizes` before setting `src`.
   Any module that swaps a Webflow image must do the same (or set a new srcset).
-- Status: fixed in that project's repo
+  A popup that reuses one Image for every item showed the first item's
+  photo for the same reason. In tests, check `currentSrc`, not `src`.
+- Status: fixed in two projects
 - Found by: claude
 
 ### 2026-10-06 · Arriving at /#section lands short of the section

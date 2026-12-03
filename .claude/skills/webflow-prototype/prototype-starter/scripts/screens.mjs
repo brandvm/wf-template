@@ -36,7 +36,8 @@ try {
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
       page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-      await page.goto(server.url + p, { waitUntil: 'networkidle' });
+      await page.goto(server.url + p, { waitUntil: 'load' });
+      await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {}); // a looping video never goes idle
       await page.evaluate(() => document.fonts.ready);
       // Scroll through once so lazy images and scroll-triggered content load.
       await page.evaluate(async () => {

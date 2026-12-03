@@ -70,6 +70,29 @@ npx modern-web-guidance@latest search "<query>"
 npx modern-web-guidance@latest retrieve <id>
 ```
 
-No licence statement was found for the guides, so link to them and
-summarise; never copy a guide into this repo or a client repo
-(CONTRIBUTING.md › Licence).
+The repo is Apache 2.0 (checked 2026-12-03). Still link and summarise
+instead of copying: the guides change often, and a copy would need its
+notice in `THIRD-PARTY-NOTICES.md`.
+
+## Webflow's own skills
+
+[webflow/webflow-skills](https://github.com/webflow/webflow-skills) (MIT),
+read 2026-12-03. Installing it is the person's choice. Where it and this
+template disagree, this template wins:
+
+| Webflow's skill says | Here |
+| --- | --- |
+| FlowKit class names by default | `conventions.md` §3 |
+| px by default | em (`conventions.md` §6) |
+| Mobile nav with a CSS-only checkbox | the starter's nav |
+| Build straight from Figma | the prototype first |
+
+Worth following from it:
+- **Style with the style tool, never with the WHTML builder's `css`
+  parameter or a typed `var()`.** Those land in Custom properties instead
+  of the normal Style panel controls, where a client can't find them.
+  Bind variables with `variable_as_value`.
+- **Custom properties are for what the panel has no control for.**
+- Never say "Webflow can't" before trying the tool; say it is untested.
+- `interactions` covers IX3 interactions through the MCP, and
+  `wfu-new-cms-plan` and `wfu-migrate-cms` cover a CMS move.

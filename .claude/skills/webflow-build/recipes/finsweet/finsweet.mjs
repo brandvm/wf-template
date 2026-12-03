@@ -20,15 +20,16 @@ const [cmd = 'list', ...names] = process.argv.slice(2);
 // @finsweet/attributes 2.x lists ~30 per-attribute packages as dependencies
 // that were never published to npm, so a plain install fails with 404.
 // Everything is already in its dist/, so each one is removed with a pnpm
-// override ("-") in pnpm-workspace.yaml before installing.
+// override ("-") in pnpm-workspace.yaml before installing, only under this
+// package, so a v1 attribute package can still be installed on its own.
 async function install() {
   const res = await fetch('https://registry.npmjs.org/@finsweet%2Fattributes/latest');
   if (!res.ok) throw new Error(`npm registry: ${res.status}`);
   const meta = await res.json();
   const ws = path.join(root, 'pnpm-workspace.yaml');
   let yaml = fs.existsSync(ws) ? fs.readFileSync(ws, 'utf8') : '';
-  yaml = yaml.replace(/^ {2}'@finsweet\/attributes-[\w-]+': '-'\n/gm, '');
-  const lines = Object.keys(meta.dependencies ?? {}).sort().map((d) => `  '${d}': '-'\n`).join('');
+  yaml = yaml.replace(/^ {2}'(?:@finsweet\/attributes>)?@finsweet\/attributes-[\w-]+': '-'\n/gm, '');
+  const lines = Object.keys(meta.dependencies ?? {}).sort().map((d) => `  '@finsweet/attributes>${d}': '-'\n`).join('');
   yaml = /^overrides:\n/m.test(yaml) ? yaml.replace(/^overrides:\n/m, `overrides:\n${lines}`) : `${yaml.trimEnd()}\noverrides:\n${lines}`;
   fs.writeFileSync(ws, yaml.replace(/^\n/, ''));
   execFileSync('pnpm', ['add', '--save-exact', `@finsweet/attributes@${meta.version}`], { cwd: root, stdio: 'inherit' });

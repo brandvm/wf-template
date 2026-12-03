@@ -158,7 +158,9 @@ const seeded = [];
 if (!skillsOnly) {
   const iconCss = path.join(root, 'src/phosphor.css');
   const sheet = path.join(root, 'src/styles.css');
-  if (!fs.existsSync(iconCss) && fs.existsSync(path.join(source, 'src/phosphor.css')) && fs.existsSync(sheet)) {
+  // A site that already has Phosphor rules of its own (a subset, say) keeps them.
+  const ownIcons = fs.existsSync(sheet) && /font-family:\s*["']?Phosphor/.test(fs.readFileSync(sheet, 'utf8'));
+  if (!ownIcons && !fs.existsSync(iconCss) && fs.existsSync(path.join(source, 'src/phosphor.css')) && fs.existsSync(sheet)) {
     seeded.push('+ src/phosphor.css', '+ src/phosphor/');
     if (!dry) {
       fs.copyFileSync(path.join(source, 'src/phosphor.css'), iconCss);

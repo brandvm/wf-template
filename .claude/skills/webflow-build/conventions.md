@@ -329,6 +329,40 @@ has been set on it), then bind through the MCP:
   They only mark the tree for tools, change nothing visible, and are not
   made in Webflow (the component and its props are).
 
+### Built for the client's team
+
+The client should be able to change content and make a new page without
+the agency. Ideas below come from the Lumos and Mast frameworks and from
+Webflow's own component features (2026); neither framework is installed.
+
+- **Page slot.** Sections sit in the page wrapper's slot, so a person with
+  the Marketer role can add, move and remove them. That role can only
+  change structure inside a page slot, and a Content editor can't make
+  pages: give one client person the Marketer role.
+- **Page templates.** One per page type, so a new page starts correct.
+- **Open or closed, on purpose.** A section whose content varies takes a
+  slot (open); one that must always look the same takes props only
+  (closed). Say which in the component's description.
+- **Slot limits and defaults.** Limit each slot to the components that work
+  in it, and give it default content, so it is never empty.
+- **Hide building blocks** from Marketers: parts that only make sense
+  inside another component.
+- **Theme is a variant** with Inherit, Light and Dark. One choice recolours
+  the section, buttons and icons included.
+- **Heading level and heading size are separate props,** so a look can
+  change without breaking the outline.
+- **Image is a component** with fixed ratios and an alt text prop.
+- **Grouped props with plain labels** (Content, Media, Buttons, Layout).
+  No free-text class or style props; the icon name is the one exception.
+- **Text can grow.** Every layout wraps. Test with twice the text, with no
+  image, and with each optional part hidden.
+- **Native first:** Webflow's own modal and popover before a script.
+- **The test:** build a new page from components only, with no new class
+  and no styling. Then write it up as a one-page client guide.
+- **Not copied:** Lumos's global CSS embed, its trim utilities and its
+  data-trigger / data-state CSS; Mast's code component on every page and
+  its icon stylesheet from another server.
+
 ## 11. CMS
 
 - **Alt text lives on the image field**, never in a separate alt field.
