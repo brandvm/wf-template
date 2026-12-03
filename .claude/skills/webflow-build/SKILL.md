@@ -112,8 +112,9 @@ The shared rules are in [rules.md](rules.md). The build adds:
 Every site starts from a Figma file. The prototype is built from it, page
 by page, and approved before anything is built in Webflow.
 
-`pnpm new-project` sets up the workspace with an empty `prototype/` (a
-copy of [prototype-starter/](../webflow-prototype/prototype-starter/README.md)).
+`pnpm new-project` puts an empty `prototype/` in the repo (a copy of
+[prototype-starter/](../webflow-prototype/prototype-starter/README.md)),
+committed with everything else.
 List the frames, agree the pages, their order and addresses with the
 person, then build one page at a time. When the Figma file changes later,
 update only the pages whose frames changed, change only what changed in
@@ -285,8 +286,8 @@ pnpm wf:domain                                                   # liveUrl: cert
 ```
 
 Two more read the prototype's files, with no browser and no Webflow
-(`--root <dir>`, else `prototypeDir` in the config, default
-`../prototype`):
+(`--root <dir>`, else `prototypeDir` in the config, else `prototype/` in
+the repo, then `../prototype` for older workspaces):
 
 ```bash
 pnpm wf:preflight [/path…] [--strict]   # markup the importer or publisher will change: FIX now, or PLAN the step

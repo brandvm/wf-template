@@ -90,10 +90,13 @@ test('a plan’s stage is derived until it is set, and requests are listed', () 
   assert.match(run(dir, 'show'), /No plan running/);
   run(dir, 'plan', 'add', 'new-build');
   assert.match(run(dir, 'show'), /build \(new-build\) · stage: Before building/);
-  fs.mkdirSync(path.join(dir, '../prototype'), { recursive: true });
-  fs.writeFileSync(path.join(dir, '../prototype/package.json'), '{}');
-  assert.match(run(dir, 'show'), /build \(new-build\) · stage: Prototype/, 'a site with a prototype starts at the Prototype stage');
-  fs.rmSync(path.join(dir, '../prototype'), { recursive: true });
+  // prototype/ in the repo (new-project), and ../prototype (older workspaces).
+  for (const rel of ['prototype', '../prototype']) {
+    fs.mkdirSync(path.join(dir, rel), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel, 'package.json'), '{}');
+    assert.match(run(dir, 'show'), /build \(new-build\) · stage: Prototype/, `a site with a prototype (${rel}) starts at the Prototype stage`);
+    fs.rmSync(path.join(dir, rel), { recursive: true });
+  }
   run(dir, 'stage', 'pre-launch');
   assert.equal(read(dir).plans[0].stage, 'Pre-launch QA');
   run(dir, 'stage', 'auto');

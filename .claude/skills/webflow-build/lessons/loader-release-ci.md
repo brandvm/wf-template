@@ -6,6 +6,26 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-11-30 · The prototype lived outside the repo and was never versioned
+- Area: ci
+- Symptom: after weeks of work, the localhost prototype (the approved
+  design reference, its style guide and motion pages, the modules later
+  ported to the repo) existed on one laptop only. Nothing was committed,
+  nobody else could run it, and "commit and push" left all of it behind.
+- Cause: `new-project` copied the prototype starter into the workspace
+  beside the repo (`<Client>/prototype/`), and the docs called it "Not in
+  git".
+- Fix: `new-project` puts it in the repo as `prototype/` (its own
+  `package.json`, lockfile and `.gitignore`: node_modules, screenshots and
+  decoded Figma files stay out) and writes `"prototypeDir": "prototype"`
+  to the config. The scripts look for `prototype/` first, then
+  `../prototype`, so existing projects keep working. To move an existing
+  one: stop the dev server, `mv <Client>/prototype <Client>/<repo>/`, set
+  `prototypeDir`, update the workspace `.claude/launch.json` and any hook
+  paths, then commit. Client repos are public: scan the prototype for
+  keys before the first commit.
+- Status: fixed in the template (1.2.0)
+
 ### 2026-11-19 · Template tests assume the template's own state and fail in a client repo
 - Area: ci
 - Symptom: right after `pnpm new-project`, or once a build plan was
