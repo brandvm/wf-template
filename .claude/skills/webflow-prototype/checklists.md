@@ -54,6 +54,10 @@ comes back as rework in Webflow, where it costs more.
   and 390, no sideways scroll, nothing overlapping or cut off. `pnpm
   screens` passes: no overflow and no errors at any width from 2560 to
   360 (the screenshots are in `.screens/`).
+- [Claude checks] Pages with pinned (sticky, screen-tall) or full-screen
+  sections: `pnpm ratios` passes: no stage spills past the screen at any of
+  its 14 screen shapes (short laptops, ultrawide, tall tablets, rotated
+  phones), which the width checks never try.
 - [Claude] States: hover, focus-visible, pressed, disabled, error, empty
   and open, for every control on the page. `pnpm check:states` passes:
   keyboard focus visible on every control, no focus ring on a mouse

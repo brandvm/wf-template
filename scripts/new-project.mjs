@@ -7,8 +7,10 @@
 //   docs/handoff/HANDOFF.md title · .mcp.json server name (webflow-<slug>) ·
 //   webflow-build.config.json · .wf-template.json
 // and removes the files that only belong in the template (CONTRIBUTING…).
+// Copies the prototype starter to prototype/ in the repo (versioned with
+// the rest; it has its own package.json and .gitignore).
 // Then sets up the workspace around the repo (the folder that holds it):
-//   CLAUDE.md · .mcp.json · .claude/skills links · prototype/ · Assets/
+//   CLAUDE.md · .mcp.json · .claude/skills links · Assets/
 // Only when that folder holds nothing but the repo (or a workspace already
 // set up); existing files are never overwritten. --no-workspace skips it.
 // Refuses to run twice (AGENTS.md no longer has the <CLIENT> placeholder)
@@ -100,6 +102,7 @@ const edits = {
 };
 const config = {
   prototypeUrl,
+  prototypeDir: 'prototype',
   stagingUrl: `https://${slug}.webflow.io`,
   repoDir: '.',
   bundlePattern: `${org.replace(/\./g, '\\.')}\\.github\\.io/${repo}/(index\\.js|styles\\.css)`,
@@ -156,6 +159,25 @@ console.log(`${flag('dry-run') ? 'would write' : 'wrote'} webflow-build.config.j
 // One line per width, like the example file.
 if (!flag('dry-run')) fs.writeFileSync(configFile, JSON.stringify(config, null, 2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2]').replace(/\[\s+("[^\]]*")\s+\]/g, '[$1]') + '\n');
 
+// The prototype: prototype/ in the repo, a copy of the starter, on this
+// project's port. It used to go in the workspace beside the repo, where it
+// was never committed: a lost or replaced laptop lost the whole design
+// reference, and nobody else could run it.
+{
+  const p = path.join(root, 'prototype');
+  const starter = path.join(root, '.claude/skills/webflow-prototype/prototype-starter');
+  if (fs.existsSync(p)) console.log('kept prototype/ (exists)');
+  else if (!fs.existsSync(starter)) console.log('skipped prototype/ (no webflow-prototype skill in this repo)');
+  else {
+    console.log(`${flag('dry-run') ? 'would create' : 'created'} prototype/`);
+    if (!flag('dry-run')) {
+      fs.cpSync(starter, p, { recursive: true });
+      const pkg = path.join(p, 'package.json');
+      fs.writeFileSync(pkg, fs.readFileSync(pkg, 'utf8').replace('--port 5173', `--port ${new URL(prototypeUrl).port || 5173}`));
+    }
+  }
+}
+
 // The workspace: the folder around the repo, where Claude is opened. It
 // imports the repo's agent rules and handoff, and links the repo's skills
 // and MCP server, which Claude Code only reads from the folder it starts in.
@@ -186,11 +208,6 @@ if (!flag('no-workspace')) {
         catch { fs.cpSync(path.join(root, '.claude/skills', skill), p, { recursive: true }); console.log(`  (copied: no symlink permission; re-copy after pnpm update-skills)`); }
       });
     }
-    make('prototype', (p) => {
-      fs.cpSync(path.join(root, '.claude/skills/webflow-prototype/prototype-starter'), p, { recursive: true });
-      const pkg = path.join(p, 'package.json');
-      fs.writeFileSync(pkg, fs.readFileSync(pkg, 'utf8').replace('--port 5173', `--port ${new URL(prototypeUrl).port || 5173}`));
-    });
     make('Assets/figma', (p) => fs.mkdirSync(p, { recursive: true }));
   }
 }
@@ -204,14 +221,15 @@ Claude is opened in this folder, one level above the repo. Written by
 - \`${repoDir}/\` — the GitHub repo: custom code, the skills, the handoff
   docs. Paths in its \`AGENTS.md\` are relative to it; run \`pnpm\` and
   \`git\` there.
-- \`prototype/\` — the localhost prototype, built from the Figma file
-  (webflow-prototype › prototype-starter). Not in git.
+- \`${repoDir}/prototype/\` — the localhost prototype, built from the
+  Figma file (webflow-prototype › prototype-starter). In the repo, with
+  its own package.json: run its \`pnpm\` commands there.
 - \`Assets/\` — design exports, brand files and fonts; Figma frame
   screenshots in \`Assets/figma/\`. Not in git.
 - \`.claude/skills/\` links to the repo's skills (\`pnpm update-skills\` in
   the repo updates them); \`.mcp.json\` is a copy of the repo's.
 
-Design: <Figma link>, built as prototype/
+Design: <Figma link>, built as ${repoDir}/prototype/
 
 @${repoDir}/AGENTS.md
 @${repoDir}/GOTCHAS.md
@@ -233,4 +251,4 @@ Next, in this order (README › New project checklist):
      the starter has them with ORG/REPO placeholders: replace those), and
      footer code. Publish to staging; the canvas picks up styles.css.
   4. Staging: password and noindex until launch.${siteId ? '' : '\n  - Add the Webflow site ID to AGENTS.md › Project facts.'}
-  Then open Claude in ${ws} (approve the webflow-${slug} MCP server, then /mcp to sign in and tick only this client's site)${workspaceReady ? ', and run pnpm install in ../prototype' : ''}.`);
+  Then open Claude in ${ws} (approve the webflow-${slug} MCP server, then /mcp to sign in and tick only this client's site), and run pnpm install in ${repoDir}/prototype.`);

@@ -82,10 +82,12 @@ duplicated the starter site under the client's name
 
    It fills in the project facts in `AGENTS.md`, the `package.json` name,
    `REPO` in `loader.html` and the handoff title, and writes
-   `webflow-build.config.json`. Around the repo it creates the workspace:
-   `<Client>/CLAUDE.md` (imports `AGENTS.md`, `GOTCHAS.md` and
-   `docs/handoff/`), `.mcp.json`, links to the skills, `prototype/` (a copy
-   of [prototype-starter/](prototype-starter/README.md)) and `Assets/`.
+   `webflow-build.config.json`. It copies
+   [prototype-starter/](prototype-starter/README.md) to `prototype/` in
+   the repo: the prototype is versioned with the rest (it has its own
+   `package.json` and `.gitignore`). Around the repo it creates the
+   workspace: `<Client>/CLAUDE.md` (imports `AGENTS.md`, `GOTCHAS.md` and
+   `docs/handoff/`), `.mcp.json`, links to the skills and `Assets/`.
    Write the Figma link into the workspace `CLAUDE.md` (Design line). Ask
    for any value you can't find; never guess.
 4. **List the person's steps, in this order,** and track them in
@@ -103,7 +105,7 @@ duplicated the starter site under the client's name
    4. Staging password and noindex until launch.
 5. **Move to the workspace.** From the next session, Claude is opened in
    `<Client>/`, not in the repo: that is where the MCP server, the skills
-   and the imports are set up. Run `pnpm install` in `prototype/`.
+   and the imports are set up. Run `pnpm install` in `<repo>/prototype/`.
 6. **Inputs, then the prototype.** Run **Before the prototype** in
    [checklists.md](checklists.md) (it includes the component plan and the video list),
    read the Figma file ([figma.md](figma.md)), take the Webflow snapshot,
@@ -164,8 +166,9 @@ duplicated the starter site under the client's name
 3. Pages, one at a time, from their Figma frames (`webflow-build` › The
    prototype, from Figma). For each: build it; add the row for every class
    or component it introduced (`pnpm style-guide`); `pnpm screens` (every
-   width from 2560 to 360: overflow and errors) and `pnpm check:states`
-   (focus and pressed states); run **Prototype page done**; the person
+   width from 2560 to 360: overflow and errors), `pnpm ratios` if it has
+   pinned or full-screen sections (14 screen shapes) and `pnpm
+   check:states` (focus and pressed states); run **Prototype page done**; the person
    approves it at 1440, 820, 667 and 390.
 4. The client approves the prototype in writing.
 5. The handoff (below).

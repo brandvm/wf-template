@@ -87,9 +87,10 @@ async function render(url, size, swap) {
 }
 
 // Custom properties keep their source text, so a minifier's `.5` for `0.5`
-// is not a rendering change; nor is `0%` for a zero length.
+// is not a rendering change, nor are its dropped spaces; nor is `0%` for a
+// zero length.
 const same = (k, a, c) => {
-  const n = (v) => { if (!v) return v; if (/(^|::(before|after) )--/.test(k)) v = v.replace(/(^|[\s,(])0\.(\d)/g, '$1.$2'); return v === '0%' ? '0px' : v; };
+  const n = (v) => { if (!v) return v; if (/(^|::(before|after) )--/.test(k)) v = v.replace(/(^|[\s,(])0\.(\d)/g, '$1.$2').replace(/\s*([,()])\s*/g, '$1').replace(/\s+/g, ' ').trim(); return v === '0%' ? '0px' : v; };
   return n(a) === n(c);
 };
 

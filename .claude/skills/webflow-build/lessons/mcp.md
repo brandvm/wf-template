@@ -6,6 +6,319 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-02 · Polling a page during a publish can pin its old copy in the CDN
+- Area: mcp
+- Symptom: after `publish_site`, every page showed the changes except
+  Home. Home kept the day-old "Last Published" comment for over 4
+  minutes, with any query string.
+- Cause: most likely a check loop that requested `/` every 5 seconds. The
+  CDN stored the old page in the very second of the publish
+  (`last-modified` = publish time) and kept it.
+- Fix: don't request the pages for about a minute after a publish. If one
+  is stuck, publish again and wait. Before calling a page stale, compare
+  the `Last Published` comment in its HTML, not only a marker.
+- Status: workaround confirmed
+
+### 2026-12-02 · JSON-LD per CMS item: Embeds inside conditional blocks; template head code for posts
+- Area: mcp
+- Symptom: structured data for each location (opening hours) couldn't be
+  built from the CMS text fields on the template.
+- Cause: JSON-LD needs the values in another format than the fields hold.
+- Fix: for a few fixed items, put one `HtmlEmbed` per item (element
+  builder, setting key `code`) with that item's finished JSON inside the
+  Div that conditional visibility shows only for that item. Blocks whose
+  condition doesn't match are not published at all. For blog posts, use
+  field tokens in the template's head code (`set_page_freeform_code`);
+  `Date` tokens work too, apostrophes still come out as `&#39;`. See
+  "Page SEO through the API: what sticks and where".
+- Status: workaround confirmed on staging
+
+### 2026-11-27 · Site images exported from Figma carry the frame's overlay; a CMS image field re-hosts any URL byte for byte
+- Area: mcp (Figma, CMS)
+- Symptom: photos exported again from their Figma image fills looked
+  brighter than the ones on the site. Separately, the same new files on
+  several sites looked like one upload round per site.
+- Cause: the first export took the whole Figma node, so the frame's dark
+  overlay was baked into the photo, and the site's CSS has no overlay of
+  its own. A CMS Image field fetches any public URL it is given.
+- Fix: before replacing an image, check whether the old file has an
+  overlay baked in and shows the same crop. To get the crop from the raw
+  fill, use its `imageTransform` (for CROP the visible part is x `tx` to
+  `tx+a`, y `ty` to `ty+d`), then resize it to the node's aspect ratio.
+  Either match the old file's tone (and compare the two before
+  uploading), or export Figma's own composite, which has the overlay.
+  Upload each file once and pass that CDN URL to the CMS items of every
+  site: the bytes came back unchanged (MD5 checked, WebP kept).
+- Status: worked around
+
+### 2026-11-27 · Migrating a Squarespace blog: link-out posts have no body, gallery images hide in `<noscript>`
+- Area: mcp
+- Symptom: posts read through Squarespace's `?format=json`: more than
+  half had an empty `body` and no excerpt; in the others the gallery
+  photos were `<img>` tags without `src`.
+- Cause: a post with a `sourceUrl` only links to another publisher, and
+  nothing else is stored (its `author` is whoever posted it). Gallery
+  slides load by script; the real URL and the alt (= the caption) are in
+  each slide's `<noscript><img>`, next to duplicate thumbnails
+  (`system-gallery-thumbnail`).
+- Fix: convert the body in document order. Text: clean each
+  `.sqs-html-content` block down to p, headings, ul, ol, li, a, strong
+  and em (flatten `<li><p>`, remove empty `<strong>`, point internal links at
+  the new paths). Images: write each one as a Webflow figure
+  (`w-richtext-figure-type-image w-richtext-align-fullwidth`, `<img
+  loading="lazy">`, `<figcaption>` from the alt), WebP up to about 1520px
+  wide, passed by public URL; the CMS re-hosts it and keeps `loading` and
+  the caption. Link-out posts: the publisher as author, the source name
+  and URL in their own fields, and a one-line body that links out. For
+  many posts, see "Bulk rich-text content: the Designer's CSV import, not
+  the API".
+- Status: worked around
+
+### 2026-11-27 · A CMS item's page can't be left out per item; an outside article's page needs a head-script redirect
+- Area: mcp
+- Symptom: news posts that only link to an outside article should have no
+  page on the site, but Webflow publishes a page for every item of the
+  collection. `data_sitemap_tool › bulk_update_items_sitemap_status`
+  answered 403 "Site plan doesn't support sitemap indexing controls".
+- Cause: only the whole template can be switched off. Page settings have
+  no conditions, so robots or a redirect can't depend on a field. Sitemap
+  controls need a paid site plan.
+- Fix: start the template's head code with a script that reads the field's
+  token, e.g.
+  `{{wf {&quot;path&quot;:&quot;external-url&quot;,&quot;type&quot;:&quot;Link&quot;\} }}`
+  (turn `&amp;` back into `&`). When it is filled, the script adds
+  `noindex, follow`, sets the canonical to the article and calls
+  `location.replace`. Let the cards link straight to the article. On a
+  paid plan, also take these items out of the sitemap; a 301 per item in
+  Site settings is the only server-side redirect.
+- Status: worked around
+
+### 2026-11-27 · Renaming a static page doesn't move links that only look like page links; the collection URL is Designer-only
+- Area: mcp
+- Symptom: after a page's slug was renamed, nav and footer links, a
+  breadcrumb default, the 404 button and rich-text links still published
+  the old path, although some had carried `w--current` like page links.
+- Cause: they were typed URLs. Webflow adds `w--current` to any link whose
+  URL matches the page, so it doesn't prove a page link. Imported links
+  also keep `href` as a custom attribute, which overrides the link
+  setting. The CMS API can't write a collection's slug.
+- Fix: `set_link` with linkType page and the page id, then
+  `remove_attribute` ["href"] and read the attributes back. Set component
+  link props to `link_mode: page`, and rewrite links in rich text. Change
+  the collection URL in the Designer (CMS › collection › Settings ›
+  Collection URL › Save Collection). Then search every published page,
+  `/404` included, for the old path. Use page links for internal links
+  from the start. See designer.md, "Renaming a page or CMS slug breaks
+  typed links".
+- Status: worked around
+
+### 2026-11-26 · The 404 utility page is reachable through the element and component tools
+- Area: mcp
+- Symptom: the 404 page was a bare heading, logged as "Designer only".
+- Cause: a wrong guess. `list_pages` lists the 404 (`slug: 404`), and
+  `data_element_tool`, `data_component_tool` and
+  `data_component_props_tool` accept its page id like any page's. Only
+  its page settings are limited.
+- Fix: build it like any page: `insert_component_instance` `before` a
+  plain element that is already in the slot (the starter's 404 section),
+  set the props, then remove the old heading and add links or buttons.
+  After publishing, an unknown URL must answer 404 with the new page and
+  one H1. No CMS there (designer.md, "A component used on the 404 page
+  can't hold a Collection List").
+- Status: done
+
+### 2026-11-26 · A Figma image node can stack several image fills; the first raw image is not the visible one
+- Area: mcp (Figma)
+- Symptom: a card's cover on the site was a different photo from the one
+  in the design.
+- Cause: the image node held four image fills. `download_assets` lists
+  them as `rawImages` in fill order, and the build took the first (and
+  largest), which the later fills cover.
+- Fix: use the top visible fill (the last visible image in `node.fills`)
+  and compare it with the node's export (`download_assets` › `export`, or
+  `get_screenshot`). Check every card image this way.
+- Status: fixed in that project
+
+### 2026-11-26 · Exporting a Figma image fill at full size: get_screenshot never upscales
+- Area: mcp (Figma)
+- Symptom: `get_screenshot` with a large `maxDimension` returned small
+  images (a 176 × 188 node), too small for sharp screens. Plugin code
+  has no `fetch`, so the image bytes can't be sent out that way either.
+- Cause: `get_screenshot` scales down to `maxDimension`, never above the
+  node's own size.
+- Fix: read the fill's real size (`figma.getImageByHash(hash)
+  .getSizeAsync()`) and its `imageTransform`. On a working page, never a
+  page the client looks at, make a temporary rectangle of that size with a
+  copy of the paint. `get_screenshot` it, download the result, then delete
+  the rectangle.
+- Status: documented
+
+### 2026-11-24 · `upload_image_by_url` gives an asset its responsive variants at once
+- Area: mcp, perf
+- Symptom: a hero uploaded through `create_asset` and the S3 POST still
+  had no variants 19 hours later, so phones loaded a 250 KB file with no
+  `srcset`.
+- Cause: variants for API uploads come late or never (see "Images without
+  srcset: late variants, stale props and plain Images").
+  `asset_tool › upload_image_by_url` uses the Designer's own import.
+- Fix: call `upload_image_by_url` with the asset's own CDN URL as the
+  source: the new asset had 500–2000px variants in the same call. Point
+  the image or prop at it; the page then published with `srcset`, and
+  phones loaded 46 KB. It needs the Designer MCP app open (see "Designer
+  MCP app link lost on the first load"). On another site, 28 plain API
+  uploads got variants within a minute, most likely because that app was
+  open. So open it before a bulk upload and check `variants` with
+  `list_assets` first: importing again only makes a duplicate. CMS images
+  don't gain from this: those set through the CMS API have no `-p-*`
+  files.
+- Status: worked around
+
+### 2026-11-24 · Per-instance image loading on a component: bind `loading` and `fetchpriority` to props
+- Area: mcp, perf
+- Symptom: a card's image had `loading="eager" fetchpriority="high"` in
+  the component. That was right on the page where it is the LCP image,
+  but low on another page it competed with the hero.
+- Cause: attributes inside a component are the same on every instance
+  unless bound.
+- Fix: add two string props, Image Loading (default `lazy`) and Image
+  Priority (default `auto`). Bind them to the Image inside the component
+  with `set_settings` key `attributes` (`value_binding`, source `prop`),
+  and set `eager` / `high` on the one instance that needs it. Read back
+  with `get_settings`; each instance published its own values.
+- Status: done
+
+### 2026-11-24 · Designer MCP app link lost on the first load; `upload_image_by_url` doubles the extension
+- Area: mcp
+- Symptom: the Designer link with `?app=…` loaded the Designer without the
+  MCP Bridge app, so Designer tools (`designer_tool`, `asset_tool`)
+  answered "Unable to connect". In a Claude in Chrome tab the link once
+  went to a webflow.com 404, and once moved the tab out of Claude's tab
+  group, where it could no longer be used or closed. Separately,
+  `asset_name: "photo.webp"` made `photo.webp.webp`.
+- Cause: the sign-in redirect drops the `?app=` part. The 404 was seen
+  with Chrome signed in to another Webflow workspace; why the tab moves
+  is not known. The upload tool adds the source's extension to the name.
+- Fix: check which Webflow account the browser is signed in to, then open
+  the same link a second time once the Designer has loaded (the Bridge
+  panel shows "Connected"). If the tab leaves the group, ask the person to
+  open the link; until then upload through `create_asset` and list the
+  images for a later `upload_image_by_url`. Give `asset_name` without an
+  extension, or rename with `update_asset`.
+- Status: worked around
+
+### 2026-11-24 · Figma `download_assets` SVG exports carry the page's frame backgrounds
+- Area: mcp (Figma)
+- Symptom: logos exported as SVG with the Figma MCP's `download_assets`
+  had a light box behind them on the site and in the favicon.
+- Cause: the export includes the page: a `#F5F5F5` page rectangle and the
+  fill of every parent frame come before the logo's own paths.
+- Fix: delete the root-level `<rect>` lines that aren't part of the logo
+  and look at the result before uploading, or export with `use_figma`
+  `exportAsync({format: 'SVG_STRING'})` when the SVG is small enough to
+  return. Make PNGs (favicon, webclip) with Playwright Chromium
+  (`omitBackground`); macOS's own renderer ignores the masks.
+- Status: worked around
+
+### 2026-11-24 · Squarespace serves WebP under `.png` names; some fail `upload_image_by_url`; asset uploads stop at 30 MB
+- Area: mcp
+- Symptom: images from Squarespace's CDN named `.png` downloaded as WebP.
+  `upload_image_by_url` took most of those URLs and answered "Failed to
+  create asset" for the rest, also on a retry. `create_asset` for a 51 MB
+  video gave an upload policy that stops at 30 MB.
+- Cause: Squarespace picks the format from the `Accept` header, and sized
+  formats (`?format=2500w`) are WebP whatever is asked. Why some URLs are
+  refused isn't certain: seen with an extension that didn't match the
+  file, and with originals over about 4 MB. The 30 MB limit
+  (`content-length-range` in the policy) holds for every file type.
+- Fix: download originals with `curl -H 'Accept: image/png,image/jpeg'
+  '<url>?format=original'`, and import with `?format=original`. If a URL is
+  refused: convert the original (`cwebp -q 85`, without `-resize` beyond
+  its own size), upload it as `.webp` through `create_asset` and the S3
+  POST, call `upload_image_by_url` with its CDN URL if it needs variants,
+  then delete the first copy. Re-encode videos to under 30 MB. Squarespace
+  videos are HLS: `ffmpeg -extension_picky 0 -i <variant .m3u8>`, with the
+  audio playlist as a second input. In `?format=json`, an `assetUrl` with
+  `contentType` text/html is a placeholder, not an image.
+- Status: worked around
+
+### 2026-11-23 · An MCP-built form text input is required by default
+- Area: mcp
+- Symptom: a hidden spam-trap (honeypot) input built with
+  `data_element_builder` › FormTextInput read back `required: true`, name
+  "Field", id "field". Published like that, every real submission would
+  fail on a field nobody can see.
+- Cause: the builder makes a new text input required.
+- Fix: right after creating an input, `set_settings` `required` false,
+  plus `name` and `domId`, and read them back. Then check the published
+  HTML (see "Form and field names set through the API never publish").
+- Status: documented
+
+### 2026-11-23 · Turning a page-markup hero into a variant of an existing component
+- Area: mcp
+- Symptom: one page's hero was plain markup, different from the hero
+  component in overlay, heading size, text width and an extra bar, mostly
+  on combo-class elements, which a variant can't override.
+- Cause: variant styles apply only to elements whose own style is the
+  single class named (see "Variant overrides on a combo element never
+  apply").
+- Fix: give each element the variant must change its own single class
+  with the same values. Set the differences with `set_variant_styles`,
+  per breakpoint where needed. Put a nested instance that only the variant
+  shows in a wrapper with its own class: `display: none` in the base,
+  `display: contents` in the variant. Bind nested props to new outer
+  props. Then insert the instance before the old markup, set its props
+  and Variant (the variant id as a string), and remove the old markup.
+  Instances already on other pages keep their content.
+- Status: worked around
+
+### 2026-11-23 · A `style` attribute bound to a prop only on a DOM element (Figma max-width props)
+- Area: mcp
+- Symptom: a max width per instance, from the Figma frame, as
+  `style="--figma-size:936"` on a wrapper. On a Div Block, `set_settings`
+  said `style` is "a reserved attribute name", `set_attributes` failed
+  with an internal error, and the Designer refused it too.
+- Cause: Webflow reserves `style` on its own elements. A DOM element
+  (Custom Element) takes any attribute name.
+- Fix: make the wrapper a DOM `div` (`data_element_builder` type DOM,
+  `dom_tag: div`) with a class holding `width: 100%` and `max-width:
+  calc(1em * var(--figma-size) / 16)`. The style API keeps that calc as
+  typed, because `--figma-size` isn't a Webflow variable. Then
+  `set_settings` key `attributes` with `name_static: "style"` and
+  `value_binding` to a string prop whose value is the whole declaration
+  (`--figma-size:936`). An empty prop means no limit. The wrapper's font
+  size must be the body's (the 16 in the calc). For a text frame that
+  hugs its content, add a few px: browsers draw text slightly wider than
+  Figma.
+- Status: worked around
+
+### 2026-11-23 · Container queries through the style API; chips placed with cqw/cqh
+- Area: mcp
+- Symptom: small labels on a card had to sit at the spots in the Figma
+  design and scale with the card.
+- Cause: none; this records what works.
+- Fix: the style API takes `container-type: size` and `cqw` / `cqh` values
+  as typed (`left: calc(var(--x) * 1cqw)`, `font-size: calc(100cqh * 14 /
+  650)`), so no repo CSS is needed. The container needs a fixed size
+  (absolute, inset 0) and no padding, because cq units measure the
+  content box. Build each label as a bare DOM element, then set its
+  `style` attribute (`--x:…;--y:…`) with `set_settings` `attributes`. The
+  text gets too small on phones: there, set `container-type: normal` and
+  let the labels flow.
+- Status: worked around
+
+### 2026-11-20 · `bulk_update_pages` refused with 403; the single-page update works
+- Area: mcp
+- Symptom: `data_pages_tool › bulk_update_pages` (share settings on 3
+  pages) answered 403 "Your token does not have sufficient user-level
+  permissions for this action". `update_page_settings` made the same
+  change straight after, with the same sign-in.
+- Cause: the bulk call needs a user permission that the single one
+  doesn't. The error code is `insufficient_permissions`, not
+  `missing_scopes`, so the sign-in's scopes aren't the problem.
+- Fix: send page settings with `update_page_settings`, one action per
+  page in one call, and read each result back.
+- Status: worked around
+
 ### 2026-11-19 · Sitemap indexing off adds noindex; the sitemap API publishes drafts
 - Area: mcp, designer
 - Symptom: (1) CMS items with Sitemap indexing turned off carried
@@ -50,7 +363,8 @@ refer to the project the lesson came from; Status is that project's.
   - on a fresh `CMSCollection`, write `source` and `sort` in ONE
     `set_settings` call (two keys); build the item in any list and
     `move_element` it in (bindings survive). The builder refuses `source`
-    at creation;
+    at creation. `source` is an object, `{"collectionId": "<id>"}`; a
+    plain string fails with "must encode a JSON object or array";
   - a sort already there blocks filters: clear it (`set_settings` key
     `sort`, `clear: true`) first, or set filter and sort together in the
     Designer;
@@ -64,6 +378,12 @@ refer to the project the lesson came from; Status is that project's.
     in through the API, class the list, hide its Empty State and remove
     the old list. Or create the page with `duplicateOf` from a page that
     already has the filtered lists: filters, sort and item links survive;
+  - a refused API write can leave a list that the Designer refuses as
+    well. Safest order: build the empty lists through the API, set source,
+    filter, sort, limit and skip in the Designer before any API query
+    write, read them back, then move the bound cards in. If the Designer
+    is only free later, leave the sort as a manual step and don't try it
+    through the API first;
   - "current item" filters read back as `filters: []`; check them on the
     published page. See also "Collection List query writes: intermittent
     conflicts, one key at a time".
@@ -570,8 +890,10 @@ refer to the project the lesson came from; Status is that project's.
   Seen again: a new Image built with `data_element_builder` on an
   API-uploaded asset that already had variants published without
   `srcset`, also after `compress_assets` (WebP, same asset id) and
-  `set_image_asset`; only a re-pick or upload in the Designer remains for
-  plain Images. `compress_assets` replaces the file in place and keeps the
+  `set_image_asset`; what remains for plain Images is a re-pick or upload
+  in the Designer, or a fresh copy made with `upload_image_by_url` (see
+  "`upload_image_by_url` gives an asset its responsive variants at once").
+  `compress_assets` replaces the file in place and keeps the
   asset id, which is useful on its own.
 - Status: worked around
 - Found by: claude
@@ -757,7 +1079,11 @@ refer to the project the lesson came from; Status is that project's.
   the slot with `data_component_builder` `insert_in_slot`, then
   `unlink_component_instance`: a plain div is left in the slot, and the
   builders work `before` it. Remove the div when the page is built, and
-  the helper component when no page needs it. On a duplicated page, find
+  the helper component when no page needs it. Update 2026-12-02:
+  `insert_in_slot` with an `element_schema` puts a plain element straight
+  into an empty slot, so try that first; no helper is needed. When the
+  slot only needs a component instance, `insert_in_slot` takes the
+  instance itself. On a duplicated page, find
   the copied content with `query_elements` and remove it, or use it as
   the anchor.
   Seen again moving content into the slot on many pages: every
@@ -822,6 +1148,10 @@ refer to the project the lesson came from; Status is that project's.
   snapshot written per mode looks like an override that isn't one.
 - Fix: rewrite the snapshot from a fresh `get_variables` read (all modes)
   after each batch, instead of patching only the changed modes.
+  `query_variables` lists inherited values the same way. Before changing a
+  Base value that should change on desktop only, write the old value into
+  every other mode, then compare the published variables at all four
+  breakpoints.
 - Status: worked around
 - Found by: claude
 
@@ -1033,7 +1363,10 @@ refer to the project the lesson came from; Status is that project's.
   `-F`. Webflow deduplicates by MD5: an identical file uploaded under
   another name returns the existing asset (old id and name); check the
   returned `id` / `originalFileName`, and when it is an older asset, skip
-  the S3 POST and use that id. This route stores `video/mp4` up to 30 MB
+  the S3 POST and use that id. The call can also change the old asset's
+  display name to the new file name: list assets by MD5 or size first, and
+  put the name back with `update_asset` (`display_name`). This route
+  stores `video/mp4` up to 30 MB
   untouched (no re-encode); use it for a plain `<video>`, and the
   Background Video element only when Webflow's transcodes are wanted. The file is on `cdn.prod.website-files.com` at once and answers byte
   ranges (206), so MP4s work in Safari. Then set it: an Image element via
@@ -1221,7 +1554,10 @@ refer to the project the lesson came from; Status is that project's.
   - every `<span>` becomes a text Span, including empty decorative shapes
     (timeline dot/line, guide lines, markers). the designer flagged these. Use
     `<div>` for shapes in import markup, and keep `<span>` only for
-    inline text or where HTML requires it (inside `<button>`).
+    inline text or where HTML requires it (inside `<button>`). Never
+    turn a span inside a `<p>` into a `<div>`: a div closes the paragraph,
+    and it comes in split. A script that prepares the markup must rewrite
+    only inside tags, or it changes the page text too.
 - Cause: importer behaviour; the asset lookup does not match CDN URLs.
 - Fix:
   - the empty combo chains are how Webflow stores 3+ classes, so they
@@ -1430,10 +1766,14 @@ refer to the project the lesson came from; Status is that project's.
     one at a time (see "Page folders and duplicated pages through the
     API");
   - `set_style` with a 3-class chain fails unless that exact chain exists:
-    create the combo with `parent_style_names: [A, B]` first;
+    create the combo with `parent_style_names: [A, B]` first. The same for
+    a pair: ["A", "B"] answers "styles not found" although both classes
+    exist, until `create_style` makes B as a combo of A (no properties
+    needed);
   - custom properties accept `mask-image` etc. but refuse `-webkit-` prefixes;
   - a link-type component prop takes `link_mode` `url|email|phone|popover`
-    only (no page links), with `link_to`;
+    only (no page links), with `link_to`. Corrected later (2026-11-27):
+    `link_mode: page` is accepted;
   - CMS conditional visibility through the API binds only to a Switch
     field; "is set" on a text field is Designer-only. When the Designer
     can't be used, a Switch per item with `set_visibility` and a CMS
@@ -1542,7 +1882,9 @@ refer to the project the lesson came from; Status is that project's.
 - Cause: the API addresses slot content only through an existing plain
   child; an empty slot, the slot itself and instances can't be anchors.
 - Fix: once a page's slot holds one plain element, Claude builds (and
-  moves) everything else next to it. The first element gets there by a
+  moves) everything else next to it. Update 2026-12-02: `insert_in_slot`
+  with an `element_schema` can put that first element in (see "A plain
+  element in an empty slot without a person"). Otherwise it gets there by a
   person dragging one placeholder in, or by creating the page as a
   duplicate of a page whose slot already holds one (`create_page` with
   `duplicateOf`). Failed builder calls here left no strays, but re-query
@@ -1560,13 +1902,15 @@ refer to the project the lesson came from; Status is that project's.
   variable), `element_snapshot_tool` kept rendering the old layout, with
   the nav text flush left, pixel for pixel the same as before the change.
   The published staging page had the new styles (56px padding, nav over
-  the page). Snapshots also failed outright ("status: undefined") for
-  elements on a page the Designer did not have open.
+  the page). Snapshots also failed outright ("status: undefined", "Element
+  snapshot failed with status: false") for elements on a page the Designer
+  did not have open, although every data tool could read them.
 - Cause: unconfirmed; the snapshot seems to render a cached state of the
   canvas, and only for the page currently open in the Designer.
 - Fix: treat a snapshot as a rough check. Confirm a style change on the
   published webflow.io page (computed styles in the browser) before
-  changing anything else because of a snapshot. The snapshot renderer
+  changing anything else because of a snapshot. When snapshots fail,
+  check the layout on staging or on a local test page. The snapshot renderer
   doesn't implement `backdrop-filter` either: glass elements show as a
   flat film without blur. Judge them on staging or in the prototype.
 - Status: open
@@ -1626,6 +1970,9 @@ refer to the project the lesson came from; Status is that project's.
   the asset library and CMS images are separate stores, so for CMS-only
   images pass any public URL straight to the item, and don't upload them
   as site assets first (they become unused duplicates).
+  Update 2026-11-27: the re-encoding isn't a rule. On another project the
+  copies had the same bytes (MD5 checked) and stayed WebP. One public URL
+  can feed the CMS items of several sites, so upload each file once.
 - Status: workaround confirmed
 - Found by: claude
 
@@ -1808,7 +2155,10 @@ refer to the project the lesson came from; Status is that project's.
   with `children_depth`, and walk down from there. A Heading's text lives
   in a child String element, so a text filter combined with type Heading
   never matches: filter by text without a type and take the parent, or
-  list by type and read each one's text.
+  list by type and read each one's text. A heading imported with a `<br>`
+  can make every filtered query on its page fail with "Element does not
+  have a configurable visibility setting": there, query by `element_id`
+  with `children_depth` instead.
 - Status: workaround confirmed
 - Found by: claude
 
@@ -1987,7 +2337,10 @@ refer to the project the lesson came from; Status is that project's.
     which are kept. A write's echo is not proof: read back with
     `get_styles`;
   - an HtmlEmbed's content is the setting `code` (`set_settings`, with
-    `scope_component_id` inside a component);
+    `scope_component_id` inside a component). `get_all_elements` lists the
+    Embed without its code, which made one project think the MCP can't
+    reach it: look with `get_settings`. If `code` really is missing, read
+    the code from the published HTML and have a person change it;
   - Site settings › head and footer code is `set_site_freeform_code`.
   Both read back. Check the starter site's Embed 2a still pointing at a
   placeholder URL, and empty head and footer code, before comparing

@@ -13,6 +13,52 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.3.0 — 2026-12-03
+
+Lessons harvested from ten client repos, rules for components a client can edit, and five small fixes those repos reported.
+
+**For client repos:** `pnpm update-skills`. It doesn't copy `tests/` or an existing `prototype/`: copy `tests/modules.spec.mjs` by hand if a starter module is switched off, and `screens.mjs`, `check-states.mjs` and `measure-type.mjs` from the prototype starter if a page has a looping video.
+
+- **Lessons:** mcp 130 entries (was 111), designer 70 (52), css 42 (35), js 65 (51), loader-release-ci 35 (24). New facts and corrections in older entries.
+- **`conventions.md` §10, Built for the client's team:** page slots, open and closed sections, theme variants, separate heading level and size, and the new-page test. Learned from Lumos and Mast; neither is installed.
+- **`reference/README.md`:** Modern Web Guidance is Apache 2.0; Webflow's own skills, and where this template differs from them.
+- **Prototype starter:** `screens`, `check-states` and `measure-type` no longer time out on a page with a looping video.
+- **`wf:parity`:** spaces a minifier drops in a custom property are not a difference.
+- **`update-skills`:** a site with its own Phosphor rules (a subset) doesn't get the full icon font.
+- **Finsweet recipe:** the pnpm overrides apply under `@finsweet/attributes` only, so a v1 package can be installed.
+- **Tests:** a starter module switched off in `src/index.ts` skips its test.
+- **Known, not fixed:** `--live` still measures staging in a11y, anchors, baseline, compare, html, links, load-film, pass and perf; `wf:overflow` misses text cut off by a clipping parent; `wf:styles` misses some classes.
+
+## 1.2.0 — 2026-11-30
+
+The localhost prototype now lives in the repo, as `prototype/`, and is committed with everything else. Before, `new-project` put it in the workspace beside the repo, where it was never versioned: the approved design reference existed on one machine only.
+
+**For client repos:** nothing breaks: the scripts look for `prototype/` in the repo first, then `../prototype`. To move an existing prototype in, see the lesson "The prototype lived outside the repo and was never versioned" (lessons/loader-release-ci.md): move the folder, set `"prototypeDir": "prototype"` in `webflow-build.config.json`, update the workspace's `.claude/launch.json` and hook paths, scan it for keys (client repos are public), commit.
+
+- **`scripts/new-project.mjs`:** copies the prototype starter to `prototype/` in the repo (also with `--no-workspace`) and writes `"prototypeDir": "prototype"`; the workspace `CLAUDE.md` points there.
+- **`webflow-build/scripts/lib.mjs`** (`wf:preflight`, `wf:styles`) and **`scripts/progress.mjs`:** find `prototype/` in the repo, then `../prototype`.
+- **Docs:** README, the webflow-prototype and webflow-build skills, `docs/progress.md`; a new lesson in `lessons/loader-release-ci.md`.
+
+## 1.1.0 — 2026-12-01
+
+Chrome's Modern Web Guidance as the recommended outside reference for agents, the rules from it that apply to these builds, a new prototype check for pinned sections (`pnpm ratios`) and three lessons about pinned sections.
+
+**For client repos:** `pnpm update-skills`. To get `pnpm ratios` in an existing prototype, copy `scripts/ratio-audit.mjs` from `.claude/skills/webflow-prototype/prototype-starter/` into `prototype/scripts/` and add `"ratios": "node scripts/ratio-audit.mjs"` to the prototype's `package.json`. Installing the Modern Web Guidance plugin is optional: ask the person first.
+
+- **Reference:** `webflow-build/reference/README.md` › Chrome's Modern Web Guidance: what it is, that it covers the repo's JS and CSS and the performance and accessibility checks (not Designer styles), and the install and lookup commands. Linked and summarised only; no guide is copied (no licence statement was found).
+- **Lessons (rules from Modern Web Guidance):** a closing section in `css.md` (svh/dvh, reduced motion opt-in and final state, transform and opacity only, `content-visibility` with `contain-intrinsic-size`, text in em/rem), `js.md` (pause control for motion over 5 s, reduced-motion end state, requestAnimationFrame batching, splitting tasks over 50 ms with `scheduler.yield`) and `designer.md` (LCP image, lazy images and `sizes`, hero and below-the-fold video).
+- **Lessons (css, 3 new):** a sticky child inside an `overflow: hidden` layer (use `overflow: clip`), a page class losing to `.section.is-hero`, pinned stages breaking on screen shapes the width checks never try (height-scaled font size, no min-height, unpin on short landscape phones).
+- **Prototype starter:** `pnpm ratios` (`scripts/ratio-audit.mjs`) loads each page at 14 screen shapes and reports pinned (sticky, screen-tall) stages whose content spills past the screen, and sideways scroll. `[data-ratio-exempt]` marks media cut by the fold on purpose. Documented in the starter README, `webflow-prototype` › Order and the **Prototype page done** checklist.
+
+## 1.0.2 — 2026-11-20
+
+`wf:seo` no longer fails a page whose heading is drawn as an inline SVG with a `<title>`.
+
+**For client repos:** `pnpm update-skills`. Nothing to change by hand.
+
+- **`wf:seo`:** reads the page title from `<head>` only. An inline SVG's `<title>` (its accessible name, e.g. an H1 whose lettering is an SVG) was counted as a second `<title>`, and the page failed with "2 <title> tags". Two `<title>` tags in `<head>` still fail.
+- **Tests:** `launch-checks.check.mjs` covers both cases.
+
 ## 1.0.1 — 2026-11-20
 
 `pnpm test` passes in a client repo straight after `pnpm new-project`; before this, a new client repo's first push failed CI.
