@@ -870,3 +870,21 @@ refer to the project the lesson came from; Status is that project's.
   removes needs an exit that works without it.
 - Status: fixed in that project's repo
 - Found by: human
+
+## Rules from Modern Web Guidance
+
+From Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance)
+(see [../reference/](../reference/README.md#chromes-modern-web-guidance)),
+for images and video, set in the Designer (Image settings, the Video or
+Embed markup) and mirrored in the prototype.
+
+- **LCP image:** in the published HTML (not injected by script), with
+  `fetchpriority="high"` and `loading="eager"`, never lazy (Modern Web
+  Guidance, Core Web Vitals: LCP).
+- **Other images** below the fold: `loading="lazy"`. Every `srcset` comes
+  with a `sizes` that matches the layout (Modern Web Guidance, HTML).
+- **Hero video:** a `poster`, `width` and `height`, and no
+  `loading="lazy"`. A video below the fold: `loading="lazy"` plus `width`
+  and `height` (Modern Web Guidance, Core Web Vitals).
+- **Autoplaying or looping video longer than 5 seconds** gets a visible
+  pause control (WCAG 2.2.2; see js.md › Rules from Modern Web Guidance).

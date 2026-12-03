@@ -7,9 +7,9 @@ of them every session.
 | File | Covers | Entries |
 | --- | --- | --- |
 | [mcp.md](mcp.md) | Webflow MCP and API: What the Webflow MCP tools (element and WHTML builders, styles, variables, components, CMS) do differently from what you would expect, and the workaround for each. | 111 |
-| [designer.md](designer.md) | Designer and canvas: How the Designer, the canvas and publishing behave: combos, components, tag styles, forms, grids, empty elements. | 52 |
-| [css.md](css.md) | Repo CSS: Repo CSS against the Designer: cascade, focus, fixed children, overflow. | 32 |
-| [js.md](js.md) | JavaScript modules: Modules, GSAP, Lenis, Barba, Finsweet and Webflow's own scripts. | 51 |
+| [designer.md](designer.md) | Designer and canvas: How the Designer, the canvas and publishing behave: combos, components, tag styles, forms, grids, empty elements. Ends with rules for images and video from Modern Web Guidance. | 52 |
+| [css.md](css.md) | Repo CSS: Repo CSS against the Designer: cascade, focus, fixed children, overflow, pinned sections. Ends with CSS rules from Modern Web Guidance. | 35 |
+| [js.md](js.md) | JavaScript modules: Modules, GSAP, Lenis, Barba, Finsweet and Webflow's own scripts. Ends with JS rules from Modern Web Guidance. | 51 |
 | [loader-release-ci.md](loader-release-ci.md) | Loader, release and CI: The three snippets, releases with jsDelivr tags, and the CI checks. | 23 |
 
 Webflow's own default stylesheet, what any unset property falls back
@@ -188,6 +188,9 @@ to, is in [../reference/](../reference/README.md).
 
 **Repo CSS** ([css.md](css.md))
 
+- A sticky child inside an overflow: hidden layer never sticks
+- A page class loses to `.section.is-hero` (two classes)
+- Pinned stages break on screen shapes the width checks never try
 - Rich-text margin trims flatten designed embeds
 - Embed markup collides with the site's own class names
 - A decorative image behind a canvas became the LCP and a flicker

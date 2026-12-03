@@ -13,6 +13,17 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.1.0 — 2026-12-01
+
+Chrome's Modern Web Guidance as the recommended outside reference for agents, the rules from it that apply to these builds, a new prototype check for pinned sections (`pnpm ratios`) and three lessons about pinned sections.
+
+**For client repos:** `pnpm update-skills`. To get `pnpm ratios` in an existing prototype, copy `scripts/ratio-audit.mjs` from `.claude/skills/webflow-prototype/prototype-starter/` into `prototype/scripts/` and add `"ratios": "node scripts/ratio-audit.mjs"` to the prototype's `package.json`. Installing the Modern Web Guidance plugin is optional: ask the person first.
+
+- **Reference:** `webflow-build/reference/README.md` › Chrome's Modern Web Guidance: what it is, that it covers the repo's JS and CSS and the performance and accessibility checks (not Designer styles), and the install and lookup commands. Linked and summarised only; no guide is copied (no licence statement was found).
+- **Lessons (rules from Modern Web Guidance):** a closing section in `css.md` (svh/dvh, reduced motion opt-in and final state, transform and opacity only, `content-visibility` with `contain-intrinsic-size`, text in em/rem), `js.md` (pause control for motion over 5 s, reduced-motion end state, requestAnimationFrame batching, splitting tasks over 50 ms with `scheduler.yield`) and `designer.md` (LCP image, lazy images and `sizes`, hero and below-the-fold video).
+- **Lessons (css, 3 new):** a sticky child inside an `overflow: hidden` layer (use `overflow: clip`), a page class losing to `.section.is-hero`, pinned stages breaking on screen shapes the width checks never try (height-scaled font size, no min-height, unpin on short landscape phones).
+- **Prototype starter:** `pnpm ratios` (`scripts/ratio-audit.mjs`) loads each page at 14 screen shapes and reports pinned (sticky, screen-tall) stages whose content spills past the screen, and sideways scroll. `[data-ratio-exempt]` marks media cut by the fold on purpose. Documented in the starter README, `webflow-prototype` › Order and the **Prototype page done** checklist.
+
 ## 1.0.2 — 2026-11-20
 
 `wf:seo` no longer fails a page whose heading is drawn as an inline SVG with a `<title>`.

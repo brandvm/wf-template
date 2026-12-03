@@ -6,6 +6,55 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-01 · A sticky child inside an overflow: hidden layer never sticks
+- Area: css
+- Symptom: a background layer on a pinned section needed its canvas held
+  on screen (`position: sticky`) while the section scrolled; the canvas
+  scrolled away instead.
+- Cause: the layer (absolute, inset 0) had `overflow: hidden`, which makes
+  it a scroll container: a sticky child sticks inside it, not to the page.
+- Fix: `overflow: clip` on the layer. It clips the same but is not a
+  scroll container. The same goes for any background layer or wrapper
+  that should hold a sticky child.
+- Status: fixed in that project
+- Found by: claude
+
+### 2026-12-01 · A page class loses to `.section.is-hero` (two classes)
+- Area: css
+- Symptom: a pinned hero kept a plain band the height of the nav above
+  it at every size; on a short window its media ran off the bottom.
+- Cause: the page's own class (`.page-hero { padding: 0 }`, one class)
+  lost to the starter's `.section.is-hero` (padding-top: nav height plus
+  section padding, `min-height: 100svh`), so the section kept its padding
+  above the sticky stage.
+- Fix: write the override as the same combo plus the page class,
+  `.section.is-hero.page-hero`. In Webflow that is a combo class on
+  Section + Is Hero, which is how the Designer would hold it anyway.
+- Status: fixed in that project
+- Found by: human
+
+### 2026-12-01 · Pinned stages break on screen shapes the width checks never try
+- Area: css
+- Symptom: on a short landscape window (986×520) a pinned hero's media ran
+  off the bottom; text in other pinned sections spilled past the screen at
+  1440×700, 2560×1080 and on rotated phones. `pnpm screens` passed,
+  because it checks widths at one height.
+- Cause: a pinned stage (sticky, `100svh`) has a fixed height, but its
+  content is sized in em, which follows the width only. A `min-height` on
+  the stage then pushes it taller than the screen.
+- Fix: scale each pinned stage's type and spacing with the screen height
+  when it is shorter than the design's:
+  `font-size: clamp(0.62em, calc(100svh / var(--stage-h)), 1em)`, with
+  `--stage-h` the design frame's height ÷ 16 (56.25 for a 900px frame;
+  on phones, the phone frame's height ÷ 16). No `min-height` on the stage. Media that must
+  fill the space left is fitted by script. On landscape phones under
+  450px tall, unpin (track height auto, stage `position: relative`):
+  nothing pinned is readable there. Run `pnpm ratios` in the prototype on
+  every page with pinned or full-screen sections: it loads 14 screen
+  shapes and reports any stage whose content spills.
+- Status: fixed in that project
+- Found by: human
+
 ### 2026-11-18 · Rich-text margin trims flatten designed embeds
 - Area: css
 - Symptom: designed blocks pasted into a CMS rich-text field as Embeds
@@ -521,3 +570,27 @@ refer to the project the lesson came from; Status is that project's.
   instead of `.is-list-active`.
 - Status: fixed in two projects
 - Found by: claude + codex
+
+## Rules from Modern Web Guidance
+
+From Chrome's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance)
+(see [../reference/](../reference/README.md#chromes-modern-web-guidance)),
+for the repo's CSS and the prototype's. Designer styles follow the site's
+variables and classes.
+
+- **Viewport units:** full-screen and pinned sections use `svh` (or `dvh`
+  where the height may change while visible), never `vh`, which mobile
+  browser bars make too tall (Modern Web Guidance, CSS).
+- **Reduced motion:** opt in to motion with
+  `@media (prefers-reduced-motion: no-preference)`; an animation that is
+  turned off leaves the content at its final state, never at `opacity: 0`
+  or off its place (Modern Web Guidance, accessibility).
+- **Animate only `transform` and `opacity`;** width, height, top, margin
+  and clip-path changes repaint or reflow every frame (Modern Web
+  Guidance, Core Web Vitals).
+- **`content-visibility: auto`** only on long sections below the fold,
+  always with `contain-intrinsic-size`, never above the fold or on a
+  pinned section (Modern Web Guidance, CSS).
+- **Text in em or rem,** never px, so the OS text size and 200% zoom
+  work; the template's §01 scaling is em-based for this reason (Modern Web
+  Guidance, accessibility).
