@@ -13,13 +13,14 @@ const pages = {
 };
 
 // <!-- @include partials/nav.html --> → that file's markup. Nav and Footer
-// are one Webflow Component each; here they are one file each.
+// are one Webflow Component each; here they are one file each. A file may
+// include others.
+const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, file) => expand(readFileSync(resolve(root, file), 'utf8')));
 const includes = () => ({
   name: 'html-includes',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) =>
-      html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, file) => readFileSync(resolve(root, file), 'utf8')),
+    handler: expand,
   },
 });
 

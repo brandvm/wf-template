@@ -47,7 +47,8 @@ for (const f of cssFiles) {
   }
 }
 const raw = read(page);
-const html = raw.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (fs.existsSync(path.join(root, f)) ? read(f) : ''));
+const expand = (s) => s.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (fs.existsSync(path.join(root, f)) ? expand(read(f)) : ''));
+const html = expand(raw);
 const used = new Set();
 const sets = [];
 for (const [, list] of html.matchAll(/\bclass="([^"]*)"/g)) {
@@ -77,7 +78,7 @@ if (h1 < 1) errors.push('The page has no h1');
 const blocks = raw.split(/<section class="sg-section(?: is-first)?" id="/).slice(1);
 for (const b of blocks) {
   const id = b.slice(0, b.indexOf('"'));
-  if (!/class="sg-row"/.test(b)) errors.push(`Section "${id}" has no rows (every item is an Sg Row)`);
+  if (!/class="sg-row[ "]/.test(b)) errors.push(`Section "${id}" has no rows (every item is an Sg Row)`);
 }
 const inline = (raw.match(/\sstyle="/g) ?? []).length;
 if (inline) errors.push(`${inline} inline style attribute(s): move them to a class (the Webflow importer makes a junk combo from each)`);

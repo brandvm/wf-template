@@ -34,17 +34,27 @@ const S = JSON.parse(read('webflow-snapshot/styles.json'));
 // site that names them differently says so in design/style-guide/config.json:
 //   { "collections": { "semantic": "Themes", "typeStyles": "Type Styles" } }
 // Collections the generator doesn't know by role are still shown, as tables.
+// design/style-guide/config.json, all optional:
+//   "back": { "href": "/", "label": "Back to home" }   a link above the list of sections
+//   "hero": "design/style-guide/hero.html"            markup above the page, with its h1
+//   "theme": "/src/css/style-guide-theme.css"         a stylesheet after the guide's own
+//   "live": true                                      specimens can be used (no inert; the
+//                                                     page's script keeps them harmless)
+// design/style-guide/docs/<section>.html: rows written by the project, shown
+// first in that section.
+const CONFIG = exists('design/style-guide/config.json') ? JSON.parse(read('design/style-guide/config.json')) : {};
+const LIVE = CONFIG.live === true;
 const NAMES = {
   semantic: 'Colors Semantic', typeStyles: 'Typography Styles', typeRole: 'Typography Role', typeScale: 'Typography Scale',
   spacing: 'Spacing', radius: 'Radius', layout: 'Layout',
-  ...(exists('design/style-guide/config.json') ? JSON.parse(read('design/style-guide/config.json')).collections ?? {} : {}),
+  ...(CONFIG.collections ?? {}),
 };
 const SEMANTIC = NAMES.semantic;
 const STYLES = NAMES.typeStyles;
 const ROLE = NAMES.typeRole;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (exists(f) ? read(f) : ''));
+const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (exists(f) ? expand(read(f)) : ''));
 
 // ---- classes and combo chains, from the CSS
 const chains = new Map(); // ".a.b" → ["a", "b"]
@@ -115,9 +125,12 @@ const row = (name, cls, note, demo, demoClass = 'sg-row-demo') => `
               </div>
               <div class="${demoClass}">${demo}</div>
             </div>`;
-const table = (head, rows) => `<div class="sg-table">
+// attrs: one string per row, put on the row (data-sg-var: the variable it
+// shows, so a script can print its published value).
+const varAttr = (v) => `data-sg-var="${esc(v.cssName)}"`;
+const table = (head, rows, attrs = [], own = '') => `<div class="sg-table"${own ? ` ${own}` : ''}>
                   <div class="sg-table-row is-head">${head.map((h, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${esc(h)}</div>`).join('')}</div>
-${rows.map((r) => `                  <div class="sg-table-row">${r.map((c, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${c}</div>`).join('')}</div>`).join('\n')}
+${rows.map((r, n) => `                  <div class="sg-table-row"${attrs[n] ? ` ${attrs[n]}` : ''}>${r.map((c, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${c}</div>`).join('')}</div>`).join('\n')}
                 </div>`;
 
 const sections = new Map(SECTIONS.map(([id]) => [id, []]));
@@ -146,7 +159,7 @@ const colorCombo = new Map(); // "Colors/Brand/Ink" → "is-brand-ink"
   for (const [key, list] of groups) {
     add('colors', row(key, '', `${list.length} variable${list.length === 1 ? '' : 's'}`, `
                 <div class="sg-swatches">
-${list.map(({ v, combo, label }) => `                  <div class="sg-swatch"><div class="sg-swatch-color ${combo}"></div><div class="sg-swatch-name">${esc(label)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`).join('\n')}
+${list.map(({ v, combo, label }) => `                  <div class="sg-swatch" ${varAttr(v)}><div class="sg-swatch-color ${combo}"></div><div class="sg-swatch-name">${esc(label)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`).join('\n')}
                 </div>`));
   }
 }
@@ -166,7 +179,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   if (sem?.variables.length) {
     const modes = sem.modes?.length ? sem.modes : ['Base'];
     add('themes', row('Semantic colours', '', 'What each role points at, per mode', table(['Variable', ...modes],
-      sem.variables.map((v) => [esc(v.name), ...modes.map((m) => `${dot(v.alias?.[m] ?? '')}<div>${esc(show(v, m))}</div>`)]))));
+      sem.variables.map((v) => [esc(v.name), ...modes.map((m) => `${dot(v.alias?.[m] ?? '')}<div>${esc(show(v, m))}</div>`)]), sem.variables.map(varAttr), 'data-sg-modes="base,dark"')));
   }
 }
 
@@ -206,7 +219,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   const features = S.find((x) => x.selector === 'body')?.properties?.main?.['font-feature-settings'];
   if (features) add('typography', row('Font features', 'body', `font-feature-settings: ${features}. Set once on the Body tag style, so all text inherits it.`, '<div class="sg-glyphs">Illegal 0123456789 ij äöü !?</div>'));
   const scale = coll(NAMES.typeScale);
-  if (scale?.variables.length) add('typography', row('Type scale', '', `${scale.variables.length} variables`, table(['Variable', 'Value'], scale.variables.map((v) => [esc(v.name), `<div>${esc(show(v, 'Base'))}</div>`]))));
+  if (scale?.variables.length) add('typography', row('Type scale', '', `${scale.variables.length} variables`, table(['Variable', 'Value'], scale.variables.map((v) => [esc(v.name), `<div>${esc(show(v, 'Base'))}</div>`]), scale.variables.map(varAttr), 'data-sg-modes="base"')));
 }
 
 // ---- 5 utilities: one row per family
@@ -227,8 +240,8 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   const tableOf = (c, vars) => {
     const modes = modesOf(c);
     return modes.length > 1
-      ? table(['Variable', ...modes], vars.map((v) => [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`)]))
-      : table(['Variable', 'Value'], vars.map((v) => [esc(v.name), `<div>${esc(show(v, modes[0]))}</div>`]));
+      ? table(['Variable', ...modes], vars.map((v) => [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`)]), vars.map(varAttr), 'data-sg-modes="base,991,767,479"')
+      : table(['Variable', 'Value'], vars.map((v) => [esc(v.name), `<div>${esc(show(v, modes[0]))}</div>`]), vars.map(varAttr), 'data-sg-modes="base"');
   };
   const isRadius = (c, v) => c.collection === NAMES.radius || /^Radius\//.test(v.name);
   const spc = coll(NAMES.spacing);
@@ -239,7 +252,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
       const combo = `is-${slug(v.name)}`;
       combos.push(`.sg-bar.${combo} { width: var(${v.cssName}); }`);
       return [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`), `<div class="sg-bar ${combo}"></div>`];
-    }))));
+    }), sp.map(varAttr), 'data-sg-modes="base"')));
   }
   const rad = V.flatMap((c) => c.variables.filter((v) => v.type !== 'Color' && isRadius(c, v)).map((v) => ({ c, v })));
   if (rad.length) {
@@ -248,7 +261,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
 ${rad.map(({ v }) => {
     const combo = `is-${slug(v.name.replace(/^Radius\//, ''))}`;
     combos.push(`.sg-radius.${combo} { border-radius: var(${v.cssName}); }`);
-    return `                  <div class="sg-swatch"><div class="sg-radius ${combo}"></div><div class="sg-swatch-name">${esc(v.name)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`;
+    return `                  <div class="sg-swatch" ${varAttr(v)}><div class="sg-radius ${combo}"></div><div class="sg-swatch-name">${esc(v.name)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`;
   }).join('\n')}
                 </div>`));
   }
@@ -283,11 +296,17 @@ const clean = (html) => expand(html)
   .replace(/<[a-zA-Z][^>]*>/g, (tag) => tag.replace(/\s(?:data-[\w-]+(?:="[^"]*")?|(?:id|for|aria-labelledby|aria-controls|aria-describedby)="[^"]*")/g, ''))
   .replace(/<video\b([^>]*)\bposter="([^"]*)"[^>]*>[\s\S]*?<\/video>/g, (_, pre, poster) => `<img${(pre.match(/\sclass="[^"]*"/) ?? [''])[0]} src="${poster}" alt="">`)
   .trim();
+// A live specimen keeps its ids and labels, made unique per specimen.
+let demos = 0;
+const usable = (html) => {
+  const n = ++demos;
+  return expand(html).replace(/<!--[\s\S]*?-->/g, '').replace(/\s(id|for|aria-labelledby|aria-controls|aria-describedby)="([^"]+)"/g, (_, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `demo${n}-${x}`).join(' ')}"`).trim();
+};
 const specimen = (m, html) => {
-  const body = useMarkup(clean(html));
+  const body = useMarkup(LIVE ? usable(html) : clean(html));
   const demo = m.section === 'page-sections'
     ? `<div class="sg-preview" inert="true"><div class="sg-preview-screen">${body}</div></div>`
-    : `<div class="sg-demo" inert="true">${body}</div>`;
+    : `<div class="sg-demo"${LIVE ? ' data-sg-demo="true"' : ' inert="true"'}>${body}</div>`;
   add(m.section, row(m.name, m.class ?? '', m.note ?? '', demo));
 };
 const itemsDir = 'design/style-guide/items';
@@ -306,7 +325,7 @@ const pages = [];
   }
 })('.');
 for (const f of pages.sort()) {
-  for (const [, head, body] of read(f).matchAll(/<!--\s*sg:start\s*([\s\S]*?)-->([\s\S]*?)<!--\s*sg:end\s*-->/g)) specimen(meta(head, f), body);
+  for (const [, head, body] of expand(read(f)).matchAll(/<!--\s*sg:start\s*([\s\S]*?)-->([\s\S]*?)<!--\s*sg:end\s*-->/g)) specimen(meta(head, f), body);
 }
 
 // ---- 1 overview: what the page is, how to use it, the site at a glance
@@ -320,7 +339,7 @@ for (const f of pages.sort()) {
     ['Add it here', 'A new class or component gets its row here in the same piece of work, so nothing is lost when unused styles are cleaned up.'],
   ];
   const stats = [[all.length, 'Variables'], [V.filter((c) => c.variables.length).length, 'Variable collections'], [chains.size, 'Classes and combos'], [4, 'Breakpoints']];
-  add('overview', `
+  if (!CONFIG.hero) add('overview', `
             <div class="sg-section-head">
               <div class="sg-eyebrow">Design system</div>
               <h1 class="sg-title">Style guide</h1>
@@ -340,6 +359,15 @@ ${stats.map(([n, l]) => `                  <div class="sg-stat"><div class="sg-s
   add('overview', row('Breakpoints', '', 'Styles are set on Desktop and passed down. A smaller breakpoint only holds what changes.', table(['Breakpoint', 'Applies at'],
     [['Desktop', '992px and wider'], ['Tablet', '991px and narrower'], ['Mobile landscape', '767px and narrower'], ['Mobile', '479px and narrower']].map(([k, v]) => [k, `<div>${v}</div>`]))));
 }
+
+// ---- the project's own rows, first in their section
+const DOCS = 'design/style-guide/docs';
+if (exists(DOCS)) for (const f of fs.readdirSync(path.join(root, DOCS)).filter((x) => x.endsWith('.html')).sort()) {
+  const id = f.replace(/\.html$/, '');
+  if (!sections.has(id)) { console.error(`${DOCS}/${f}: no section called "${id}"`); process.exit(1); }
+  sections.get(id).unshift(`\n${read(`${DOCS}/${f}`).trimEnd()}`);
+}
+const hero = CONFIG.hero ? useMarkup(expand(read(CONFIG.hero))).trim() : '';
 
 // ---- 11 other classes: every class or combo nothing above applies
 useMarkup(expand('<!-- @include partials/nav.html --><!-- @include partials/footer.html -->'));
@@ -369,6 +397,9 @@ const body = present.map(([id, title, intro], i) => `
 // imported as a text Span and flatten when the link text is edited).
 const sidebar = present.map(([id, title], i) => `<a class="sg-sidebar-link" href="#${anchorOf(id)}"><div class="sg-sidebar-number">${num(i)}</div><div>${esc(title)}</div></a>`).join('\n          ');
 
+const back = CONFIG.back ? `<a class="sg-back" href="${esc(CONFIG.back.href ?? '/')}"><div aria-hidden="true">←</div><div>${esc(CONFIG.back.label ?? 'Back to home')}</div></a>
+          ` : '';
+
 fs.mkdirSync(path.join(root, 'design/style-guide'), { recursive: true });
 fs.writeFileSync(path.join(root, 'design/style-guide/index.html'), `<!doctype html>
 <!-- GENERATED by \`pnpm style-guide\` (webflow-style-guide skill). Do not edit:
@@ -382,17 +413,17 @@ fs.writeFileSync(path.join(root, 'design/style-guide/index.html'), `<!doctype ht
 <meta name="robots" content="noindex, nofollow">
 <title>Style guide</title>
 <!-- @include partials/head.html -->
-<link rel="stylesheet" href="/src/css/style-guide.css">
+<link rel="stylesheet" href="/src/css/style-guide.css">${CONFIG.theme ? `\n<link rel="stylesheet" href="${esc(CONFIG.theme)}">` : ''}
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
 <div class="g-page-w">
   <!-- @include partials/nav.html -->
   <div class="g-main-w">
-    <main id="main">
-      <div class="sg-layout">
+    <main class="g-main" id="main">
+${hero ? `${hero}\n` : ''}      <div class="sg-layout${hero ? ' is-below-hero' : ''}">
         <nav class="sg-sidebar" aria-label="Style guide sections" data-sg-nav>
-          <div class="sg-sidebar-title">Style guide</div>
+          ${back}<div class="sg-sidebar-title">Style guide</div>
           ${sidebar}
         </nav>
         <div class="sg-content">${body}

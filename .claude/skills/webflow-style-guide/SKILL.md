@@ -100,6 +100,13 @@ collections.
   `{ "collections": { "semantic": "Themes", "typeStyles": "Type Styles" } }`
   (keys: `semantic`, `typeStyles`, `typeRole`, `typeScale`, `spacing`,
   `radius`, `layout`).
+- The same file can add, all optional: `back` (a link above the list of
+  sections), `hero` (markup above the page), `theme` (a stylesheet after
+  the guide's own), and `live` (specimens can be used; the page's script
+  must keep links, forms and frames from affecting the page).
+- `design/style-guide/docs/<section>.html` holds rows a project writes,
+  shown first in that section. Grid, icons, motion, accessibility and
+  editing only appear when a project writes them.
 - What stays fixed is the layout: the frame, the section order, the row.
 
 ## Specimens (sections 7 to 10)

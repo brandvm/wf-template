@@ -10,7 +10,7 @@ of them every session.
 | [designer.md](designer.md) | Designer and canvas: How the Designer, the canvas and publishing behave: combos, components, tag styles, forms, grids, empty elements. Ends with rules for images and video from Modern Web Guidance. | 70 |
 | [css.md](css.md) | Repo CSS: Repo CSS against the Designer: cascade, focus, fixed children, overflow, pinned sections. Ends with CSS rules from Modern Web Guidance. | 42 |
 | [js.md](js.md) | JavaScript modules: Modules, GSAP, Lenis, Barba, Finsweet and Webflow's own scripts. Ends with JS rules from Modern Web Guidance. | 65 |
-| [loader-release-ci.md](loader-release-ci.md) | Loader, release and CI: The three snippets, releases with jsDelivr tags, and the CI checks. | 35 |
+| [loader-release-ci.md](loader-release-ci.md) | Loader, release and CI: The three snippets, releases with jsDelivr tags, and the CI checks. | 36 |
 
 Webflow's own default stylesheet, what any unset property falls back
 to, is in [../reference/](../reference/README.md).
