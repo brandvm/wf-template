@@ -6,6 +6,17 @@ Harvested from client builds made from this template (`Scope:
 template-candidate` entries in their `GOTCHAS.md`). Module and file names
 refer to the project the lesson came from; Status is that project's.
 
+### 2026-12-03 · A new first-paint state can break staging before the push
+- Area: loader
+- Symptom: none (avoided): the Webflow part of a new hero was about to go
+  live before its code. The old bundle's rules for the same state class
+  would have locked the page and hidden the nav for 6 s.
+- Cause: Webflow publishes at once; the bundle only after a push.
+- Fix: give a new first-paint state a class name the old bundle and
+  stylesheet don't know, and test with the local `dist/` swapped in for
+  the staging files before publishing.
+- Status: fixed in that project
+
 ### 2026-12-02 · The pixel comparison counted the prototype's grid overlay
 - Area: ci
 - Symptom: a per-section pixel comparison of prototype and staging showed

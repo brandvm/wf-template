@@ -13,6 +13,18 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.4.0 — 2026-12-07
+
+The style guide becomes a design system of several pages, from the Texada build.
+
+**For client repos:** `pnpm update-skills`, then `pnpm style-guide`. It doesn't copy an existing `prototype/`: copy `src/modules/style-guide-demos.ts`, `style-guide-nav.ts` and `glide.ts` from the prototype starter, add `run('style-guide-demos', initStyleGuideDemos)` to `src/main.ts`, and take the `design/` page loop, nested includes and the `/design/style-guide` forward from the starter's `vite.config.js`. Delete the old `design/style-guide/index.html` once the new pages are written.
+
+- **`webflow-style-guide`:** the guide is up to 7 pages under `/design/` (Overview, Foundations, Typography, Components, Page sections, How to edit, Other classes), one sidebar of pages and their sections. A project's `design/style-guide/config.json` can add a hero, a back link, a theme stylesheet, live demos and pages of its own (`pages`, placed under a group). Specimen files may include other files.
+- **Prototype starter:** `style-guide-demos.ts`: demos can be used and never affect the page (links don't leave, forms don't send), framed live pages, copy buttons, a type tester and motion samples. `style-guide-nav.ts` follows the sections of the page being read and keeps a focused link in view. `glide.ts` lands a section's heading under the nav, aiming every frame (no Lenis needed).
+- **Prototype starter:** `vite.config.js` serves every `design/<page>/` and forwards `/design/style-guide` to `/design/overview`; an included file may include others.
+- **`webflow-build`, `webflow-launch`, handoff docs:** say style guide pages, at `/design/overview` and the pages after it; `starter-site.md` says how to split the Webflow starter's single page until it is rebuilt. `lib.mjs` expands includes inside includes. `measure-type` reads `/design/typography`.
+- **Lessons:** loader-release-ci 36 entries (was 35): a new first-paint state can break staging before the push.
+
 ## 1.3.0 — 2026-12-03
 
 Lessons harvested from ten client repos, rules for components a client can edit, and five small fixes those repos reported.

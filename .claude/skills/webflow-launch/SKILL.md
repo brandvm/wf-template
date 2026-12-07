@@ -159,9 +159,10 @@ SEO and tracking
   Import) and publishes; [Claude checks] `pnpm wf:redirects test --live`:
   every row lands on its page in one permanent hop.
 - [Claude checks] `sitemap.xml` exists (Site settings › SEO ›
-  Auto-generate sitemap) and does **not** list `/design/style-guide` or
-  `/design/media`: exclude both through the sitemap tool once the site
-  plan is on (it answers 403 before that).
+  Auto-generate sitemap) and does **not** list the design system's pages
+  (`/design/overview`, `/design/foundations` …) or `/design/media`:
+  exclude them through the sitemap tool once the site plan is on (it
+  answers 403 before that).
 - [Person] Submit sitemap.xml in Search Console.
 - [Person] Submit a form on the live site and see the visit in analytics.
 

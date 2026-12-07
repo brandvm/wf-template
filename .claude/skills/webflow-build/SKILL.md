@@ -36,9 +36,9 @@ listed.
   steps, lessons), the session wrap-up and how to contribute back.
 - [starter-site.md](starter-site.md) describes the starter Webflow site a
   project duplicates, with the base system already in it.
-- The `webflow-style-guide` skill makes the style guide page, the first
-  page of the prototype and of the Webflow build, in the one layout every
-  site uses.
+- The `webflow-style-guide` skill makes the style guide, the first pages
+  of the prototype and of the Webflow build (seven pages under `/design/`,
+  one sidebar), in the one layout every site uses.
 - [media.md](media.md) is the media page: where a site's videos are
   uploaded so Webflow converts and hosts them, built before the first page
   that plays one.
@@ -176,7 +176,7 @@ It starts once the **Prototype** stage is done. Structure and names follow
 4. CMS collections;
 5. the repo port (modules and repo CSS from the prototype) and the
    loader, so staging runs the real code → **Foundation done**;
-6. the style guide page, the first page built
+6. the style guide's pages, the first pages built
    (`webflow-style-guide` skill) → **Style guide base done**;
 7. the media page, when any page plays a video
    ([media.md](media.md)) → **Media done**;

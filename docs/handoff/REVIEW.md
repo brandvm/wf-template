@@ -22,7 +22,7 @@ is a known gap.
 | <Collection> template | `/<collection>/<slug>` | CMS-bound; <which fields drive what> |
 | Legal | `/privacy`, `/terms` | <placeholder copy? noindex until it is in> |
 | 404 | `/404` | |
-| Style guide, media | `/design/style-guide`, `/design/media` | noindex; never linked |
+| Design system, media | `/design/overview` and the other design system pages, `/design/media` | noindex; never linked |
 
 SEO: <titles, descriptions and share images set where; JSON-LD on which
 pages (`SEO-PLAN.md`)>.

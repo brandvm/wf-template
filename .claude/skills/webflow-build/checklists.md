@@ -62,7 +62,7 @@ ask.
 - [Claude] Staging password-protected and set to noindex (Page/Site
   settings, or the `noindex` meta in head code if the plan can't).
 
-## Foundation done (once, before the style guide page)
+## Foundation done (once, before the style guide)
 
 - [Claude] Variables, tag styles, classes and CMS collections are in
   Webflow, each batch approved; the prototype's snapshot is refreshed and
@@ -78,7 +78,7 @@ ask.
   visible one marked on the page with `data-manual-todo` (SKILL.md ›
   Standing rules), and [Person] has done them.
 
-Then the style guide page: the `webflow-style-guide` skill's **Style
+Then the style guide's pages: the `webflow-style-guide` skill's **Style
 guide base done** gate.
 
 ## Media done (once, when any page plays a video)
@@ -99,7 +99,7 @@ Procedure: [media.md](media.md).
   with a non-default value on staging.
 - [Claude checks] The published HTML is what the module expects
   (`pnpm wf:html`): roles, attributes, variant and conditional classes.
-- [Claude] Its row is on the style guide page, as an instance.
+- [Claude] Its row is on the style guide (Components page), as an instance.
 - [Claude] Designer-only wiring is in `MANUAL-TODO.md`.
 
 ## Page done (per page, before showing it for review)

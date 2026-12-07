@@ -1,22 +1,25 @@
-// Generate the style guide page in its fixed layout.
+// Generate the style guide pages in their fixed layout.
 //   pnpm style-guide          (from the prototype folder)
 // Reads, from the prototype (the current directory, or --root <dir>):
 //   webflow-snapshot/variables.json, styles.json   what Webflow has
 //   src/css/webflow.css, new-classes*.css          every class and combo
 //   design/style-guide/items/*.html                specimens written by hand
 //   every other page's <!-- sg:start … --> blocks  specimens taken from pages
-// Writes:
-//   design/style-guide/index.html                  the page
+// Writes, one page per entry in sections.mjs PAGES that has content:
+//   design/overview/index.html                     the start page
+//   design/<slug>/index.html                       foundations, typography,
+//                                                  components, sections,
+//                                                  how-to-edit, other-classes
 //   src/css/style-guide.css                        sg.css + one combo per
 //                                                  colour, radius and
 //                                                  spacing variable
-// The frame (sidebar, sections, rows) and the section order are fixed in
-// this file and in ../sg.css; a project only supplies content. SKILL.md
-// has the spec.
+// The frame (sidebar, sections, rows), the pages and the section order are
+// fixed in this file, sections.mjs and ../sg.css; a project only supplies
+// content. SKILL.md has the spec.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SECTIONS, SPECIMEN_SECTIONS, anchorOf } from './sections.mjs';
+import { SECTIONS, SPECIMEN_SECTIONS, PAGES, anchorOf, hrefOf } from './sections.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -34,17 +37,37 @@ const S = JSON.parse(read('webflow-snapshot/styles.json'));
 // site that names them differently says so in design/style-guide/config.json:
 //   { "collections": { "semantic": "Themes", "typeStyles": "Type Styles" } }
 // Collections the generator doesn't know by role are still shown, as tables.
+// design/style-guide/config.json, all optional:
+//   "name": "Design system"                           what visitors see it called (the
+//                                                     default); the code keeps "style guide"
+//   "back": { "href": "/", "label": "Back to home" }   a link above the list of sections
+//   "hero": "design/style-guide/hero.html"            markup above the page, with its h1
+//   "theme": "/src/css/style-guide-theme.css"         a stylesheet after the guide's own
+//   "live": true                                      specimens can be used (no inert; the
+//                                                     page's script keeps them harmless)
+//   "pages": [{ "slug": "menus", "under": "components", "title": "Menus",
+//               "intro": "…", "body": "design/style-guide/pages/menus.html" }]
+//                                                     the project's own pages in the same
+//                                                     frame, at /design/<slug>: listed in
+//                                                     the sidebar under a page of the guide,
+//                                                     with the guide's head; the body file
+//                                                     holds the rest (Sg rows, includes)
+// design/style-guide/docs/<section>.html: rows written by the project, shown
+// first in that section.
+const CONFIG = exists('design/style-guide/config.json') ? JSON.parse(read('design/style-guide/config.json')) : {};
+const LIVE = CONFIG.live === true;
+const NAME = CONFIG.name ?? 'Design system';
 const NAMES = {
   semantic: 'Colors Semantic', typeStyles: 'Typography Styles', typeRole: 'Typography Role', typeScale: 'Typography Scale',
   spacing: 'Spacing', radius: 'Radius', layout: 'Layout',
-  ...(exists('design/style-guide/config.json') ? JSON.parse(read('design/style-guide/config.json')).collections ?? {} : {}),
+  ...(CONFIG.collections ?? {}),
 };
 const SEMANTIC = NAMES.semantic;
 const STYLES = NAMES.typeStyles;
 const ROLE = NAMES.typeRole;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (exists(f) ? read(f) : ''));
+const expand = (html) => html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (exists(f) ? expand(read(f)) : ''));
 
 // ---- classes and combo chains, from the CSS
 const chains = new Map(); // ".a.b" → ["a", "b"]
@@ -115,9 +138,12 @@ const row = (name, cls, note, demo, demoClass = 'sg-row-demo') => `
               </div>
               <div class="${demoClass}">${demo}</div>
             </div>`;
-const table = (head, rows) => `<div class="sg-table">
+// attrs: one string per row, put on the row (data-sg-var: the variable it
+// shows, so a script can print its published value).
+const varAttr = (v) => `data-sg-var="${esc(v.cssName)}"`;
+const table = (head, rows, attrs = [], own = '') => `<div class="sg-table"${own ? ` ${own}` : ''}>
                   <div class="sg-table-row is-head">${head.map((h, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${esc(h)}</div>`).join('')}</div>
-${rows.map((r) => `                  <div class="sg-table-row">${r.map((c, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${c}</div>`).join('')}</div>`).join('\n')}
+${rows.map((r, n) => `                  <div class="sg-table-row"${attrs[n] ? ` ${attrs[n]}` : ''}>${r.map((c, i) => `<div class="${i ? 'sg-table-cell' : 'sg-table-key'}">${c}</div>`).join('')}</div>`).join('\n')}
                 </div>`;
 
 const sections = new Map(SECTIONS.map(([id]) => [id, []]));
@@ -146,7 +172,7 @@ const colorCombo = new Map(); // "Colors/Brand/Ink" → "is-brand-ink"
   for (const [key, list] of groups) {
     add('colors', row(key, '', `${list.length} variable${list.length === 1 ? '' : 's'}`, `
                 <div class="sg-swatches">
-${list.map(({ v, combo, label }) => `                  <div class="sg-swatch"><div class="sg-swatch-color ${combo}"></div><div class="sg-swatch-name">${esc(label)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`).join('\n')}
+${list.map(({ v, combo, label }) => `                  <div class="sg-swatch" ${varAttr(v)}><div class="sg-swatch-color ${combo}"></div><div class="sg-swatch-name">${esc(label)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`).join('\n')}
                 </div>`));
   }
 }
@@ -166,7 +192,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   if (sem?.variables.length) {
     const modes = sem.modes?.length ? sem.modes : ['Base'];
     add('themes', row('Semantic colours', '', 'What each role points at, per mode', table(['Variable', ...modes],
-      sem.variables.map((v) => [esc(v.name), ...modes.map((m) => `${dot(v.alias?.[m] ?? '')}<div>${esc(show(v, m))}</div>`)]))));
+      sem.variables.map((v) => [esc(v.name), ...modes.map((m) => `${dot(v.alias?.[m] ?? '')}<div>${esc(show(v, m))}</div>`)]), sem.variables.map(varAttr), 'data-sg-modes="base,dark"')));
   }
 }
 
@@ -206,7 +232,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   const features = S.find((x) => x.selector === 'body')?.properties?.main?.['font-feature-settings'];
   if (features) add('typography', row('Font features', 'body', `font-feature-settings: ${features}. Set once on the Body tag style, so all text inherits it.`, '<div class="sg-glyphs">Illegal 0123456789 ij äöü !?</div>'));
   const scale = coll(NAMES.typeScale);
-  if (scale?.variables.length) add('typography', row('Type scale', '', `${scale.variables.length} variables`, table(['Variable', 'Value'], scale.variables.map((v) => [esc(v.name), `<div>${esc(show(v, 'Base'))}</div>`]))));
+  if (scale?.variables.length) add('typography', row('Type scale', '', `${scale.variables.length} variables`, table(['Variable', 'Value'], scale.variables.map((v) => [esc(v.name), `<div>${esc(show(v, 'Base'))}</div>`]), scale.variables.map(varAttr), 'data-sg-modes="base"')));
 }
 
 // ---- 5 utilities: one row per family
@@ -227,8 +253,8 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
   const tableOf = (c, vars) => {
     const modes = modesOf(c);
     return modes.length > 1
-      ? table(['Variable', ...modes], vars.map((v) => [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`)]))
-      : table(['Variable', 'Value'], vars.map((v) => [esc(v.name), `<div>${esc(show(v, modes[0]))}</div>`]));
+      ? table(['Variable', ...modes], vars.map((v) => [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`)]), vars.map(varAttr), 'data-sg-modes="base,991,767,479"')
+      : table(['Variable', 'Value'], vars.map((v) => [esc(v.name), `<div>${esc(show(v, modes[0]))}</div>`]), vars.map(varAttr), 'data-sg-modes="base"');
   };
   const isRadius = (c, v) => c.collection === NAMES.radius || /^Radius\//.test(v.name);
   const spc = coll(NAMES.spacing);
@@ -239,7 +265,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
       const combo = `is-${slug(v.name)}`;
       combos.push(`.sg-bar.${combo} { width: var(${v.cssName}); }`);
       return [esc(v.name), ...modes.map((m) => `<div>${esc(show(v, m))}</div>`), `<div class="sg-bar ${combo}"></div>`];
-    }))));
+    }), sp.map(varAttr), 'data-sg-modes="base"')));
   }
   const rad = V.flatMap((c) => c.variables.filter((v) => v.type !== 'Color' && isRadius(c, v)).map((v) => ({ c, v })));
   if (rad.length) {
@@ -248,7 +274,7 @@ const dot = (alias) => (colorCombo.has(alias) ? `<div class="sg-dot"><div class=
 ${rad.map(({ v }) => {
     const combo = `is-${slug(v.name.replace(/^Radius\//, ''))}`;
     combos.push(`.sg-radius.${combo} { border-radius: var(${v.cssName}); }`);
-    return `                  <div class="sg-swatch"><div class="sg-radius ${combo}"></div><div class="sg-swatch-name">${esc(v.name)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`;
+    return `                  <div class="sg-swatch" ${varAttr(v)}><div class="sg-radius ${combo}"></div><div class="sg-swatch-name">${esc(v.name)}</div><div class="sg-swatch-value">${esc(show(v, 'Base'))}</div></div>`;
   }).join('\n')}
                 </div>`));
   }
@@ -283,11 +309,17 @@ const clean = (html) => expand(html)
   .replace(/<[a-zA-Z][^>]*>/g, (tag) => tag.replace(/\s(?:data-[\w-]+(?:="[^"]*")?|(?:id|for|aria-labelledby|aria-controls|aria-describedby)="[^"]*")/g, ''))
   .replace(/<video\b([^>]*)\bposter="([^"]*)"[^>]*>[\s\S]*?<\/video>/g, (_, pre, poster) => `<img${(pre.match(/\sclass="[^"]*"/) ?? [''])[0]} src="${poster}" alt="">`)
   .trim();
+// A live specimen keeps its ids and labels, made unique per specimen.
+let demos = 0;
+const usable = (html) => {
+  const n = ++demos;
+  return expand(html).replace(/<!--[\s\S]*?-->/g, '').replace(/\s(id|for|aria-labelledby|aria-controls|aria-describedby)="([^"]+)"/g, (_, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `demo${n}-${x}`).join(' ')}"`).trim();
+};
 const specimen = (m, html) => {
-  const body = useMarkup(clean(html));
+  const body = useMarkup(LIVE ? usable(html) : clean(html));
   const demo = m.section === 'page-sections'
     ? `<div class="sg-preview" inert="true"><div class="sg-preview-screen">${body}</div></div>`
-    : `<div class="sg-demo" inert="true">${body}</div>`;
+    : `<div class="sg-demo"${LIVE ? ' data-sg-demo="true"' : ' inert="true"'}>${body}</div>`;
   add(m.section, row(m.name, m.class ?? '', m.note ?? '', demo));
 };
 const itemsDir = 'design/style-guide/items';
@@ -302,11 +334,12 @@ const pages = [];
   for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
     if (e.name.startsWith('.') || ['node_modules', 'dist', 'partials', 'public', 'src', 'scripts', 'webflow-snapshot'].includes(e.name)) continue;
     const rel = path.join(dir, e.name);
-    if (e.isDirectory()) { if (rel !== path.join('design', 'style-guide')) walk(rel); } else if (e.name === 'index.html') pages.push(rel);
+    // The guide's own pages hold no specimens; design/style-guide holds its sources.
+    if (e.isDirectory()) { if (rel !== path.join('design', 'style-guide') && !PAGES.some(([slug]) => rel === path.join('design', slug))) walk(rel); } else if (e.name === 'index.html') pages.push(rel);
   }
 })('.');
 for (const f of pages.sort()) {
-  for (const [, head, body] of read(f).matchAll(/<!--\s*sg:start\s*([\s\S]*?)-->([\s\S]*?)<!--\s*sg:end\s*-->/g)) specimen(meta(head, f), body);
+  for (const [, head, body] of expand(read(f)).matchAll(/<!--\s*sg:start\s*([\s\S]*?)-->([\s\S]*?)<!--\s*sg:end\s*-->/g)) specimen(meta(head, f), body);
 }
 
 // ---- 1 overview: what the page is, how to use it, the site at a glance
@@ -314,16 +347,16 @@ for (const f of pages.sort()) {
   const all = V.flatMap((c) => c.variables);
   const fonts = [...new Set(all.filter((v) => v.type === 'FontFamily' && !v.alias?.Base).map((v) => show(v, 'Base')).filter(Boolean))];
   const HOW = [
-    ['Find it', 'Use the list of sections. Every variable, class and component this site uses is on this page, grouped by kind.'],
+    ['Find it', 'Use the list on the left. Every variable, class and component this site uses is on one of these pages, grouped by kind.'],
     ['Read a row', 'On the left: the name as the Designer shows it, the CSS class, and what it is bound to. On the right: the real thing, drawn by the site’s own styles.'],
     ['Reuse before you add', 'Building something new? Look here first, and use the variable or class that already exists.'],
     ['Add it here', 'A new class or component gets its row here in the same piece of work, so nothing is lost when unused styles are cleaned up.'],
   ];
   const stats = [[all.length, 'Variables'], [V.filter((c) => c.variables.length).length, 'Variable collections'], [chains.size, 'Classes and combos'], [4, 'Breakpoints']];
-  add('overview', `
+  if (!CONFIG.hero) add('overview', `
             <div class="sg-section-head">
-              <div class="sg-eyebrow">Design system</div>
-              <h1 class="sg-title">Style guide</h1>
+              <div class="sg-eyebrow">Overview</div>
+              <h1 class="sg-title">${esc(NAME)}</h1>
               <p class="sg-intro">Every variable, class and component this site is built from, drawn by the site’s own styles. Start here before you build or change anything.</p>
             </div>`);
   add('overview', row('How to use this page', '', 'Four habits that keep the site consistent.', `
@@ -341,8 +374,19 @@ ${stats.map(([n, l]) => `                  <div class="sg-stat"><div class="sg-s
     [['Desktop', '992px and wider'], ['Tablet', '991px and narrower'], ['Mobile landscape', '767px and narrower'], ['Mobile', '479px and narrower']].map(([k, v]) => [k, `<div>${v}</div>`]))));
 }
 
+// ---- the project's own rows, first in their section
+const DOCS = 'design/style-guide/docs';
+if (exists(DOCS)) for (const f of fs.readdirSync(path.join(root, DOCS)).filter((x) => x.endsWith('.html')).sort()) {
+  const id = f.replace(/\.html$/, '');
+  if (!sections.has(id)) { console.error(`${DOCS}/${f}: no section called "${id}"`); process.exit(1); }
+  sections.get(id).unshift(`\n${read(`${DOCS}/${f}`).trimEnd()}`);
+}
+const hero = CONFIG.hero ? useMarkup(expand(read(CONFIG.hero))).trim() : '';
+
 // ---- 11 other classes: every class or combo nothing above applies
 useMarkup(expand('<!-- @include partials/nav.html --><!-- @include partials/footer.html -->'));
+// The project's own pages in the frame (config.json "pages") are places a class is used too.
+for (const x of CONFIG.pages ?? []) if (x.body && exists(x.body)) useMarkup(expand(read(x.body)));
 for (const html of sections.values()) html.forEach(useMarkup);
 ['g-page-w', 'g-main-w'].forEach((c) => used.add(c));
 const left = [...chains].filter(([, cls]) => !shown(cls) && !cls[0].startsWith('sg-'));
@@ -354,48 +398,109 @@ ${left.map(([sel, cls]) => `                  <div class="sg-tile"><div class="s
   left.forEach(([, cls]) => cls.forEach((c) => used.add(c)));
 }
 
-// ---- the page
-const present = SECTIONS.filter(([id]) => sections.get(id).length);
+// ---- the pages
 const num = (i) => String(i + 1).padStart(2, '0');
-const body = present.map(([id, title, intro], i) => `
-          <section class="sg-section${i ? '' : ' is-first'}" id="${anchorOf(id)}"${id === 'overview' ? '' : ` aria-labelledby="${anchorOf(id)}-title"`}>${id === 'overview' ? '' : `
-            <div class="sg-section-head">
-              <div class="sg-eyebrow">${num(i)}</div>
-              <h2 class="sg-section-title" id="${anchorOf(id)}-title">${esc(title)}</h2>${intro ? `
-              <p class="sg-intro">${esc(intro)}</p>` : ''}
-            </div>`}${sections.get(id).join('')}
-          </section>`).join('');
+const about = new Map(SECTIONS.map(([id, title, intro]) => [id, { title, intro }]));
+const out = PAGES.map(([slug, title, intro, ids]) => ({ slug, title, intro, ids: ids.filter((id) => sections.get(id).length) })).filter((p) => p.ids.length);
+// The project's own pages in the frame (config.json "pages").
+const EXTRA = (CONFIG.pages ?? []).map((x) => ({ ...x, extra: true }));
+for (const x of EXTRA) {
+  const where = `design/style-guide/config.json pages › ${x.slug ?? '?'}`;
+  if (!/^[a-z0-9-]+$/.test(x.slug ?? '') || PAGES.some(([slug]) => slug === x.slug) || x.slug === 'style-guide') { console.error(`${where}: needs a slug of its own (lower case, dashes)`); process.exit(1); }
+  if (!out.some((p) => p.slug === x.under)) { console.error(`${where}: "under" must be one of ${out.map((p) => p.slug).join(', ')}`); process.exit(1); }
+  if (!x.title || !x.body || !exists(x.body)) { console.error(`${where}: needs a title and a body file that exists`); process.exit(1); }
+  x.html = read(x.body).trimEnd();
+}
+// One sidebar, the same on every page (in Webflow, one component): every
+// page, and under a page of several sections its sections. Webflow puts
+// w--current on the link to the page being read; the prototype writes it.
 // The number and the label are blocks inside a Link Block (a span would be
 // imported as a text Span and flatten when the link text is edited).
-const sidebar = present.map(([id, title], i) => `<a class="sg-sidebar-link" href="#${anchorOf(id)}"><div class="sg-sidebar-number">${num(i)}</div><div>${esc(title)}</div></a>`).join('\n          ');
-
-fs.mkdirSync(path.join(root, 'design/style-guide'), { recursive: true });
-fs.writeFileSync(path.join(root, 'design/style-guide/index.html'), `<!doctype html>
-<!-- GENERATED by \`pnpm style-guide\` (webflow-style-guide skill). Do not edit:
+const sidebar = (current) => out.flatMap((p, i) => {
+  const here = p.slug === current;
+  return [
+    `<a class="sg-sidebar-link${here ? ' w--current' : ''}" href="${hrefOf(p.slug)}"${here ? ' aria-current="page"' : ''}><div class="sg-sidebar-number">${num(i)}</div><div>${esc(p.title)}</div></a>`,
+    ...(p.ids.length > 1 ? p.ids : []).map((id) => `<a class="sg-sidebar-link is-section" href="${hrefOf(p.slug)}#${anchorOf(id)}"><div>${esc(about.get(id).title)}</div></a>`),
+    ...EXTRA.filter((x) => x.under === p.slug).map((x) => `<a class="sg-sidebar-link is-section${x.slug === current ? ' w--current' : ''}" href="${hrefOf(x.slug)}"${x.slug === current ? ' aria-current="page"' : ''}><div>${esc(x.title)}</div></a>`),
+  ];
+}).join('\n          ');
+const back = CONFIG.back ? `<a class="sg-back" href="${esc(CONFIG.back.href ?? '/')}"><div aria-hidden="true">←</div><div>${esc(CONFIG.back.label ?? 'Back to home')}</div></a>
+          ` : '';
+// The page's title: the start page has its hero or the overview's own
+// heading; any other page an Sg Section Head with an h1. A page of one
+// section takes that section's intro and shows no second heading.
+const headOf = (p, i) => `
+            <div class="sg-section-head">
+              <div class="sg-eyebrow">${esc(NAME)} · ${p.extra ? esc(out.find((q) => q.slug === p.under).title) : num(i)}</div>
+              <h1 class="sg-title">${esc(p.title)}</h1>${(p.intro || (p.ids.length === 1 ? about.get(p.ids[0]).intro : '')) ? `
+              <p class="sg-intro">${esc(p.intro || about.get(p.ids[0]).intro)}</p>` : ''}
+            </div>`;
+const bodyOf = (p, i) => {
+  if (p.extra) return `
+          <section class="sg-section is-first" id="${p.slug}">${headOf(p, i)}
+${p.html}
+          </section>`;
+  if (i === 0 || p.ids.length > 1) {
+    // Another page's title stands above its first section, which keeps its line.
+    const top = i === 0 ? '' : headOf(p, i);
+    return top + p.ids.map((id, k) => {
+      const plain = i === 0 && k === 0; // the start page's first section: its own heading or the hero
+      return `
+          <section class="sg-section${plain ? ' is-first' : ''}" id="${anchorOf(id)}"${plain ? '' : ` aria-labelledby="${anchorOf(id)}-title"`}>${plain ? '' : `
+            <div class="sg-section-head">
+              <div class="sg-eyebrow">${esc(p.title)}</div>
+              <h2 class="sg-section-title" id="${anchorOf(id)}-title">${esc(about.get(id).title)}</h2>${about.get(id).intro ? `
+              <p class="sg-intro">${esc(about.get(id).intro)}</p>` : ''}
+            </div>`}${sections.get(id).join('')}
+          </section>`;
+    }).join('');
+  }
+  const [id] = p.ids;
+  return `
+          <section class="sg-section is-first" id="${anchorOf(id)}">${headOf(p, i)}${sections.get(id).join('')}
+          </section>`;
+};
+const GENERATED = '<!-- GENERATED by `pnpm style-guide`';
+const fileOf = (slug) => `design/${slug}/index.html`;
+// Never overwrite a page someone made by hand; drop a page this script made
+// that is no longer one of the pages (nothing left to show, or renamed).
+const mine = (f) => exists(f) && read(f).split('\n')[1]?.startsWith(GENERATED);
+for (const slug of [...PAGES.map(([s]) => s), ...EXTRA.map((x) => x.slug)]) {
+  const f = fileOf(slug);
+  if (exists(f) && !mine(f)) { console.error(`${f} exists and was not made by pnpm style-guide: move it, or the guide can't use /design/${slug}`); process.exit(1); }
+}
+for (const d of exists('design') ? fs.readdirSync(path.join(root, 'design')) : []) {
+  if (mine(fileOf(d)) && !out.some((p) => p.slug === d) && !EXTRA.some((x) => x.slug === d)) fs.rmSync(path.join(root, fileOf(d)));
+}
+for (const [i, p] of [...out, ...EXTRA].entries()) {
+  const first = i === 0;
+  fs.mkdirSync(path.join(root, 'design', p.slug), { recursive: true });
+  fs.writeFileSync(path.join(root, fileOf(p.slug)), `<!doctype html>
+${GENERATED} (webflow-style-guide skill). Do not edit:
      add specimens in ${itemsDir}/ or with sg:start blocks in a page.
-     Webflow: page "Style Guide" in the folder "design" (/design/style-guide),
+     Webflow: page "${p.title}" in the folder "design" (${hrefOf(p.slug)}),
      excluded from search and the sitemap. -->
 <html lang="en" class="is-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Style guide</title>
+<title>${first ? esc(NAME) : `${esc(p.title)} · ${esc(NAME)}`}</title>
 <!-- @include partials/head.html -->
-<link rel="stylesheet" href="/src/css/style-guide.css">
+<link rel="stylesheet" href="/src/css/style-guide.css">${CONFIG.theme ? `\n<link rel="stylesheet" href="${esc(CONFIG.theme)}">` : ''}
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
 <div class="g-page-w">
   <!-- @include partials/nav.html -->
   <div class="g-main-w">
-    <main id="main">
-      <div class="sg-layout">
-        <nav class="sg-sidebar" aria-label="Style guide sections" data-sg-nav>
-          <div class="sg-sidebar-title">Style guide</div>
-          ${sidebar}
+    <main class="g-main" id="main">
+${first && hero ? `${hero}\n` : ''}      <div class="sg-layout${first && hero ? ' is-below-hero' : ''}">
+        <nav class="sg-sidebar" aria-label="${esc(NAME)}" data-sg-nav>
+          ${back}<div class="sg-sidebar-title">${esc(NAME)}</div>
+          ${sidebar(p.slug)}
         </nav>
-        <div class="sg-content">${body}
+        <div class="sg-content">${bodyOf(p, i)}
         </div>
       </div>
     </main>
@@ -405,6 +510,7 @@ fs.writeFileSync(path.join(root, 'design/style-guide/index.html'), `<!doctype ht
 </body>
 </html>
 `);
+}
 
 const sg = fs.readFileSync(path.join(here, '..', 'sg.css'), 'utf8');
 fs.writeFileSync(path.join(root, 'src/css/style-guide.css'), `/* GENERATED by \`pnpm style-guide\`. Do not edit: the layout is the skill's
@@ -417,4 +523,4 @@ ${combos.join('\n')}
 `);
 
 const count = (id) => sections.get(id).length;
-console.log(`style guide: ${present.length} sections (${present.map(([id]) => id).join(', ')}) · ${used.size} classes applied · ${left.length} on tiles · ${combos.length} variable combos · ${count('buttons') + count('forms') + count('components') + count('page-sections')} specimens`);
+console.log(`style guide: ${out.length} pages (${out.map((p) => `${p.slug}: ${p.ids.join(' ')}`).join(' · ')}) · ${used.size} classes applied · ${left.length} on tiles · ${combos.length} variable combos · ${count('buttons') + count('forms') + count('components') + count('page-sections')} specimens`);
