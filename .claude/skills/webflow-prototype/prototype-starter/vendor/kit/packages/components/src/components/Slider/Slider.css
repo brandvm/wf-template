@@ -1,0 +1,42 @@
+/* Slider's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Slider */
+.w-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: calc(26px + var(--w-dh));
+  color: var(--w-text-3);
+}
+.w-slider .tr {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--w-bg-control-hi);
+}
+.w-slider .tr i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--w-accent);
+}
+.w-slider .tr b {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+.w-slider .tr {
+  cursor: pointer;
+}
+.w-slider .tr b {
+  cursor: grab;
+}

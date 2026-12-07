@@ -1,0 +1,23 @@
+/* Text's styles. Loaded by styles/index.css, which sets the order. */
+
+/* ---------- Paths ---------- */
+/* Cut in the middle: the folder part gives way first, so the last part stays readable. */
+.w-path {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.w-path .hd {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-path .tl {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

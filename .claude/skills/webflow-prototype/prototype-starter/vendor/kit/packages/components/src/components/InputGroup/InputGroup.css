@@ -1,0 +1,57 @@
+/* InputGroup's styles. Loaded by styles/index.css, which sets the order.
+   A Field with addons in its own filled box: quiet text before and after the value, and inline buttons at its end
+   that sit closer to the edge, their corners concentric with the box's. */
+
+.w-igroup .addon {
+  flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--w-text-4);
+  user-select: none;
+}
+/* Prefix text runs into the value, as one address: no gap between them. */
+.w-igroup.has-pre .addon.pre {
+  margin-right: -8px;
+}
+.w-igroup.sm.has-pre .addon.pre {
+  margin-right: -4px;
+}
+.w-igroup.has-suf .addon.suf {
+  margin-left: -8px;
+}
+.w-igroup.sm.has-suf .addon.suf {
+  margin-left: -4px;
+}
+/* With a suffix the value sizes to its text, so the suffix follows it as one address; it still fills when long. */
+.w-igroup.has-suf input {
+  field-sizing: content;
+  flex: 0 1 auto;
+  min-width: 1ch;
+}
+.w-igroup.has-suf .addon.suf {
+  margin-right: auto;
+}
+.w-igroup .acts {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+/* Buttons inside: 4 px from the box's end, so a 20 px IconButton's 4 px corners sit concentric in the 7 px box. */
+.w-igroup.has-act {
+  padding-right: 4px;
+}
+.w-igroup.sm.has-act {
+  padding-right: 4px;
+}
+.w-igroup .acts .w-btn.sm {
+  height: calc(20px + var(--w-dh));
+  padding: 0 4px;
+  border-radius: var(--w-r-xs);
+}
+.w-igroup.mono .addon {
+  font-family: var(--w-mono);
+  font-size: calc(11.5px + var(--w-dt));
+}

@@ -1,0 +1,15 @@
+/* Separator's styles. Loaded by styles/index.css, which sets the order. */
+
+/* The hairline a Menu draws between its groups (--w-sep): only between rows inside one surface. Across, it fills
+   the width it is given; up and down, it stretches to its row's height. */
+.w-separator {
+  flex: none;
+  align-self: stretch;
+  height: 1px;
+  background: var(--w-sep);
+}
+.w-separator.v {
+  width: 1px;
+  height: auto;
+  min-height: 16px;
+}

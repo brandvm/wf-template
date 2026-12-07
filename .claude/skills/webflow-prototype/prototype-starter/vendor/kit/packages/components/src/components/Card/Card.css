@@ -1,0 +1,143 @@
+/* Card's styles. Loaded by styles/index.css, which sets the order.
+   A nested card, learned from affectUI's nested cards: a shell a step darker than the panel holds an inner card a
+   step lighter, 4 px in, its corners concentric (inner radius = outer radius less the 4 px between them). The footer
+   sits in the shell, under the inner card. States change fills only. */
+
+.w-ncard {
+  --w-ncard-r: var(--w-r-3xl);
+  --w-ncard-gap: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--w-ncard-gap);
+  border-radius: var(--w-ncard-r);
+  background: var(--w-gray-1);
+  color: var(--w-text-2);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-ncard > .in {
+  /* Stretched in a grid row, the inner card grows and the footer stays at the foot. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-12);
+  min-width: 0;
+  padding: var(--w-s-12) var(--w-s-16) var(--w-s-16);
+  border-radius: calc(var(--w-ncard-r) - var(--w-ncard-gap));
+  background: var(--w-gray-3);
+  /* A faint lit top edge, so the inner card reads as raised on its shell. */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+.w-ncard .hd {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--w-s-12);
+  min-width: 0;
+}
+.w-ncard .hd > .tx-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-2);
+}
+.w-ncard .hd .ttl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-ncard .hd .desc {
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+  line-height: calc(17px + 2 * var(--w-dt));
+}
+.w-ncard .act {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--w-gap-ctl);
+}
+.w-ncard .hd > .act {
+  /* A control in the header sits level with the title's line, not below it. */
+  margin-block: calc((var(--w-lh-md) - var(--w-h-md)) / 2);
+}
+.w-ncard .bd {
+  min-width: 0;
+  color: var(--w-text-2);
+}
+.w-ncard > .in:has(> .hd:only-child) {
+  padding-bottom: var(--w-s-12);
+}
+/* The footer: quiet text from the start, actions at the end, in the shell under the inner card. */
+.w-ncard > .ft {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-height: calc(32px + var(--w-dh));
+  padding: 0 var(--w-s-4) 0 var(--w-s-16);
+  margin-bottom: calc(-1 * var(--w-ncard-gap) + 2px);
+  color: var(--w-text-3);
+  font-size: var(--w-fs-sm);
+}
+.w-ncard > .ft > .note {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Selectable: a choice, as a radio card. The shell lights up when hovered and turns the selection's blue when
+   chosen; a round mark at the header's end carries a check. */
+.w-ncard.pick {
+  cursor: default;
+  text-align: left;
+}
+.w-ncard.pick:hover {
+  background: var(--w-gray-4);
+}
+.w-ncard.pick.on {
+  background: var(--w-accent-soft);
+}
+.w-ncard.pick .mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: var(--w-r-full);
+  display: grid;
+  place-items: center;
+  background: var(--w-bg-control-hi);
+  color: var(--w-text-on-accent);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-ncard.pick .mark.on {
+  background: var(--w-accent);
+}
+.w-ncard.pick .mark .w-ic {
+  width: 10px;
+  height: 10px;
+}
+.w-ncard.pick.off {
+  opacity: 0.5;
+}
+.w-ncard.pick.off:hover {
+  background: var(--w-gray-1);
+}
+/* A row (or column) of selectable cards. */
+.w-ncards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--w-s-8);
+}
+.w-ncards.v {
+  grid-auto-flow: row;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-ncard,
+  .w-ncard.pick .mark {
+    transition: none;
+  }
+}

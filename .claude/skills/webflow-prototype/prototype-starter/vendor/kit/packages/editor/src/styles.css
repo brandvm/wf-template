@@ -1,0 +1,45 @@
+/* @weftly/editor: visual editing. Import after @weftly/components/styles.css. */
+
+/* Resize box: drawn over the page, so it uses the accent and white only. Handles are h-n, h-se and so on, so
+   they can never collide with a short class name on the page. */
+.we-box { position: absolute; box-shadow: 0 0 0 1.5px var(--w-accent); cursor: move; touch-action: none; }
+.we-box:focus { outline: none; } html[data-kbd] .we-box:focus-visible { outline: 2px solid var(--w-focus); outline-offset: 4px; }
+.we-box .name, .we-box .size { position: absolute; padding: 2px 6px; background: var(--w-accent); color: #fff; font-size: 11px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+.we-box .name { left: -1.5px; top: -21px; border-radius: 4px 4px 0 0; } .we-box .size { left: 50%; bottom: -24px; transform: translateX(-50%); border-radius: 4px; font-variant-numeric: tabular-nums; }
+.we-box .h { position: absolute; width: 9px; height: 9px; margin: -5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1.5px var(--w-accent); touch-action: none; }
+.we-box .h-n, .we-box .h-s { left: 50%; cursor: ns-resize; } .we-box .h-e, .we-box .h-w { top: 50%; cursor: ew-resize; }
+.we-box .h-n, .we-box .h-ne, .we-box .h-nw { top: 0; } .we-box .h-s, .we-box .h-se, .we-box .h-sw { top: 100%; }
+.we-box .h-w, .we-box .h-nw, .we-box .h-sw { left: 0; } .we-box .h-e, .we-box .h-ne, .we-box .h-se { left: 100%; }
+.we-box .h-nw, .we-box .h-se { cursor: nwse-resize; } .we-box .h-ne, .we-box .h-sw { cursor: nesw-resize; }
+
+.we-drop { position: absolute; pointer-events: none; z-index: 2; }
+.we-drop.before, .we-drop.after { background: var(--w-accent); border-radius: 1px; } .we-drop.column { height: 2px; } .we-drop.row { width: 2px; }
+.we-drop.inside { background: var(--w-accent-soft); box-shadow: inset 0 0 0 1.5px var(--w-accent); }
+.we-drop span { position: absolute; left: 0; top: 4px; padding: 2px 6px; border-radius: 4px; background: var(--w-accent); color: #fff; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.we-drop.inside span { left: 6px; top: 6px; }
+
+/* The zoom percent is a ghost Button that keeps one width as the number changes. */
+.we-zoom.w-btn { min-width: 52px; padding: 0 8px; font-variant-numeric: tabular-nums; } .we-zoom.w-btn.ghost { color: var(--w-text-1); }
+
+/* Insert panel */
+.we-insert { display: flex; flex-direction: column; gap: 12px; padding: 8px; } .we-insert section { display: flex; flex-direction: column; gap: 6px; }
+.we-insert .w-t-caps { padding: 0 4px; } .we-insert .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.we-insert .grid button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 8px; border-radius: var(--w-r-lg); background: var(--w-bg-control); color: var(--w-text-2); font-size: 11px; cursor: grab; }
+.we-insert .grid button:hover { background: var(--w-bg-control-hi); color: var(--w-text-1); } .we-insert .grid button:active { cursor: grabbing; }
+.we-insert .grid span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .we-insert .none { margin: 0; padding: 12px 4px; color: var(--w-text-3); }
+
+/* Property editors: a label column and a control column, like the Inspector's key-value rows. */
+.we-props { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 6px 8px; }
+.we-props > span { color: var(--w-text-3); min-height: 26px; display: flex; align-items: center; }
+.we-props .w-field, .we-props .w-select { height: 26px; border-radius: var(--w-r-sm); } .we-props .w-select { width: 100%; }
+.we-props .pair { display: flex; align-items: center; gap: 4px; min-width: 0; } .we-props .pair > * { flex: 1; min-width: 0; } .we-props .pair .pct { flex: none; width: 38px; text-align: right; color: var(--w-text-2); font-variant-numeric: tabular-nums; }
+.we-props .end { display: flex; justify-content: flex-end; } .we-props .w-seg { width: 100%; } .we-props .w-seg.icons > button { flex: 1; width: auto; }
+.we-fill { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.we-fill .chip { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border-radius: var(--w-r-sm); background: var(--w-bg-control); color: var(--w-text-3); font: 11.5px var(--w-mono); }
+
+/* Spacing: a BoxModel with editable numbers. */
+
+/* Layers: a Tree (renaming, the lock and eye as row actions, drag to reorder), so it has no rules of its own. */
+
+/* History */
+.we-history .undone { opacity: .45; } .we-history .w-row.on .ic { color: var(--w-accent-text); }

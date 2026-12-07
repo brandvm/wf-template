@@ -1,0 +1,103 @@
+/* IconButton's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Icon button */
+.w-ib {
+  width: var(--w-h-md);
+  height: var(--w-h-md);
+  border-radius: var(--w-r-md);
+  display: inline-grid;
+  place-items: center;
+  color: var(--w-text-3);
+  transition:
+    background-color var(--w-dur-fast),
+    color var(--w-dur-fast);
+}
+.w-ib:hover,
+.w-ib.is-hover {
+  background: var(--w-hover);
+  color: var(--w-text-1);
+}
+.w-ib:active,
+.w-ib.is-pressed {
+  background: var(--w-pressed);
+}
+.w-ib.on {
+  background: var(--w-accent-soft);
+  color: var(--w-accent-text);
+}
+.w-ib.sm {
+  width: var(--w-h-sm);
+  height: var(--w-h-sm);
+  border-radius: var(--w-r-sm);
+}
+.w-ib[disabled],
+.w-ib.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.w-ib.xs {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--w-r-xs);
+}
+.w-ib.xs .w-ic {
+  width: 12px;
+  height: 12px;
+}
+/* A row action (reveal="hover"): hidden until its row (the parent) is hovered or has keyboard focus, or it has focus
+   itself. It keeps its place while hidden. With an idle mark (an unsaved dot) the button stays and its icon swaps
+   with the mark instead. */
+.w-ib.reveal {
+  transition:
+    opacity var(--w-dur-fast) var(--w-ease),
+    background-color var(--w-dur-fast),
+    color var(--w-dur-fast);
+}
+.w-ib.reveal {
+  opacity: 0;
+}
+.w-ib.reveal.shown,
+.w-ib.reveal.has-idle,
+:hover > .w-ib.reveal,
+:focus-visible > .w-ib.reveal,
+:has(:focus-visible) > .w-ib.reveal,
+.w-ib.reveal:focus-visible {
+  opacity: 1;
+}
+.w-ib.has-idle {
+  position: relative;
+}
+.w-ib.has-idle > .idle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.w-ib.has-idle > svg,
+.w-ib.has-idle > .idle {
+  transition: opacity var(--w-dur-fast) var(--w-ease);
+}
+.w-ib.has-idle:not(.shown) > svg {
+  opacity: 0;
+}
+.w-ib.has-idle.shown > .idle {
+  opacity: 0;
+}
+:is(:hover, :has(:focus-visible)) > .w-ib.has-idle > svg,
+.w-ib.has-idle:focus-visible > svg {
+  opacity: 1;
+}
+:is(:hover, :has(:focus-visible)) > .w-ib.has-idle > .idle,
+.w-ib.has-idle:focus-visible > .idle {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-ib.reveal,
+  .w-ib.has-idle > svg,
+  .w-ib.has-idle > .idle {
+    transition: none;
+  }
+}
+.w-ib.flip-icon svg {
+  transform: scaleX(-1);
+}

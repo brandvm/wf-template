@@ -1,0 +1,25 @@
+/* Tabs's styles. Loaded by styles/index.css, which sets the order. */
+
+/* Panel tabs */
+.w-tabs {
+  display: flex;
+  gap: 2px;
+}
+.w-tabs > button {
+  height: calc(26px + var(--w-dh));
+  padding: 0 8px;
+  border-radius: var(--w-r-md);
+  color: var(--w-text-3);
+  font-weight: 500;
+}
+.w-tabs > button:hover,
+.w-tabs > button.is-hover {
+  color: var(--w-text-1);
+}
+.w-tabs > button.on {
+  background: var(--w-bg-control);
+  color: var(--w-text-1);
+}
+.w-tabs > button:disabled {
+  opacity: 0.4;
+}

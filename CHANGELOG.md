@@ -13,6 +13,18 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.5.0 — 2026-12-07
+
+The prototype canvas: `/design/canvas` in the prototype starter shows the site at three breakpoints on a pannable, zoomable canvas, with Inspect, presence for Claude sessions and agents, and an All pages overview.
+
+**For client repos:** new projects get it from `pnpm new-project`. `pnpm update-skills` doesn't touch an existing `prototype/`: copy `vendor/kit/`, `src/canvas/`, `design/canvas/`, `scripts/presence-hook.mjs`, `scripts/canvas-shots.mjs`, the `?static` script at the top of `partials/head.html` and the new parts of `vite.config.js`, `tsconfig.json` and `package.json` from the starter by hand, then `pnpm install`.
+
+- **kit included:** the canvas is built from kit (Weftly's design system), whose two packages the canvas uses ship in the starter at `vendor/kit/` (components and editor source). Nothing outside the prototype folder is read. The canvas has its own type check (`pnpm check:canvas`).
+- **Live, Full page and All pages:** All pages draws pictures of every page (`pnpm canvas:shots`) and runs a page live only where you zoom in, so it stays smooth.
+- **Presence:** `pnpm new-project` writes the workspace's `.claude/settings.json` with the presence hook; the hook finds the dev server's port in the prototype's dev script.
+- **`?static`:** a page loaded with it runs as for a visitor who prefers reduced motion; modules that pin or scrub must check reduced motion or they stretch the canvas's Full page frames.
+- `pnpm dev:lan` serves the prototype on the local network; `new-project` now sets the project's port in both dev scripts.
+
 ## 1.4.0 — 2026-12-07
 
 The style guide becomes a design system of several pages, from the Texada build.

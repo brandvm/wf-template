@@ -1,0 +1,47 @@
+/* Checkbox's styles. Loaded by styles/index.css, which sets the order. */
+
+.w-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--w-bg-control-hi);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  transition:
+    background-color var(--w-dur),
+    transform var(--w-dur) var(--w-ease-out);
+}
+.w-check:active {
+  transform: scale(0.9);
+}
+@media (hover: hover) {
+  .w-check:not(.on, .mixed):hover {
+    background: var(--w-gray-6);
+  }
+}
+.w-check.on,
+.w-check.mixed {
+  background: var(--w-accent);
+}
+/* The tick and the mixed dash share one cell, so the tick still draws itself when a mixed box is ticked. */
+.w-check > svg {
+  grid-area: 1 / 1;
+}
+.w-check svg {
+  width: 12px;
+  height: 12px;
+}
+.w-check .w-ic {
+  stroke-width: 2.6;
+}
+.w-check .tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 120ms var(--w-ease);
+}
+.w-check.on .tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--w-dur-slow) 40ms var(--w-ease-out);
+}

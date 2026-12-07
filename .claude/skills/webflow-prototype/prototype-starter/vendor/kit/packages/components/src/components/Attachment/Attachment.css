@@ -1,0 +1,101 @@
+/* Attachment's styles. Loaded by styles/index.css, which sets the order.
+   A file attached to a message or a form: a 40 px thumbnail or file icon, the name over its size or upload state, and
+   its buttons at the end. A failed upload tints the card red and says why; states change fills and text only. */
+
+.w-attach {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  min-width: 0;
+  width: 280px;
+  max-width: 100%;
+  height: calc(52px + var(--w-dh));
+  padding: 0 6px;
+  border-radius: var(--w-r-xl);
+  background: var(--w-bg-float);
+  transition: background-color var(--w-dur-fast) var(--w-ease);
+}
+.w-attach.err {
+  background: var(--w-err-soft);
+}
+.w-attach > .th {
+  flex: none;
+  width: calc(40px + var(--w-dh));
+  height: calc(40px + var(--w-dh));
+  border-radius: calc(var(--w-r-xl) - 6px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--w-bg-control);
+}
+.w-attach > .th img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.w-attach.up > .th.img img {
+  opacity: 0.6;
+}
+.w-attach > .tx-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-s-4);
+}
+.w-attach .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--w-text-1);
+  font-weight: 500;
+  line-height: var(--w-lh-sm);
+}
+.w-attach .sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--w-text-4);
+  font-size: var(--w-fs-xs);
+  line-height: var(--w-lh-xs);
+}
+.w-attach .prog {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-8);
+  height: var(--w-lh-xs);
+}
+.w-attach .prog .w-bar {
+  flex: 1;
+  min-width: 0;
+}
+.w-attach .prog .pct {
+  flex: none;
+  min-width: 3.2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.w-attach .why {
+  display: flex;
+  align-items: center;
+  gap: var(--w-s-4);
+  min-width: 0;
+  color: var(--w-err-text);
+  font-size: var(--w-fs-xs);
+  line-height: var(--w-lh-xs);
+}
+.w-attach .why > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-attach .why > .w-ic {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-attach {
+    transition: none;
+  }
+}
