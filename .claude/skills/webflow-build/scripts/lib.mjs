@@ -176,6 +176,7 @@ export function pageFiles(root, routes = []) {
   return want.length ? out.filter((p) => want.includes(p.route)) : out;
 }
 
-// The prototype's `<!-- @include partials/x.html -->` lines, expanded.
+// The prototype's `<!-- @include partials/x.html -->` lines, expanded. An
+// included file may include others.
 export const expandIncludes = (root, html) =>
-  html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (fs.existsSync(path.join(root, f)) ? fs.readFileSync(path.join(root, f), 'utf8') : ''));
+  html.replace(/<!-- @include ([\w/.-]+) -->/g, (_, f) => (fs.existsSync(path.join(root, f)) ? expandIncludes(root, fs.readFileSync(path.join(root, f), 'utf8')) : ''));

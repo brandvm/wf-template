@@ -162,12 +162,16 @@ them and restyles them, it does not rebuild them.
   repo, so its Embed 2a points at the template repo's own staging
   stylesheet; a project replaces that address with its repo's.
 
-**E. Style guide page.** The style guide has one layout on every site
-(the `webflow-style-guide` skill), and the starter holds it (built
-2026-10-13): `/design/style-guide` with the frame, every **Sg** class, one
-combo per colour (Sg Swatch Color), radius (Sg Radius) and spacing
-variable (Sg Bar), each bound to its variable, and the nine sections for
-the base system. A project fills rows instead of building a layout. The
+**E. Style guide.** The style guide has one layout on every site (the
+`webflow-style-guide` skill), and the starter holds it (built 2026-10-13):
+every **Sg** class, one combo per colour (Sg Swatch Color), radius (Sg
+Radius) and spacing variable (Sg Bar), each bound to its variable, and the
+sections for the base system. Since template 1.4.0 the guide is several
+pages under `/design/`, called the Design system and starting at
+`/design/overview`, with one **Sg Sidebar** component; the starter still
+has the 2026-10-13 single page at `/design/style-guide` until it is
+rebuilt that way. Until then a project moves the sections onto their pages
+when it builds the guide (duplicate the page, keep each page's sections). A project fills rows instead of building a layout. The
 Forms row holds the Form (class **Form**, its label **Label**, submit
 **Button**), so the reserved classes, which only the Designer can create,
 survive duplication. Its head code has `noindex`, and **Sg Sidebar Link**
@@ -183,8 +187,8 @@ classes are on no element until a project's style guide applies them.
 browser session sets them): Webflow subdomain indexing **off** (staging
 serves `Disallow: /`), **Auto-generate sitemap on**, robots.txt and the
 global canonical URL empty (a project sets the canonical at launch). The
-starter has no site plan, so `/design/style-guide` and `/design/media`
-can't be excluded from its sitemap; both carry `noindex`. On a client
+starter has no site plan, so the style guide's pages and `/design/media`
+can't be excluded from its sitemap; all carry `noindex`. On a client
 site, exclude them as soon as the site plan exists
 (`update_page_sitemap_status`, `includeInSitemap: false`).
 
