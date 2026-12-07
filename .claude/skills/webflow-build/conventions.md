@@ -387,22 +387,24 @@ Webflow's own component features (2026); neither framework is installed.
   Like the component markers they change nothing visible and are not made
   in Webflow, where the list and its bindings are.
 
-## 12. Style guide page
+## 12. Style guide
 
 The `webflow-style-guide` skill has the layout, the generator, the check and
 the procedure. In short:
 
-- **First page built,** in the prototype and then in Webflow, before any
-  other page; every later class or component adds its row in the same piece
-  of work.
-- **One layout on every site:** a sidebar of sections, each section a list
-  of rows (name, class and note on the left; the live specimen on the
-  right). The sections, their order and the row are fixed in the skill; a
-  project supplies content only.
-- A page in a `design` folder (`/design/style-guide`), excluded from search
-  and the sitemap, `noindex` in its head code, links with
-  `data-barba-prevent`.
-- **Every class in the project is applied to at least one element on it**, so
+- **Built first,** in the prototype and then in Webflow, before any other
+  page; every later class or component adds its row in the same piece of
+  work.
+- **One layout on every site:** seven pages (Overview, Foundations,
+  Typography, Components, Page sections, How to edit, Other classes), one
+  sidebar of pages and sections, each section a list of rows (name, class
+  and note on the left; the live specimen on the right). The pages, their
+  sections, their order and the row are fixed in the skill; a project
+  supplies content only.
+- Pages in a `design` folder (`/design/overview`, `/design/foundations`
+  …), excluded from search and the sitemap, `noindex` in their head code,
+  links with `data-barba-prevent`.
+- **Every class in the project is applied to at least one element on them**, so
   "Clean up unused styles" can never delete a class used only by the CMS, a
   script or a page not built yet. `pnpm check:style-guide` checks this and
   the layout.
@@ -424,7 +426,7 @@ the folder a project starts from). In short:
 - **It reads the site's variables** from a snapshot of Webflow, and variable
   changes are proposed as old → new in one file, grouped and lettered for
   approval.
-- **It produces the build inputs:** the class list, the style-guide page
+- **It produces the build inputs:** the class list, the style guide's
   markup, the modules with their `data-*` hooks, and a `HANDOFF.md`.
 - **The designer approves the prototype** before any MCP write, and gives the
   go-ahead for each batch.

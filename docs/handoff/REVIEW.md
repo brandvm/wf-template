@@ -22,7 +22,7 @@ is a known gap.
 | <Collection> template | `/<collection>/<slug>` | CMS-bound; <which fields drive what> |
 | Legal | `/privacy`, `/terms` | <placeholder copy? noindex until it is in> |
 | 404 | `/404` | |
-| Style guide, media | `/design/style-guide`, `/design/media` | noindex; never linked |
+| Design system, media | `/design/overview` and the other design system pages, `/design/media` | noindex; never linked |
 
 SEO: <titles, descriptions and share images set where; JSON-LD on which
 pages (`SEO-PLAN.md`)>.
@@ -64,7 +64,7 @@ skill's Pre-launch QA. Each item has an owner.
 - [ ] Client content still missing: <images, copy, legal pages>; every
       placeholder is in `BUILD-NOTES.md` › Known issues.
 - [ ] Every `MANUAL-TODO.md` row done, and no `data-manual-todo` note left
-      on the style guide page.
+      on the style guide's pages.
 - [ ] Noindex off the pages that only had it while their copy was missing.
 - [ ] Site plan bought (sitemap and search settings need it).
 - [ ] SEO plan done (`SEO-PLAN.md`): titles, descriptions, share images,

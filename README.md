@@ -249,7 +249,7 @@ imports are relative.
     project setup, the inputs, and the design built as a localhost
     prototype (it never writes to Webflow);
   - [`webflow-style-guide`](.claude/skills/webflow-style-guide/SKILL.md):
-    the style guide page in one fixed layout, the first page of the
+    the style guide's pages in one fixed layout, the first pages of the
     prototype and of the build;
   - [`webflow-build`](.claude/skills/webflow-build/SKILL.md): the Webflow
     build, section by section, checked against the prototype at three

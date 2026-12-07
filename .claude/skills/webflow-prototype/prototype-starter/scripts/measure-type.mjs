@@ -1,7 +1,7 @@
 // Measure the type on the style guide as rendered, at desktop and mobile.
 //   pnpm measure:type [--width 1440,390] [--json]
 // Every typography specimen (`data-sg-type`, written by `pnpm style-guide`)
-// on /design/style-guide: font size in px, line height as a % of the size,
+// on /design/typography: font size in px, line height as a % of the size,
 // letter spacing in em, weight, case and family, per width. Compare it with
 // the design's type sheet before the classes go into Webflow: a variable
 // mode that didn't switch, a fluid size that lands off the design, or a
@@ -21,7 +21,7 @@ const out = {};
 try {
   for (const width of list) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    await page.goto(server.url + '/design/style-guide', { waitUntil: 'load' });
+    await page.goto(server.url + '/design/typography', { waitUntil: 'load' });
     await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {}); // a looping video never goes idle
     await page.evaluate(() => document.fonts.ready);
     const rows = await page.$$eval('[data-sg-type]', (els) => els.map((el) => {
@@ -46,7 +46,7 @@ try {
 
 const names = Object.keys(out);
 if (!names.length) {
-  console.error('measure-type: no [data-sg-type] specimens on /design/style-guide. Run pnpm style-guide first.');
+  console.error('measure-type: no [data-sg-type] specimens on /design/typography. Run pnpm style-guide first.');
   process.exit(1);
 }
 const cell = (m) => (m ? `${m.size} / ${m.lh} / ${m.ls} · ${m.weight}${m.case !== 'none' ? ` · ${m.case}` : ''}` : '–');

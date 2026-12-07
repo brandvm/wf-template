@@ -8,7 +8,7 @@ needs. So each video is uploaded once on the media page, Webflow does the
 conversion and hosting, and the real pages play the hosted files through
 the project's own Video component.
 
-It is built after the style guide page and before the first page that
+It is built after the style guide and before the first page that
 plays a video (SKILL.md › The order of a build, step 7). The gate is **Media
 done** in [checklists.md](checklists.md).
 

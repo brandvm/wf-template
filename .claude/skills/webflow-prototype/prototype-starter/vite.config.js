@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -9,8 +9,14 @@ const root = import.meta.dirname;
 // 'work/example-item/index.html'.
 const pages = {
   home: 'index.html',
-  styleGuide: 'design/style-guide/index.html',
 };
+
+// The design system's pages (pnpm style-guide writes one per group:
+// design/overview, design/foundations …), and any other design/ page.
+for (const d of existsSync(resolve(root, 'design')) ? readdirSync(resolve(root, 'design')) : []) {
+  const f = `design/${d}/index.html`;
+  if (existsSync(resolve(root, f)) && !Object.values(pages).includes(f)) pages[d.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = f;
+}
 
 // <!-- @include partials/nav.html --> → that file's markup. Nav and Footer
 // are one Webflow Component each; here they are one file each. A file may

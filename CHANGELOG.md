@@ -13,6 +13,20 @@ entry here in the same pull request as the change: patch for fixes and wording, 
 checks, scripts or lessons, major when a client repo has to change something
 by hand to follow (e.g. the loader snippets).
 
+## 1.4.0 — 2026-12-04
+
+The style guide is seven pages instead of one, and visitors see it as the **Design system**, starting at `/design/overview`. A full guide had grown to 7,000 elements and 78 screens on one page: slow in the Designer and hard to find things in. Classes on any of the pages stay safe from Webflow's "Clean up unused styles", so nothing is lost.
+
+**For client repos:** `pnpm update-skills`, then `pnpm style-guide` in `prototype/`; it removes the old `design/style-guide/index.html` (the folder keeps the guide's sources). Keep the old word with `"name": "Style guide"` in `design/style-guide/config.json`. It doesn't copy an existing `prototype/`, so copy two files from the prototype starter by hand: `vite.config.js` (builds every page in `design/`) and `src/modules/style-guide-nav.ts` (follows the sections of the page being read). Links into the guide that pointed at a section (`#colors`) now need its page (`/design/foundations#colors`). A Webflow site that already has the one-page guide can keep it until its next style guide pass; the starter site is not rebuilt yet (`starter-site.md` › E).
+
+- **The project's own design pages** (`pages` in config.json): written by the generator in the same frame (sidebar, head, Sg rows from a body file), so every page in `/design/` looks like one system; the check covers them.
+- **Name:** visitors see the Design system (`name` in config.json changes it). The skill, `pnpm style-guide`, the sources in `design/style-guide/` and the Sg classes keep their names. The generator removes any page it made that is no longer one of the pages.
+- **`webflow-style-guide`:** the pages are Overview (`/design/overview`), Foundations, Typography, Components, Page sections, How to edit and Other classes (`sections.mjs` › `PAGES`). One sidebar, the same on every page (one Sg Sidebar component in Webflow): each page, numbered, and the sections of a page that has several; a section's link is Sg Sidebar Link with the new combo Is Section. A page with nothing in it is left out. The generator refuses to overwrite a page it didn't make and removes a page of its own that has nothing left to show; `links` in config.json lists more of a project's pages under a page of the guide. The check reads every page: classes, combos, each page's sections and order, the same sidebar everywhere, the current page marked.
+- **Waiting changes from client repos:** the generator's options in `config.json` (`back`, `hero`, `theme`, `live`) and docs rows per section; pages' includes are expanded before their `sg:start` blocks are read; include readers expand an include inside an include.
+- **Prototype starter:** `vite.config.js` builds every page in `design/`; `style-guide-nav.ts` follows the sections of the page being read, keeps a focused link in view and starts the phone strip at the page being read; `measure-type` reads `/design/typography`.
+- **`webflow-build`:** SKILL, checklists, conventions §12, media and starter-site describe the pages.
+- **Known, not done:** the starter Webflow site still has the one-page guide.
+
 ## 1.3.0 — 2026-12-03
 
 Lessons harvested from ten client repos, rules for components a client can edit, and five small fixes those repos reported.
